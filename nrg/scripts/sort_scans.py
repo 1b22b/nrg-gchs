@@ -18,7 +18,6 @@ Defaults:
     dest    /home/brian/Downloads/nrg-gchs/nrg/originals
             (if that folder does not exist, nrg/originals next to this script)
 """
-from __future__ import annotations
 
 import argparse
 import csv
@@ -64,16 +63,16 @@ BOX_FOLDERS = {
 }
 
 
-def die(msg: str, code: int = 2) -> None:
+def die(msg     , code      = 2)        :
     print(msg, file=sys.stderr)
     sys.exit(code)
 
 
-def is_image(path: Path) -> bool:
+def is_image(path      )        :
     return path.is_file() and path.suffix.lower() in IMAGE_EXTS
 
 
-def expand_aliases(rel: str) -> list[str]:
+def expand_aliases(rel     )             :
     rel = rel.replace("\\", "/").strip().lstrip("/")
     out = [rel]
     first, *rest = rel.split("/", 1)
@@ -94,7 +93,7 @@ def expand_aliases(rel: str) -> list[str]:
     return uniq
 
 
-def resolve_under(root: Path, rel: str) -> Path | None:
+def resolve_under(root      , rel     )               :
     """Resolve a relative path under root, with aliases and case-insensitive parts."""
     for cand in expand_aliases(rel):
         p = root / cand
@@ -119,7 +118,7 @@ def resolve_under(root: Path, rel: str) -> Path | None:
     return None
 
 
-def extract_scan_paths(location: str) -> list[str]:
+def extract_scan_paths(location     )             :
     """Pull image relative paths out of a (sometimes messy) current_location field."""
     if not location:
         return []
@@ -145,7 +144,7 @@ def extract_scan_paths(location: str) -> list[str]:
 
 
 
-def sleeve_of_path(rel: str) -> str:
+def sleeve_of_path(rel     )       :
     m = re.search(r"/(Sleeve\s+\d+|CD\s+\d+[^/]*)/", rel, flags=re.I)
     if m:
         return m.group(1)
@@ -153,7 +152,7 @@ def sleeve_of_path(rel: str) -> str:
     return parts[-2] if len(parts) >= 2 else ""
 
 
-def collapse_multi_sleeve_paths(paths: list[str]) -> tuple[list[str], str]:
+def collapse_multi_sleeve_paths(paths           )                         :
     """If current_location lists the same item number in many sleeves (a known
     catalog issue), keep only the first sleeve mentioned."""
     if len(paths) < 3:
@@ -175,7 +174,7 @@ def collapse_multi_sleeve_paths(paths: list[str]) -> tuple[list[str], str]:
     )
     return kept, note
 
-def extract_sleeve_folder(location: str, doc_id: str) -> tuple[str | None, str | None]:
+def extract_sleeve_folder(location     , doc_id     )                                 :
     """Best-effort (box-folder prefix, Sleeve NN or CD NN ...) from location or id."""
     loc = location or ""
     m = re.search(
@@ -196,7 +195,7 @@ def extract_sleeve_folder(location: str, doc_id: str) -> tuple[str | None, str |
     return prefix, sleeve_name
 
 
-def parse_doc_id(doc_id: str):
+def parse_doc_id(doc_id     ):
     """Return (series, sleeve_or_None, item_or_None)."""
     m = re.match(r"^B1-S(\d+)-I(\d+)$", doc_id)
     if m:
@@ -213,13 +212,13 @@ def parse_doc_id(doc_id: str):
     return None
 
 
-def list_images(folder: Path) -> list[Path]:
+def list_images(folder      )              :
     if not folder or not folder.is_dir():
         return []
     return sorted((p for p in folder.iterdir() if is_image(p)), key=lambda p: p.name.lower())
 
 
-def item_filename_match(name: str, item: int) -> bool:
+def item_filename_match(name     , item     )        :
     """True if the filename belongs to this item number (not item 10 when item is 1)."""
     n = name.lower()
     # "Item 1", "item 1a", "item 1 front", "sleeve 09 item 1 page 1"
@@ -231,7 +230,7 @@ def item_filename_match(name: str, item: int) -> bool:
     return False
 
 
-def classify_role(name: str) -> str:
+def classify_role(name     )       :
     n = name.lower()
     if re.search(r"\benvelope\b", n):
         return "page"
@@ -251,11 +250,11 @@ def classify_role(name: str) -> str:
     return "page"
 
 
-def dest_filenames(sources: list[Path]) -> list[tuple[Path, str, str]]:
+def dest_filenames(sources            )                               :
     """Map source files to destination filenames and roles, in order."""
     tagged = [(p, classify_role(p.name)) for p in sources]
 
-    def page_key(p: Path):
+    def page_key(p      ):
         m = re.search(r"page\s*(\d+)", p.name, flags=re.I)
         return (int(m.group(1)) if m else 10_000, p.name.lower())
 
@@ -274,7 +273,7 @@ def dest_filenames(sources: list[Path]) -> list[tuple[Path, str, str]]:
         fronts, pages = [(tagged[0][0], "front")], []
 
     # Exactly two unlabeled pages stay pages (two sides of a letter without labels).
-    ordered: list[tuple[Path, str]] = []
+    ordered                         = []
     ordered.extend(sorted(fronts, key=lambda t: page_key(t[0])))
     ordered.extend(sorted(backs, key=lambda t: page_key(t[0])))
     ordered.extend(pages)
@@ -302,11 +301,11 @@ def dest_filenames(sources: list[Path]) -> list[tuple[Path, str, str]]:
     return out
 
 
-def index_source_images(root: Path) -> list[Path]:
+def index_source_images(root      )              :
     return sorted((p for p in root.rglob("*") if is_image(p)), key=lambda p: p.as_posix().lower())
 
 
-def sleeve_dirs_for(root: Path, prefix: str | None, sleeve: str | None) -> list[Path]:
+def sleeve_dirs_for(root      , prefix            , sleeve            )              :
     if not prefix or not sleeve:
         return []
     found = []
@@ -317,7 +316,7 @@ def sleeve_dirs_for(root: Path, prefix: str | None, sleeve: str | None) -> list[
     return found
 
 
-def collect_for_row(row: dict, root: Path) -> tuple[list[Path], str]:
+def collect_for_row(row      , root      )                          :
     """Return (source files, note). note is 'ok', 'ambiguous', or a reason."""
     loc = row.get("current_location") or ""
     doc_id = row.get("id") or ""
@@ -386,14 +385,14 @@ def collect_for_row(row: dict, root: Path) -> tuple[list[Path], str]:
     return [], "sleeve folder is empty"
 
 
-def read_catalog(path: Path) -> list[dict]:
+def read_catalog(path      )              :
     if not path.is_file():
         die(f"Catalog not found: {path}")
     with path.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 
-def write_report(path: Path, rows: list[dict]) -> None:
+def write_report(path      , rows            )        :
     fields = ["kind", "doc_id", "source", "dest", "note"]
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as f:
@@ -403,7 +402,7 @@ def write_report(path: Path, rows: list[dict]) -> None:
             w.writerow({k: r.get(k, "") for k in fields})
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv                   = None)       :
     ap = argparse.ArgumentParser(
         description="Copy scans from a sleeve-folder archive into originals/<doc-id>/ (dry-run by default)."
     )
@@ -434,9 +433,9 @@ def main(argv: list[str] | None = None) -> int:
 
     catalog = read_catalog(args.catalog)
     source_files = index_source_images(source)
-    report: list[dict] = []
-    assigned: dict[Path, list[str]] = defaultdict(list)
-    plans: dict[str, list[tuple[Path, str, str]]] = {}
+    report             = []
+    assigned                        = defaultdict(list)
+    plans                                         = {}
     ambiguous_docs = []
 
     for row in catalog:

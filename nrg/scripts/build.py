@@ -13,7 +13,6 @@ Usage (from the doc-engine folder):
 Originals stay in originals/ and are never copied into dist/.
 Never hand-edit files under dist/.
 """
-from __future__ import annotations
 
 # Display labels for the status field (internal values stay draft/unverified/verified).
 STATUS_LABELS = {
@@ -59,7 +58,7 @@ ENGINE_COLS = [
 ]
 
 
-def load_json(path: Path):
+def load_json(path      ):
     return json.loads(path.read_text())
 
 
@@ -79,7 +78,7 @@ def glossary():
     return load_json(GLOSSARY_PATH)["entries"]
 
 
-def era_for(date_sortable: str, override: str = "", eras=None):
+def era_for(date_sortable     , override      = "", eras=None):
     if override:
         return override
     eras = eras or eras_cfg()
@@ -95,20 +94,20 @@ def era_for(date_sortable: str, override: str = "", eras=None):
     return ""
 
 
-def era_meta(era_id: str, eras=None):
+def era_meta(era_id     , eras=None):
     for e in eras or eras_cfg():
         if e["id"] == era_id:
             return e
     return None
 
 
-def split_list(val: str):
+def split_list(val     ):
     if not val:
         return []
     return [x.strip() for x in re.split(r";|\|", val) if x.strip()]
 
 
-def person_parts(entry: str):
+def person_parts(entry     ):
     """'Name (role)' -> (name, role)."""
     m = re.match(r"^(.*?)\s*\((.+)\)\s*$", entry)
     if m:
@@ -117,7 +116,7 @@ def person_parts(entry: str):
 
 
 # ---------- catalog migrate ----------
-def derive_title(row: dict) -> str:
+def derive_title(row      )       :
     names = split_list(row.get("names") or "")
     typ = (row.get("doc_type") or "").strip()
     date = (row.get("date_as_shown") or "").strip()
@@ -143,7 +142,7 @@ TYPE_ALIASES = {
 }
 
 
-def migrate_row(old: dict, site: dict) -> dict:
+def migrate_row(old      , site      )        :
     typ = (old.get("doc_type") or "").strip()
     typ = TYPE_ALIASES.get(typ.lower(), typ)
     types = set(types_cfg())
@@ -182,7 +181,7 @@ def migrate_row(old: dict, site: dict) -> dict:
     }
 
 
-def images_from_originals(doc_id: str) -> list:
+def images_from_originals(doc_id     )        :
     folder = ORIGINALS / doc_id
     if not folder.is_dir():
         return []
@@ -214,7 +213,7 @@ def images_from_originals(doc_id: str) -> list:
     return out
 
 
-def write_catalog(rows: list[dict], path: Path):
+def write_catalog(rows            , path      ):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=ENGINE_COLS, extrasaction="ignore")
@@ -226,7 +225,7 @@ def write_catalog(rows: list[dict], path: Path):
             w.writerow({k: row.get(k, "") for k in ENGINE_COLS})
 
 
-def read_catalog(path: Path) -> list[dict]:
+def read_catalog(path      )              :
     rows = list(csv.DictReader(path.open(encoding="utf-8")))
     for r in rows:
         imgs = r.get("images") or ""
@@ -363,7 +362,7 @@ SAMPLE_ENRICHMENT = {
 }
 
 
-def ensure_catalog(remigrate: bool, site: dict) -> list[dict]:
+def ensure_catalog(remigrate      , site      )              :
     dest = CATALOG_DIR / "catalog.csv"
     existing = {r["id"]: r for r in read_catalog(dest)} if dest.exists() and not remigrate else {}
     if not GCHS_CATALOG.exists() and not existing:
@@ -405,13 +404,13 @@ def ensure_catalog(remigrate: bool, site: dict) -> list[dict]:
 
 
 # ---------- images ----------
-def needs_rebuild(src: Path, dest: Path) -> bool:
+def needs_rebuild(src      , dest      )        :
     if not dest.exists():
         return True
     return dest.stat().st_mtime < src.stat().st_mtime
 
 
-def save_resized(im: Image.Image, dest: Path, long_side: int, quality: int, fmt: str):
+def save_resized(im             , dest      , long_side     , quality     , fmt     ):
     dest.parent.mkdir(parents=True, exist_ok=True)
     work = ImageOps.exif_transpose(im).convert("RGB") if im.mode in {"RGBA", "P", "LA"} and fmt != "WEBP" else ImageOps.exif_transpose(im)
     if fmt == "JPEG" and work.mode != "RGB":
@@ -429,7 +428,7 @@ def save_resized(im: Image.Image, dest: Path, long_side: int, quality: int, fmt:
         work.save(dest)
 
 
-def resize_all(rows: list[dict], site: dict) -> dict:
+def resize_all(rows            , site      )        :
     """Create web and thumb copies in dist/. Return map doc_id -> list of web image dicts."""
     long_side = int(site.get("long_side_px") or 2400)
     thumb_side = int(site.get("thumb_long_px") or 320)
@@ -505,13 +504,13 @@ def copy_static():
 
 
 # ---------- HTML ----------
-def subst(template: str, mapping: dict) -> str:
+def subst(template     , mapping      )       :
     def repl(m):
         return str(mapping.get(m.group(1), ""))
     return re.sub(r"\{\{(\w+)\}\}", repl, template)
 
 
-def glossary_matches(row: dict, entries: list) -> list:
+def glossary_matches(row      , entries      )        :
     hay = " ; ".join([
         row.get("places") or "",
         row.get("people") or "",
@@ -540,12 +539,12 @@ def glossary_matches(row: dict, entries: list) -> list:
 
 
 
-def load_terms() -> dict:
+def load_terms()        :
     data = load_json(TERMS_PATH)
     return data.get("terms") or data
 
 
-def used_term_keys(*html_parts: str) -> list:
+def used_term_keys(*html_parts     )        :
     keys = []
     seen = set()
     for html in html_parts:
@@ -556,7 +555,7 @@ def used_term_keys(*html_parts: str) -> list:
     return keys
 
 
-def terms_for_page(html: str, extra_keys=None) -> dict:
+def terms_for_page(html     , extra_keys=None)        :
     terms = load_terms()
     keys = used_term_keys(html)
     for k in extra_keys or []:
@@ -570,7 +569,7 @@ def terms_for_page(html: str, extra_keys=None) -> dict:
     return out
 
 
-def term_notes_panel(used: dict) -> str:
+def term_notes_panel(used      )       :
     if not used:
         return ""
     items = []
@@ -588,7 +587,7 @@ def term_notes_panel(used: dict) -> str:
     )
 
 
-def term_key_for_type(doc_type: str) -> str:
+def term_key_for_type(doc_type     )       :
     if not doc_type:
         return ""
     terms = load_terms()
@@ -601,7 +600,7 @@ def term_key_for_type(doc_type: str) -> str:
     return ""
 
 
-def person_mentions(html: str) -> dict:
+def person_mentions(html     )        :
     """slug -> {href, placeholder, label, sides} from a transcription."""
     if not html:
         return {}
@@ -633,11 +632,11 @@ def person_mentions(html: str) -> dict:
     return found
 
 
-def slugify_person(name: str) -> str:
+def slugify_person(name     )       :
     return re.sub(r"[^a-z0-9]+", "", (name or "").lower())
 
 
-def match_mention(name: str, mentions: dict):
+def match_mention(name     , mentions      ):
     if not mentions:
         return None, None
     s = slugify_person(name)
@@ -663,7 +662,7 @@ def match_mention(name: str, mentions: dict):
 
 
 
-def load_people_sort_overrides() -> dict:
+def load_people_sort_overrides()        :
     path = CATALOG_DIR / "people-sort.json"
     if not path.exists():
         return {}
@@ -673,7 +672,7 @@ def load_people_sort_overrides() -> dict:
     return {str(k): str(v) for k, v in (data or {}).items()}
 
 
-def people_names(people: str, overrides_accum: dict | None = None) -> list[str]:
+def people_names(people     , overrides_accum              = None)             :
     """Names only, with {sort_name:...} tags stripped (and collected)."""
     names = []
     for item in split_list(people or ""):
@@ -685,7 +684,7 @@ def people_names(people: str, overrides_accum: dict | None = None) -> list[str]:
             names.append(name)
     return names
 
-def people_html(people: str) -> str:
+def people_html(people     )       :
     parts = []
     for item in split_list(people):
         rest, _ov = extract_sort_override(item)
@@ -697,7 +696,7 @@ def people_html(people: str) -> str:
     return "; ".join(parts) or "—"
 
 
-def render_glossary_panel(row, entries) -> str:
+def render_glossary_panel(row, entries)       :
     hits = glossary_matches(row, entries)
     if not hits:
         return "<p>No glossary notes are linked to this document yet.</p>"
@@ -728,7 +727,7 @@ def render_glossary_panel(row, entries) -> str:
     return "\n".join(chunks)
 
 
-def viewer_markup(row, web_images, root) -> str:
+def viewer_markup(row, web_images, root)       :
     if not web_images:
         return (
             '<div class="placeholder-scan" id="viewer">'
@@ -787,7 +786,7 @@ def viewer_markup(row, web_images, root) -> str:
 '''
 
 
-def transcription_html(row) -> str:
+def transcription_html(row)       :
     tf = row.get("transcription_file") or ""
     if tf:
         p = CATALOG_DIR / tf
@@ -1043,7 +1042,7 @@ def search_index(rows, web_map, eras):
     }
 
 
-def pages_to_build(rows, site, all_rows: bool):
+def pages_to_build(rows, site, all_rows      ):
     if all_rows:
         return rows
     sample = set(site.get("sample_ids") or [])

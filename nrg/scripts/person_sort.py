@@ -4,7 +4,6 @@ Used by scripts/build.py. Optional overrides:
   - In a catalog people field: {sort_name: Surname, Given}
   - Or catalog/people-sort.json mapping the exact name (no role) to that form.
 """
-from __future__ import annotations
 
 import re
 
@@ -55,7 +54,7 @@ PARTICLES = {
 SORT_TAG_RE = re.compile(r"\{sort_name:\s*(.+?)\}", re.I)
 
 
-def extract_sort_override(raw: str) -> tuple[str, str | None]:
+def extract_sort_override(raw     )                          :
     """Pull {sort_name: ...} out of a people-field entry. Returns (rest, override or None)."""
     if not raw:
         return "", None
@@ -68,19 +67,19 @@ def extract_sort_override(raw: str) -> tuple[str, str | None]:
     return rest, override or None
 
 
-def _is_title(tok: str) -> bool:
+def _is_title(tok     )        :
     return tok.lower() in TITLES
 
 
-def _is_suffix(tok: str) -> bool:
+def _is_suffix(tok     )        :
     return tok.lower() in SUFFIXES
 
 
-def _is_particle(tok: str) -> bool:
+def _is_particle(tok     )        :
     return tok.lower() in PARTICLES
 
 
-def _mac_sort_key(surname: str) -> str:
+def _mac_sort_key(surname     )       :
     """Treat Mc- / Mac- the same for sorting (McDonald with MacDonald)."""
     s = surname
     m = re.match(r"^(mac|mc)[\s']?(.*)$", s, flags=re.I)
@@ -89,7 +88,7 @@ def _mac_sort_key(surname: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", s.lower())
 
 
-def _norm_sort(*parts: str) -> str:
+def _norm_sort(*parts     )       :
     bits = []
     for i, p in enumerate(parts):
         if not p:
@@ -101,7 +100,7 @@ def _norm_sort(*parts: str) -> str:
     return ",".join(bits)
 
 
-def format_person_name(name: str, override: str | None = None) -> dict:
+def format_person_name(name     , override             = None)        :
     """Return {value, label, sort} for a personal name (no role).
 
     value is the original catalog name, used as the filter value.
@@ -135,7 +134,7 @@ def format_person_name(name: str, override: str | None = None) -> dict:
     tokens = core.replace(",", " ").split()
     tokens = [t for t in tokens if t]
 
-    def _done(label: str, *sort_parts: str) -> dict:
+    def _done(label     , *sort_parts     )        :
         if uncertain:
             label = label + uncertain
         return {"value": value, "label": label, "sort": _norm_sort(*sort_parts) or _norm_sort(core)}
@@ -147,11 +146,11 @@ def format_person_name(name: str, override: str | None = None) -> dict:
     if any(t.lower() == "of" for t in tokens):
         return _done(core, core)
 
-    titles: list[str] = []
+    titles            = []
     while tokens and _is_title(tokens[0]):
         titles.append(tokens.pop(0))
 
-    suffixes: list[str] = []
+    suffixes            = []
     # "et al." is a trailing phrase, not a surname.
     if (
         len(tokens) >= 2
@@ -194,7 +193,7 @@ def format_person_name(name: str, override: str | None = None) -> dict:
     return _done(label, surname, given, " ".join(suffixes))
 
 
-def unique_people_options(names: list[str], overrides: dict | None = None) -> list[dict]:
+def unique_people_options(names           , overrides              = None)              :
     """Deduplicate by original name, apply overrides, sort by surname key."""
     overrides = overrides or {}
     seen = set()
