@@ -397,7 +397,15 @@ def ensure_catalog(remigrate      , site      )              :
             row["era"] = era_for(row.get("date_sortable") or "", row.get("era_override") or "")
             out.append(row)
     else:
+        # No source catalog on this machine (normal outside the box): use the engine
+        # catalog as is, but always pick up whatever scans are in originals/<id>/.
         out = list(existing.values())
+        for row in out:
+            imgs = images_from_originals(row["id"])
+            if imgs:
+                row["images"] = imgs
+            elif not row.get("images"):
+                row["images"] = []
     write_catalog(out, dest)
     print(f"Catalog: {len(out)} rows at {dest}")
     return out
