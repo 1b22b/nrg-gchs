@@ -17,3 +17,4 @@
 - Cursive club could run in at least two places: Pearisburg (Giles County) and Dublin (Pulaski County). Plan packets/credit lines so more than one club chapter can contribute (e.g., "Transcribed by the Dublin Cursive Club").
 - Mockups and heavier work deferred to Dec 7 (after usage quota renews).
 - **Remind Brian for the Madeline message:** mention that both NRG/GCHS and Belle-Hampton reach beyond Giles County, and that Brian is willing to help find and recruit volunteers to organize cursive clubs in association with Belle-Hampton and historical collections in other counties.
+- **Also for the Madeline message:** Brian plans to use his genealogical research to reach descendant families who migrated farther west (Louisville, Indianapolis, St. Louis). Framing: the New River Valley as the route their pioneer ancestors passed through, and the Hoge estate as an example of a family that kept its roots in the area, a teaching opportunity for those visitors.
