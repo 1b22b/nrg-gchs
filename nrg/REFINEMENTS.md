@@ -16,3 +16,4 @@
 - Review Madeline's (Belle-Hampton) site marketing and identify improvements she might appreciate; apply those ideas on the Online Collections landing page before sending her a note.
 - Cursive club could run in at least two places: Pearisburg (Giles County) and Dublin (Pulaski County). Plan packets/credit lines so more than one club chapter can contribute (e.g., "Transcribed by the Dublin Cursive Club").
 - Mockups and heavier work deferred to Dec 7 (after usage quota renews).
+- **Remind Brian for the Madeline message:** mention that both NRG/GCHS and Belle-Hampton reach beyond Giles County, and that Brian is willing to help find and recruit volunteers to organize cursive clubs in association with Belle-Hampton and historical collections in other counties.
