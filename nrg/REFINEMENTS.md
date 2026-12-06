@@ -18,3 +18,5 @@
 - Mockups and heavier work deferred to Dec 7 (after usage quota renews).
 - **Remind Brian for the Madeline message:** mention that both NRG/GCHS and Belle-Hampton reach beyond Giles County, and that Brian is willing to help find and recruit volunteers to organize cursive clubs in association with Belle-Hampton and historical collections in other counties.
 - **Also for the Madeline message:** Brian plans to use his genealogical research to reach descendant families who migrated farther west (Louisville, Indianapolis, St. Louis). Framing: the New River Valley as the route their pioneer ancestors passed through, and the Hoge estate as an example of a family that kept its roots in the area, a teaching opportunity for those visitors.
+
+**Hosting decision (Dec 6, 2026):** The NRG version of the document viewer will live at newrivergenealogy.org/doc-viewer/ with its own landing page at /doc-viewer/index.html. Build output must work from that subfolder (relative links, no root-absolute paths).
