@@ -403,6 +403,30 @@ def ensure_catalog(remigrate      , site      )              :
     return out
 
 
+
+# ---------- Pillow compatibility (older Pillow, e.g. 5.x on Linux Mint 19) ----------
+try:
+    _LANCZOS = Image.Resampling.LANCZOS
+except AttributeError:
+    _LANCZOS = Image.LANCZOS
+
+
+def _exif_transpose(im):
+    """ImageOps.exif_transpose with a fallback for Pillow < 6."""
+    if hasattr(ImageOps, "exif_transpose"):
+        return ImageOps.exif_transpose(im)
+    try:
+        exif = im._getexif() or {}
+    except Exception:
+        exif = {}
+    ops = {2: (Image.FLIP_LEFT_RIGHT,), 3: (Image.ROTATE_180,), 4: (Image.FLIP_TOP_BOTTOM,),
+           5: (Image.FLIP_LEFT_RIGHT, Image.ROTATE_90), 6: (Image.ROTATE_270,),
+           7: (Image.FLIP_LEFT_RIGHT, Image.ROTATE_270), 8: (Image.ROTATE_90,)}
+    out = im
+    for op in ops.get(exif.get(0x0112, 1), ()):
+        out = out.transpose(op)
+    return out if out is not im else im.copy()
+
 # ---------- images ----------
 def needs_rebuild(src      , dest      )        :
     if not dest.exists():
@@ -412,14 +436,14 @@ def needs_rebuild(src      , dest      )        :
 
 def save_resized(im             , dest      , long_side     , quality     , fmt     ):
     dest.parent.mkdir(parents=True, exist_ok=True)
-    work = ImageOps.exif_transpose(im).convert("RGB") if im.mode in {"RGBA", "P", "LA"} and fmt != "WEBP" else ImageOps.exif_transpose(im)
+    work = _exif_transpose(im).convert("RGB") if im.mode in {"RGBA", "P", "LA"} and fmt != "WEBP" else _exif_transpose(im)
     if fmt == "JPEG" and work.mode != "RGB":
         work = work.convert("RGB")
     w, h = work.size
     long = max(w, h)
     if long > long_side:
         scale = long_side / long
-        work = work.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+        work = work.resize((max(1, int(w * scale)), max(1, int(h * scale))), _LANCZOS)
     if fmt == "JPEG":
         work.save(dest, "JPEG", quality=quality, optimize=True, progressive=True)
     elif fmt == "WEBP":
