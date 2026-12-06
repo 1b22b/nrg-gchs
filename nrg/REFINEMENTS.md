@@ -26,3 +26,4 @@
   - Banner design and logo are placeholders for now; revisit later.
 - **#12 GCHS logo revision:** Brian thinks the GCHS logo needs revising. Prepare a few logo options to share with Suzy Bane (possibly Dec 7). Brian sends anything to Suzy himself; draft only.
 - **#13 Default list limit:** with no search text or filters active, the document list shows only the first 50 documents (plus a "Show more" / "Show all" button and a count like "Showing 50 of 867"). Any search or filter shows all matching results with no limit. Clearing filters returns to the 50-document default.
+  - Also make sure list thumbnails use loading="lazy" so even filtered results with hundreds of matches only load images as they scroll into view.
