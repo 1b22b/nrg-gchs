@@ -1,0 +1,49 @@
+{
+  "_comment": "Reusable transcription term notes. Keys match button.mn[data-g]. The build emits only the terms a page uses.",
+  "terms": {
+    "capias": {
+      "title": "Capias",
+      "definition": "Latin for “that you take.” A writ ordering the sheriff to take a named person into custody and bring him before the court on a stated day."
+    },
+    "bailiwick": {
+      "title": "Bailiwick",
+      "definition": "The area in which a sheriff has authority. Here, Giles County."
+    },
+    "plea": {
+      "title": "Plea of debt",
+      "definition": "A suit to recover a fixed sum of money owed. The writ gives the sum, $26.21, and a separate damages figure."
+    },
+    "damage": {
+      "title": "Damage",
+      "definition": "The money claimed in addition to the debt itself, here $26."
+    },
+    "seal": {
+      "title": "Note under seal",
+      "definition": "A written promise to pay money, made under the signer’s seal. In law a sealed note was a “specialty,” a different class of debt from an unsealed note."
+    },
+    "bail": {
+      "title": "Appearance bail",
+      "definition": "Security, usually given by other people, that the defendant will appear in court. The note directs that it be required."
+    },
+    "notexec": {
+      "title": "Not executed",
+      "definition": "The sheriff’s return that the writ was not carried out and the defendant was not taken. The reason given is “want of time,” meaning not enough time before the writ’s court date."
+    },
+    "ds": {
+      "title": "D.S.",
+      "definition": "Deputy sheriff. “D.S. for E. McDonald” means the deputy signed on behalf of E. McDonald."
+    },
+    "cgc": {
+      "title": "CGC",
+      "definition": "The abbreviation after David French’s name in the signature. The Society’s transcription reads it as “CGC,” Clerk, Giles County."
+    },
+    "year36": {
+      "title": "36th year of the Commonwealth",
+      "definition": "Virginia counted years of the Commonwealth from 1776. Counting 1776 as the first year, 1811 is the 36th."
+    },
+    "longs": {
+      "title": "Long s (“Witneſs”)",
+      "definition": "The printed “ſ” in Witneſs, ſafely, ſo, juſtices, anſwer and ſaid is the long s, a form of the letter s common in printing of the period. It is not an f."
+    }
+  }
+}

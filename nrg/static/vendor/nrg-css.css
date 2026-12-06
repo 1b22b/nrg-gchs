@@ -1,0 +1,906 @@
+	@font-face {
+	font-family: Garamond12R;
+	src: url('fonts/Garamond1R.woff');
+	}
+
+	body {
+	font-family: 'Garamond12R', 'Garamond';
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	background-image: url('images/autumn.jpg');
+	background-attachment: fixed;
+        background-size: cover;
+	}
+
+	h1 {
+	text-align: center;
+	font: 'US Declaration';
+	font-size: 36px;
+	}
+	
+	h2 {
+	text-align: center;
+	font: 'Garamond';
+	font-size: 28px;
+	}
+
+	h3 {
+	text-align: center;
+	font-size: 24px;
+	}
+
+	p {
+	text-align: block;
+	font-size: 22px;
+	font: 'Garamond12R', 'Garamond';
+	}
+
+	table {
+	table-layout: fixed;
+	font-size: 22px;
+	background: rgba(255, 255, 255, 0.98);
+	border: 2px solid;
+	}
+
+	.quotetable {
+	border: none;
+	}
+
+	td {
+	padding: 15px;
+	vertical-align: top;
+	}
+
+	td.vert-align-mid {
+	vertical-align: middle;
+	}
+
+	a {
+	text-decoration: none;
+	color: #ff0000;
+	}
+
+	a:hover {
+	text-decoration: underline;
+	color: blue;
+	}
+
+	.dropdown {
+	position: relative;
+	display: inline-block;
+	}
+
+	.dropdown a {
+	color: white;
+	}
+
+	.dropbtn {
+	background-color: blue;
+	color: white;
+	padding: 12px 20px;
+	font-size: 16px;
+	border: none;
+	cursor: pointer;
+	border-radius: 4px;
+	}
+
+	.dropdown-content {
+	display: none;
+	position: absolute;
+	background-color: #f9f9f9;
+	min-width: 750px;
+	box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+	z-index: 1;
+	border-radius: 4px;
+	padding: 8px 0;
+	columns: 3;
+	column-gap: 20px;
+	}
+
+	.dropdown-content a {
+	color: #ff0000;
+	padding: 12px 16px;
+	text-decoration: none;
+	display: block;
+	font-family: 'Garamond12R', 'Garamond', sans-serif;
+	break-inside: avoid;
+	}
+
+	.dropdown-content a:hover {
+	background-color: #f1f1f1;
+	}
+
+	.dropdown:hover .dropdown-content {
+	display: block;
+	}
+
+	.dropdown:hover .dropbtn {
+	background-color: #298bd9;
+	}
+
+	a.dropbtn,
+	a.dropbtn:hover,
+	html.dark a.dropbtn,
+	html.dark a.dropbtn:hover {
+		display: inline-block;
+		color: white;
+		text-decoration: none;
+		font-size: 16px;
+		font-family: sans-serif;
+		break-inside: avoid;
+	}
+
+	.column-image {
+
+	}
+
+	#footer {
+	clear: both;
+	text-align: center;
+	width: 100%;
+	}
+	
+	.search-result {
+
+	
+	}
+
+	.divider-container {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 40px 0;
+	}
+	
+	.divider-line {
+	width: 100%;
+	border: none;
+	border-top: 2px solid #ccc;
+	}
+
+	.footer-img {
+	position: absolute;
+	width: 150px
+	}
+
+/* ===== Dark mode for newrivergenealogy.org ===== */
+
+html.dark body {
+  color: #e8e2d6;
+  background-color: #111;
+}
+
+/* Dim the background photo instead of hiding it */
+html.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: -1;
+  pointer-events: none;
+}
+
+html.dark table {
+  background: rgba(28, 28, 30, 0.97);
+  border-color: #555;
+  color: #e8e2d6;
+}
+
+html.dark a        { color: #ff7b6b; }
+html.dark a:hover  { color: #8fc4ff; }
+
+html.dark .dropbtn            { background-color: #1f4f8a; }
+html.dark .dropbtn a            { color: white; }
+html.dark .dropdown:hover .dropbtn { background-color: #2f6db5; }
+html.dark .dropdown-content   { background-color: #222; box-shadow: 0 8px 16px rgba(0,0,0,0.6); }
+html.dark .dropdown-content a { color: #ff7b6b; }
+html.dark .dropdown-content a:hover { background-color: #333; }
+
+/* Soften photos and scans slightly so they don't glare */
+html.dark img { filter: brightness(0.88); }
+
+/* Toggle button */
+#theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  padding: 6px 12px;
+  font-size: 16px;
+  font-family: 'Garamond12R', 'Garamond', serif;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #f9f9f9;
+  color: #222;
+  cursor: pointer;
+}
+html.dark #theme-toggle { background: #333; color: #eee; border-color: #666; }
+	
+
+/* Forms at the bottom of family pages */
+
+  .nrg-club {
+    box-sizing: border-box;
+    margin: 2em 0 1em;
+    padding: 0;
+    font-family: 'Garamond12R', 'Garamond', 'Times New Roman', serif;
+    font-size: 22px;
+    line-height: 1.45;
+    color: #222;
+    text-align: left;
+  }
+  .nrg-club *,
+  .nrg-club *::before,
+  .nrg-club *::after {
+    box-sizing: border-box;
+  }
+  .nrg-club-heading {
+    margin: 0 0 0.6em;
+    text-align: center;
+    font-family: 'Garamond12R', 'Garamond', 'Times New Roman', serif;
+    font-size: 28px;
+    font-weight: normal;
+  }
+  .nrg-club-signup,
+  .nrg-club-contribute {
+    border: 2px solid #222;
+    padding: 1.1em 1.2em 1.2em;
+    background: #f7f1e6;
+  }
+  .nrg-club-signup {
+    margin-bottom: 1.15em;
+  }
+  .nrg-club-contribute {
+    background: #fbfaf6;
+  }
+  .nrg-club-kicker {
+    margin: 0 0 0.35em;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #5a3d1c;
+  }
+  .nrg-club-lead,
+  .nrg-club-note,
+  .nrg-club-privacy,
+  .nrg-club-credit {
+    margin: 0 0 0.75em;
+  }
+  .nrg-club-note,
+  .nrg-club-privacy,
+  .nrg-club-credit {
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .nrg-club-privacy {
+    margin: 0.7em 0 0;
+  }
+  .nrg-club-credit {
+    margin: 0.35em 0 0;
+    font-size: 16px;
+  }
+  .nrg-club-contribute h3 {
+    margin: 0 0 0.35em;
+    text-align: center;
+    font-size: 24px;
+    font-weight: normal;
+    font-family: 'Garamond12R', 'Garamond', 'Times New Roman', serif;
+  }
+  .nrg-club-intro {
+    margin: 0 0 0.9em;
+    text-align: center;
+  }
+  .nrg-club-row {
+    margin: 0 0 0.75em;
+  }
+  .nrg-club label,
+  .nrg-club .nrg-club-label {
+    display: block;
+    margin: 0 0 0.25em;
+    font-size: 20px;
+  }
+  .nrg-club input[type="text"],
+  .nrg-club input[type="email"],
+  .nrg-club input[type="file"],
+  .nrg-club textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0.4em 0.5em;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1.3;
+    color: #222;
+    background: #fff;
+    border: 1px solid #444;
+    border-radius: 0;
+  }
+  .nrg-club textarea {
+    min-height: 6.5em;
+    resize: vertical;
+  }
+  .nrg-club input[type="file"] {
+    padding: 0.35em 0;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+  }
+  .nrg-club input:focus,
+  .nrg-club textarea:focus,
+  .nrg-club button:focus {
+    outline: 2px solid #8a1f12;
+    outline-offset: 2px;
+  }
+  .nrg-club-signup-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em 0.7em;
+    align-items: flex-end;
+  }
+  .nrg-club-signup-form .nrg-club-row {
+    flex: 1 1 16em;
+    margin: 0;
+  }
+  .nrg-club-signup-form .nrg-club-actions {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+  .nrg-club button {
+    display: inline-block;
+    padding: 0.45em 1.1em;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1.3;
+    color: #fff;
+    background: #2b2b2b;
+    border: 2px solid #2b2b2b;
+    cursor: pointer;
+  }
+  .nrg-club button:hover {
+    background: #8a1f12;
+    border-color: #8a1f12;
+  }
+  .nrg-club-choice {
+    margin: 0 0 0.45em;
+  }
+  .nrg-club-choice label,
+  .nrg-club-check label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45em;
+    margin: 0;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  .nrg-club-choice input,
+  .nrg-club-check input {
+    margin: 0.35em 0 0;
+    flex: 0 0 auto;
+    width: 1.05em;
+    height: 1.05em;
+  }
+  .nrg-club fieldset {
+    margin: 0 0 0.75em;
+    padding: 0.6em 0.8em 0.5em;
+    border: 1px solid #888;
+  }
+  .nrg-club legend {
+    padding: 0 0.35em;
+    font-size: 20px;
+  }
+  .nrg-club-hp {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .nrg-club form {
+    position: relative;
+  }
+
+	.nrg-club-signup > *, .nrg-club > *, .nrg-club-contribute > * {
+	max-width: 680px;
+	margin-left: auto;
+	margin-right: auto;
+	}
+
+  html.dark .nrg-club {
+    color: #e8e2d6;
+  }
+  html.dark .nrg-club-signup {
+    background: #2a241c;
+    border-color: #888;
+  }
+  html.dark .nrg-club-contribute {
+    background: #222018;
+    border-color: #888;
+  }
+  html.dark .nrg-club-kicker {
+    color: #d7b48a;
+  }
+  html.dark .nrg-club input[type="text"],
+  html.dark .nrg-club input[type="email"],
+  html.dark .nrg-club textarea {
+    color: #e8e2d6;
+    background: #1a1a1a;
+    border-color: #777;
+  }
+  html.dark .nrg-club input[type="file"] {
+    color: #e8e2d6;
+  }
+  html.dark .nrg-club fieldset {
+    border-color: #777;
+  }
+  html.dark .nrg-club button {
+    background: #4a1c16;
+    border-color: #c47a70;
+    color: #fff;
+  }
+  html.dark .nrg-club button:hover {
+    background: #8a1f12;
+    border-color: #ff7b6b;
+  }
+  html.dark .nrg-club input:focus,
+  html.dark .nrg-club textarea:focus,
+  html.dark .nrg-club button:focus {
+    outline-color: #ff7b6b;
+  }
+
+  @media (max-width: 600px) {
+    .nrg-club {
+      font-size: 20px;
+    }
+    .nrg-club-signup,
+    .nrg-club-contribute {
+      padding: 0.9em 0.8em 1em;
+    }
+    .nrg-club-signup-form,
+    .nrg-club-signup-form .nrg-club-actions {
+      display: block;
+      width: 100%;
+    }
+    .nrg-club-signup-form button {
+      width: 100%;
+      margin-top: 0.55em;
+    }
+  }
+
+
+/* New River Genealogy — optional uniform page width
+ *
+ * Matches the containing panel on the revised genealogical reports page
+ * (shop-redesign.html .shop-shell): 90% of the viewport, capped at 1080px,
+ * slightly wider (94%) on small screens.
+ *
+ * This file does not change typography, colors, or the white/transparent
+ * background and border (those stay in css.css on the `table` rule).
+ *
+ * Rollout: upload this file to the site root, add
+ *   <link href="site-width.css" rel="stylesheet">
+ * after css.css (use href="../site-width.css" on pages in a subfolder),
+ * and add class="page-container" to the outer <table width="90%"> on
+ * each page. To revert, remove the class and the stylesheet link, or
+ * delete the max-width rule below.
+ */
+
+table.page-container,
+.page-container {
+  width: 90%;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 799px) {
+  table.page-container,
+  .page-container {
+    width: 94%;
+  }
+}
+
+/* Keep images from overflowing the narrower cap.
+   max-width only; height is left alone so small decorative images
+   that set height (for example the 20px header gifs) do not resize. */
+.page-container img {
+  max-width: 100%;
+}
+
+/* Inner layout tables should not exceed the outer panel. */
+.page-container table {
+  max-width: 100%;
+}
+
+
+/* nav-donate.css
+   Responsive, accessible replacements for the homepage drop-downs
+   (old: min-width 750px, columns: 3, hover-only) and the 259px Square
+   donate widget on newrivergenealogy.org.
+
+   Link this stylesheet AFTER css.css. No frameworks, no CDN, and no
+   JavaScript is required. Menus use <details>/<summary>. On current
+   browsers, <details name="..."> keeps only one menu open at a time.
+
+   Also reusable on prehistory.html, which uses the same drop-down pattern.
+*/
+
+/* ---------- Nav rows ---------- */
+
+.nrg-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 12px;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.nrg-nav > img {
+  flex: 0 0 auto;
+  height: 20px;
+  width: auto;
+  vertical-align: middle;
+}
+
+/* ---------- Disclosure menus (details/summary) ---------- */
+
+.nrg-menu {
+  display: inline-block;
+  position: static; /* panel positions against .nrg-nav, not the button */
+  margin: 0;
+}
+
+.nrg-menu > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-block;
+  box-sizing: border-box;
+  background-color: blue;
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-family: sans-serif;
+  line-height: 1.2;
+  border: none;
+  border-radius: 4px;
+}
+
+.nrg-menu > summary::-webkit-details-marker,
+.nrg-menu > summary::marker {
+  display: none;
+  content: "";
+}
+
+.nrg-menu > summary::after {
+  content: " \25BE";
+  font-size: 0.85em;
+}
+
+.nrg-menu[open] > summary::after {
+  content: " \25B4";
+}
+
+.nrg-menu > summary:hover,
+.nrg-menu[open] > summary {
+  background-color: #298bd9;
+}
+
+.nrg-menu-panel {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 100%;
+  margin-top: 6px;
+  z-index: 40;
+  box-sizing: border-box;
+  width: min(46rem, 100%);
+  max-width: calc(100vw - 24px);
+  background-color: #f9f9f9;
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  padding: 8px;
+  display: grid;
+  /* Use rem (root 16px), not em, because the site body font-size is 22px.
+     14em would be 308px and force 2 tall columns on desktop. */
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0 0.5rem;
+  /* Internal scroll only as a last resort on wide screens. */
+  max-height: min(70vh, 32rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nrg-menu-panel a {
+  color: #ff0000;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-family: "Garamond12R", "Garamond", serif;
+}
+
+.nrg-menu-panel a:hover,
+.nrg-menu-panel a:focus {
+  background-color: #f1f1f1;
+  color: #ff0000;
+  text-decoration: none;
+}
+
+/* ---------- Link-only nav buttons (not menus) ---------- */
+
+a.nrg-nav-btn {
+  display: inline-block;
+  box-sizing: border-box;
+  background-color: blue;
+  color: #fff !important;
+  text-decoration: none !important;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-family: sans-serif;
+  line-height: 1.2;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+a.nrg-nav-btn:hover,
+a.nrg-nav-btn:focus {
+  background-color: #298bd9;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+/* ---------- Visible keyboard focus ---------- */
+
+.nrg-menu > summary:focus,
+a.nrg-nav-btn:focus,
+a.nrg-donate-btn:focus,
+.nrg-menu-panel a:focus {
+  outline: 2px solid #8a1f12;
+  outline-offset: 2px;
+}
+
+.nrg-menu > summary:focus:not(:focus-visible),
+a.nrg-nav-btn:focus:not(:focus-visible),
+a.nrg-donate-btn:focus:not(:focus-visible),
+.nrg-menu-panel a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.nrg-menu > summary:focus-visible,
+a.nrg-nav-btn:focus-visible,
+a.nrg-donate-btn:focus-visible,
+.nrg-menu-panel a:focus-visible {
+  outline: 2px solid #8a1f12;
+  outline-offset: 2px;
+}
+
+/* ---------- Donate button (replaces the 259px Square widget) ---------- */
+
+.nrg-donate {
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+a.nrg-donate-btn {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 16rem;
+  min-height: 48px;
+  padding: 0.7em 1.4em;
+  font-size: 18px;
+  font-family: sans-serif;
+  font-weight: bold;
+  line-height: 1.3;
+  color: #fff !important;
+  background-color: blue;
+  text-align: center;
+  text-decoration: none !important;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1) inset;
+}
+
+a.nrg-donate-btn:hover,
+a.nrg-donate-btn:focus {
+  background-color: #298bd9;
+  color: #fff !important;
+  text-decoration: none !important;
+}
+
+/* ---------- Narrow screens: single-column, full-width lists ---------- */
+
+@media (max-width: 600px) {
+  .nrg-menu {
+    width: 100%;
+  }
+
+  .nrg-menu > summary,
+  a.nrg-nav-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nrg-menu-panel {
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 6px;
+    grid-template-columns: 1fr;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* Let the page scroll instead of a nested scroller on phones. */
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* Decorative pumpkin separators sit awkwardly between stacked full-width buttons. */
+  .nrg-nav > img {
+    display: none;
+  }
+
+  a.nrg-donate-btn {
+    max-width: 100%;
+  }
+
+  /* The old 259px widget forced the 3-column footer wider than a phone.
+     Stack the footer cells so the fluid Donate button can use the full width. */
+  #footer table,
+  #footer tbody,
+  #footer tr,
+  #footer td {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #footer td {
+    padding: 12px 8px;
+  }
+
+  /* Keep the existing height=120 portraits; only prevent them overflowing the cell. */
+  #footer img {
+    max-width: 100%;
+  }
+}
+
+/* ---------- Dark mode (pairs with darkmode.js / html.dark) ---------- */
+
+html.dark .nrg-menu > summary,
+html.dark a.nrg-nav-btn,
+html.dark a.nrg-donate-btn {
+  background-color: #1f4f8a;
+  color: #fff !important;
+}
+
+html.dark .nrg-menu > summary:hover,
+html.dark .nrg-menu[open] > summary,
+html.dark a.nrg-nav-btn:hover,
+html.dark a.nrg-nav-btn:focus,
+html.dark a.nrg-donate-btn:hover,
+html.dark a.nrg-donate-btn:focus {
+  background-color: #2f6db5;
+}
+
+html.dark .nrg-menu-panel {
+  background-color: #222;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+html.dark .nrg-menu-panel a {
+  color: #ff7b6b;
+}
+
+html.dark .nrg-menu-panel a:hover,
+html.dark .nrg-menu-panel a:focus {
+  background-color: #333;
+  color: #ff7b6b;
+  text-decoration: none;
+}
+
+html.dark .nrg-menu > summary:focus-visible,
+html.dark a.nrg-nav-btn:focus-visible,
+html.dark a.nrg-donate-btn:focus-visible,
+html.dark .nrg-menu-panel a:focus-visible {
+  outline-color: #8fc4ff;
+}
+
+
+/* ---------- Header search (stops the default ~205px input overflowing a 33% cell) ---------- */
+
+.nrg-header-bar,
+.nrg-header-bar td,
+.nrg-header-search-cell {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.nrg-header-search {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3em 0.5em;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.nrg-header-search #search-query {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 14rem;
+  min-width: 0;
+  flex: 1 1 7rem;
+}
+
+.nrg-header-search button[type="submit"] {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+/* ---------- Two-column article table (Featured Pages / Source Collections) ---------- */
+
+.nrg-article-cols {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.nrg-article-cols td {
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.nrg-article-cols img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Narrow screens: stack the header bar and the article columns ---------- */
+
+@media (max-width: 600px) {
+  .nrg-header-bar,
+  .nrg-header-bar tbody,
+  .nrg-header-bar tr,
+  .nrg-header-bar td,
+  .nrg-article-cols,
+  .nrg-article-cols tbody,
+  .nrg-article-cols tr,
+  .nrg-article-cols td {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .nrg-header-bar td {
+    text-align: center;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .nrg-header-search #search-query {
+    max-width: 100%;
+  }
+
+  .nrg-article-cols td {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} | {{site_name}}</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" type="image/x-icon" href="{{root}}images/favicon.ico">
+<link rel="stylesheet" href="{{root}}css/viewer.css">
+<link rel="stylesheet" href="{{root}}css/darkmode.css">
+<script src="{{root}}js/darkmode.js"></script>
+<script>document.documentElement.classList.remove('nojs'); document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#viewer">Skip to the document scans</a>
+
+<div class="sheet">
+<hr>
+<header class="masthead">
+  <div class="side">{{masthead_left}}</div>
+  <div class="title">
+    <div class="org">{{site_name}}</div>
+    <div class="sub">{{site_tagline}}</div>
+  </div>
+  <div class="side r">{{collection_credit}}<br>{{id}}</div>
+</header>
+<hr>
+
+<div class="crumbs">
+  <nav aria-label="Breadcrumb">
+    <ol>
+      <li><a href="{{root}}index.html">Historic Documents</a></li>
+      <li aria-current="page">{{title}}</li>
+    </ol>
+  </nav>
+  <div class="docnav" role="group" aria-label="Previous and next document">
+    {{prev_next}}
+  </div>
+</div>
+
+{{era_banner}}
+
+<div class="doc-title">
+  <h1>{{title}} <span class="status-label {{status}}">{{status_label}}</span></h1>
+  <div class="sub">{{subtitle}}</div>
+</div>
+
+<section class="docket-strip" aria-label="Document details">
+  <dl>
+    <div class="cell"><dt>Type</dt><dd>{{type}}</dd></div>
+    <div class="cell"><dt>Date</dt><dd>{{date_html}}</dd></div>
+    <div class="cell"><dt>County</dt><dd>{{counties}}</dd></div>
+    <div class="cell"><dt>People</dt><dd>{{people_html}}</dd></div>
+    <div class="cell"><dt>Places</dt><dd>{{places_html}}</dd></div>
+    <div class="cell"><dt>Identifier</dt><dd>{{id}}</dd></div>
+  </dl>
+</section>
+
+<div class="cols">
+<main>
+  <h2 class="col-head" style="margin-top:0">The document</h2>
+
+{{viewer_block}}
+
+  {{front_only_note}}
+
+  <section class="transcription" id="transcript" aria-label="Transcription or notes">
+    {{transcription}}
+    <div id="margin-note" role="note" aria-live="polite"><span class="nt"></span><span class="nb"></span></div>
+  </section>
+</main>
+
+<aside>
+  <section class="box people" aria-labelledby="who-h">
+    <h2 id="who-h">People in this document</h2>
+    {{people_panel}}
+  </section>
+  <section class="box" aria-labelledby="plc-h">
+    <h2 id="plc-h">Places</h2>
+    {{places_panel}}
+  </section>
+  {{enslaved_panel}}
+  <section class="box" aria-labelledby="gl-h">
+    <h2 id="gl-h">Glossary notes</h2>
+    {{glossary_panel}}
+  </section>
+  {{term_notes_panel}}
+  <section class="box" aria-labelledby="src-h">
+    <h2 id="src-h">Source, rights, credit</h2>
+    <p class="source-line">{{source}}</p>
+    <p class="rights">{{rights}}</p>
+    <p class="credit-line">{{credit_line}}</p>
+    {{anomalies_html}}
+  </section>
+</aside>
+</div>
+
+<hr>
+<footer class="page-foot">{{site_name}} · {{collection_credit}} · Do not hand-edit this generated page.</footer>
+</div>
+
+<dialog id="lb" aria-label="Full-size scan">
+  <div class="lbhead">
+    <span class="ttl" id="lbTitle">Full size</span>
+    <button type="button" class="btn small" id="lbClose">Close</button>
+  </div>
+  <div class="lbbody"><img id="lbImg" class="scan no-invert" src="" alt=""></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>window.DOC = {{doc_json}};</script>
+<script>window.DOC_TERMS = {{doc_terms_json}};</script>
+<script src="{{root}}js/viewer.js"></script>
+</body>
+</html>

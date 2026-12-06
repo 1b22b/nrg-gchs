@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historic Documents | {{site_name}}</title>
+<meta name="description" content="A sample index of historic documents from the Giles County Historical Society collection, presented by New River Genealogy.">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="stylesheet" href="css/viewer.css">
+<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/darkmode.css">
+<script src="js/darkmode.js"></script>
+<script>document.documentElement.classList.remove('nojs'); document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to the document list</a>
+<div class="sheet">
+<hr>
+<header class="masthead">
+  <div class="side">Giles County, Virginia<br>and the New River region</div>
+  <div class="title">
+    <div class="org">{{site_name}}</div>
+    <div class="sub">{{site_tagline}}</div>
+  </div>
+  <div class="side r">{{collection_credit}}</div>
+</header>
+<hr>
+
+<h1>Historic Documents</h1>
+<p>A sample from the Giles County Historical Society collection. Use the filters to browse by era, county, type, people, places, or status. Era art on the chips is placeholder art.</p>
+
+<div class="filters" role="search">
+  <h2>Filter and sort</h2>
+  <div class="filter-row">
+    <label for="q">Search</label>
+    <input id="q" type="search" placeholder="Name, place, word…">
+  </div>
+  <div class="filter-row">
+    <span>Era</span>
+    <div class="era-chips" role="group" aria-label="Filter by era">
+      {{era_chips}}
+    </div>
+  </div>
+  <div class="filter-row">
+    <label for="filter-county">County</label>
+    <select id="filter-county"></select>
+    <label for="filter-type">Type</label>
+    <select id="filter-type"></select>
+    <label for="filter-person">People</label>
+    <select id="filter-person"></select>
+    <label for="filter-place">Places</label>
+    <select id="filter-place"></select>
+    <label for="filter-status">Status</label>
+    <select id="filter-status">
+      <option value="">All statuses</option>
+      <option value="draft">Not Transcribed</option>
+      <option value="verified">Transcribed</option>
+    </select>
+    <label><input id="filter-enslaved" type="checkbox"> Enslaved people named</label>
+  </div>
+  <div class="sort-row">
+    <div>
+      <label for="sort">Sort</label>
+      <select id="sort">
+        <option value="date">Date</option>
+        <option value="title">Title</option>
+        <option value="type">Type</option>
+        <option value="id">Identifier</option>
+      </select>
+    </div>
+    <div class="results-count" id="results-count"></div>
+  </div>
+</div>
+
+<ul class="doc-list" id="doc-list" id="results"></ul>
+
+<hr>
+<footer class="page-foot">{{site_name}} · {{collection_credit}} · Generated index; do not hand-edit.</footer>
+</div>
+<script src="js/search.js"></script>
+</body>
+</html>

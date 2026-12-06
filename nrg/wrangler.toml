@@ -1,0 +1,8 @@
+# Cloudflare Pages (do not deploy from this pass).
+# From the doc-engine folder, after a successful build:
+#   npx wrangler pages deploy dist --project-name nrg-documents
+#
+# Or, if this folder is later published as a Pages project with
+# wrangler pages deploy, set the output directory to dist.
+name = "nrg-documents"
+pages_build_output_dir = "dist"

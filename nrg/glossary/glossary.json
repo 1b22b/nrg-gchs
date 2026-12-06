@@ -1,0 +1,140 @@
+{
+  "_comment": "Places and people with date-ranged notes. Thumbnails are optional; display at 120–160px, files saved at 2x, transparent PNG/WebP. Match catalog 'places' and 'people' labels (or ids) to show a note in the document context panel.",
+  "entries": [
+    {
+      "id": "giles-courthouse",
+      "kind": "place",
+      "label": "Giles County Courthouse, Pearisburg",
+      "aliases": [
+        "the courthouse",
+        "Giles Courthouse",
+        "Giles Court House",
+        "courthouse"
+      ],
+      "link": "https://www.dhr.virginia.gov/historic-registers/279-0003/",
+      "thumbnail": "thumbs/giles-courthouse.svg",
+      "credit": "Placeholder silhouette (not a historic photograph). Replace with a credited image when one is approved.",
+      "notes": [
+        {
+          "from": "1806",
+          "to": "1807",
+          "text": "The justices of the new Giles County first met on May 16, 1806, at the house of George Pearis. A temporary log courthouse served from 1806 to 1808; Pearis supplied the stone and timber for the county's buildings.",
+          "sources": [
+            "Virginia Historic Landmarks Commission staff, National Register nomination for Giles County Courthouse, VLR/NRHP no. 279-0003 (1982), https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/279-0003_Giles_County_Courthouse_1982_Final_Nomination.pdf",
+            "Town of Pearisburg, “History of Pearisburg,” https://www.pearisburg.org/1224/History-of-Pearisburg"
+          ]
+        },
+        {
+          "from": "1808",
+          "to": "1835",
+          "text": "A two-story stone courthouse, built by Henry and Samson Smith, served from 1808 until 1836. Writs from these years that say only “the courthouse” refer to this building, not the brick courthouse standing today.",
+          "sources": [
+            "Virginia Historic Landmarks Commission staff, National Register nomination for Giles County Courthouse, VLR/NRHP no. 279-0003 (1982), https://www.dhr.virginia.gov/VLR_to_transfer/PDFNoms/279-0003_Giles_County_Courthouse_1982_Final_Nomination.pdf",
+            "Town of Pearisburg, “History of Pearisburg,” https://www.pearisburg.org/1224/History-of-Pearisburg"
+          ]
+        },
+        {
+          "from": "1836",
+          "to": null,
+          "text": "The present Federal-style brick courthouse, the town’s principal landmark, was built in 1836 by Thomas Mercer. Its two-story central block has a steep hipped roof and an octagonal cupola; flanking wings were added soon after. A two-story portico was added about 1900. In May 1862 the courthouse square was the scene of an encounter between Union and Confederate troops, recorded in the diary of Lt. Col. Rutherford B. Hayes. The building was listed on the Virginia Landmarks Register on 20 July 1982 and the National Register of Historic Places on 9 September 1982 (NRHP 82004560).",
+          "sources": [
+            "Virginia Department of Historic Resources, “Giles County Courthouse,” VLR/NRHP no. 279-0003, https://www.dhr.virginia.gov/historic-registers/279-0003/",
+            "Virginia Historic Landmarks Commission staff, National Register nomination for Giles County Courthouse (July 1982)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pearisburg",
+      "kind": "place",
+      "label": "Pearisburg, Virginia",
+      "aliases": [
+        "Pearisburg",
+        "Giles C.H.",
+        "Giles Court House"
+      ],
+      "link": "https://www.dhr.virginia.gov/historic-registers/279-0012/",
+      "thumbnail": "",
+      "credit": "",
+      "notes": [
+        {
+          "from": "1806",
+          "to": null,
+          "text": "County seat of Giles County. The town was laid out in 1806 on land donated by Col. George Pearis, on a grid around a public square at Main Street and Wenonah Avenue.",
+          "sources": [
+            "Virginia Department of Historic Resources, “Pearisburg Historic District,” VLR/NRHP no. 279-0012, https://www.dhr.virginia.gov/historic-registers/279-0012/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giles-county",
+      "kind": "place",
+      "label": "Giles County, Virginia",
+      "aliases": [
+        "Giles County",
+        "County of Giles"
+      ],
+      "link": "",
+      "thumbnail": "",
+      "credit": "",
+      "notes": [
+        {
+          "from": "1806",
+          "to": null,
+          "text": "Formed in 1806. The sheriff’s bailiwick and the county court’s jurisdiction in these records.",
+          "sources": [
+            "Virginia Department of Historic Resources, “Giles County Courthouse,” VLR/NRHP no. 279-0003."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camp-narrows",
+      "kind": "place",
+      "label": "Camp Narrows (Narrows of New River)",
+      "aliases": [
+        "Camp Narrows",
+        "Narrows of New River",
+        "The Narrows",
+        "Narrows"
+      ],
+      "link": "",
+      "thumbnail": "",
+      "credit": "",
+      "notes": [
+        {
+          "from": "1861",
+          "to": "1865",
+          "text": "Confederate camp and headquarters at the Narrows of the New River in Giles County, frequently named in soldiers’ letters and in orders issued from the camp.",
+          "sources": [
+            "Document texts in the Giles County Historical Society Civil War letters (Camp Narrows datelines, 1862–1864)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "david-french",
+      "kind": "person",
+      "label": "David French",
+      "aliases": [
+        "David French",
+        "D. French"
+      ],
+      "link": "",
+      "thumbnail": "",
+      "credit": "",
+      "notes": [
+        {
+          "from": "1806",
+          "to": "1840",
+          "text": "Clerk of the Giles County Court. His distinctive hand and the initials after his name (read as CGC, Clerk, Giles County) appear on many early writs, including the 1811 Lybrook v. Millirons capias.",
+          "sources": [
+            "Giles County court records in this collection; Society transcription of the Lybrook v. Millirons capias.",
+            "David French Script Guide (Giles County Historical Society)."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+  <div class="ttabs" role="tablist" aria-label="Side of the document">
+    <button type="button" role="tab" id="tab-front" aria-controls="tp-front" aria-selected="true">Front</button>
+    <button type="button" role="tab" id="tab-back" aria-controls="tp-back" aria-selected="false" tabindex="-1">Back</button>
+  </div>
+
+  <div class="tpanel-wrap">
+    <div class="topts">
+      <div class="group"><span id="splabel">Spelling:</span>
+        <span class="seg" role="group" aria-labelledby="splabel">
+          <button type="button" id="spDip" aria-pressed="true">As written</button><button type="button" id="spMod" aria-pressed="false">Modernized</button>
+        </span>
+      </div>
+    </div>
+    <ul class="legend" aria-label="Key to the transcription">
+      <li><span class="sw-p">Printed form</span></li>
+      <li><span class="sw-h">Handwritten (clerk&rsquo;s fill-ins)</span></li>
+      <li><span class="u" style="cursor:default">uncertain reading</span></li>
+      <li><a class="person" href="#" data-placeholder="The person index" onclick="return false">linked name</a></li>
+      <li><button type="button" class="mn" tabindex="-1" aria-hidden="true" style="cursor:default">margin note</button></li>
+    </ul>
+
+    <!-- FRONT -->
+    <div class="tpanel" id="tp-front" role="tabpanel" aria-labelledby="tab-front">
+      <p class="hint">Printed writ form; the handwriting fills in the blanks. Lines are broken as on the scan.</p>
+      <p class="tx" id="tx-front">
+        <span class="ln">THE Commonwealth of Virginia, to the Sheriff of <span class="h">Giles</span> County</span>
+        <span class="ln">greeting: We command you to take <span class="h"><a class="person" href="people.html#david-millirons" data-placeholder="The person index" data-p="millirons">David Millirons</a></span></span>
+        <span class="ln">if <span class="h">he</span> be found within your <button type="button" class="mn" data-g="bailiwick">bailiwick</button>, and <span class="h">him</span> <span class="d">ſafely</span><span class="m">safely</span> keep, <span class="d">ſo</span><span class="m">so</span> that you</span>
+        <span class="ln">have <span class="h">his</span> body before the <span class="d">juſtices</span><span class="m">justices</span> of our County court of <span class="h">Giles</span></span>
+        <span class="ln">at the courthouse, on the <span class="h"><span class="d">4 Tuesday</span><span class="m">4th Tuesday</span></span> in <span class="h"><span class="d">Dec&rsquo;r</span><span class="m">December</span></span> next, to <span class="d">anſwer</span><span class="m">answer</span></span>
+        <span class="ln ind"><span class="h"><a class="person" href="https://newrivergenealogy.org/families/lybrook.html" data-p="lybrook">Philip Lybrook</a> of a <button type="button" class="mn" data-g="plea">plea of Debt</button> of $26.21 <span class="d">cts</span><span class="m">cents</span></span></span>
+        <span class="ln ind"><span class="h"><button type="button" class="mn" data-g="damage">Damage</button> $26</span></span>
+        <span class="ln">And have then and there this writ. <span class="d"><button type="button" class="mn" data-g="longs">Witneſs</button></span><span class="m">Witness</span> <span class="h"><a class="person" href="people.html#david-french" data-placeholder="The person index" data-p="french">David French</a></span> Clerk</span>
+        <span class="ln">of our <span class="d">ſaid</span><span class="m">said</span> court, this <span class="h">29th</span> day of <span class="h"><span class="d">Oct&rsquo;r</span><span class="m">October</span></span> <span class="h">1811</span>, in the <span class="h"><button type="button" class="mn" data-g="year36">36</button></span> year</span>
+        <span class="ln">of the Commonwealth.</span>
+        <span class="ln sig"><span class="h"><a class="person" href="people.html#david-french" data-placeholder="The person index" data-p="french">David French</a> <span class="d"><button type="button" class="mn" data-g="cgc">CGC</button></span><span class="m">Clerk, Giles County</span></span></span>
+      </p>
+    </div>
+
+    <!-- BACK -->
+    <div class="tpanel" id="tp-back" role="tabpanel" aria-labelledby="tab-back">
+      <p class="hint">Everything on the back is handwritten. Lines are broken as on the scan.</p>
+
+      <h3>Note written sideways (left side)</h3>
+      <p class="hint">Turn the scan with <em>Rotate</em> to read it upright.</p>
+      <p class="tx allhand" id="tx-back-note">
+        <span class="ln">This is an action of debt founded on a</span>
+        <span class="ln"><button type="button" class="mn" data-g="seal">note under <span class="d">Seal</span><span class="m">seal</span></button> for the payment of money<span class="m">;</span></span>
+        <span class="ln"><button type="button" class="mn" data-g="bail">appearance bail</button> is to be <span class="d">Required</span><span class="m">required.</span></span>
+        <span class="ln sig"><a class="person" href="people.html#j-chapman" data-placeholder="The person index" data-p="chapman"><span class="u" tabindex="0">J.<span class="tip" role="tooltip">The first initial is uncertain.</span></span> Chapman</a></span>
+      </p>
+
+      <h3>Endorsement</h3>
+      <p class="tx allhand" id="tx-back-endorse">
+        <span class="ln"><a class="person" href="https://newrivergenealogy.org/families/lybrook.html" data-p="lybrook">Lybrook</a></span>
+        <span class="ln">vs<span class="m">.</span> <span class="u" tabindex="0">Copy<span class="tip" role="tooltip">Uncertain reading. The Society&rsquo;s working transcription marks this word as unintelligible.</span></span></span>
+        <span class="ln rule"><a class="person" href="people.html#david-millirons" data-placeholder="The person index" data-p="millirons">Millirons</a></span>
+      </p>
+
+      <h3>Sheriff&rsquo;s return</h3>
+      <p class="tx allhand" id="tx-back-return">
+        <span class="ln"><button type="button" class="mn" data-g="notexec">not <span class="d">Executed</span><span class="m">executed</span></button></span>
+        <span class="ln">for the want</span>
+        <span class="ln">of time</span>
+        <span class="ln"><a class="person" href="people.html#j-mcdonald" data-placeholder="The person index" data-p="jmcdonald">J. McDonald</a> <button type="button" class="mn" data-g="ds">D.S.</button></span>
+        <span class="ln">for <a class="person" href="people.html#e-mcdonald" data-placeholder="The person index" data-p="emcdonald">E. McDonald</a></span>
+      </p>
+    </div>
+
+    <p class="topts" style="border:0;margin:6px 0 0;padding:0;font-size:16px;color:#555">
+      Modernized spelling expands abbreviations, standardizes capitals and replaces the long s. It adds nothing that is not on the page.
+    </p>
+  </div>
+
+
+<!-- What happened next -->
+<section class="box next" aria-labelledby="next-h" style="margin-top:22px">
+  <h2 id="next-h">What happened next</h2>
+  <p>The writ was re-issued on 30 December 1811, with the added wording &ldquo;as here before you have been commanded to take.&rdquo; The back of the re-issued writ reads:</p>
+  <p class="tx allhand" style="font-size:21px;margin:4px 0 8px 14px">
+    <span class="ln">Executed the <span class="u" tabindex="0">2th<span class="tip" role="tooltip">Uncertain reading.</span></span> Day of January &amp; Bail<span class="d">[e]</span><span class="m">e</span>d by <span class="u" tabindex="0">Alexander Bevors<span class="tip" role="tooltip">Uncertain reading.</span></span>, Joseph McDonald &amp; <span class="u" tabindex="0">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tip" role="tooltip">First name or initial not read.</span></span> McDonald</span>
+  </p>
+  <p><a href="documents/court-records/box-01/sleeve-01-item-02.html" data-placeholder="Sleeve 1, Item 2" aria-disabled="true">Sleeve 1, Item 2: the re-issued writ</a> <small>(not yet in this prototype)</small></p>
+</section>
+
+<!-- Citation -->
+<section class="cite box" aria-labelledby="cite-h" style="margin-top:22px">
+  <h2 id="cite-h">Cite this document</h2>
+  <blockquote id="citeText">Capias, <i>Philip Lybrook v. David Millirons</i>, Giles County Court, 29 October 1811. Giles County Court Records, Box 1, Sleeve 01, Item 1. Giles County Historical Society, Giles County, Virginia. <span class="ph">[Page address to be assigned]</span>. Accessed <span id="accessed">[date]</span>.</blockquote>
+  <button type="button" class="btn small" id="copyCite">Copy citation</button>
+  <span id="copyMsg" role="status" aria-live="polite" style="font-size:16px;margin-left:8px"></span>
+</section>

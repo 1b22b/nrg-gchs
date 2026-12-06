@@ -1,0 +1,10 @@
+# Built site (regenerate with scripts/build.py)
+*/dist/
+# Full-size scans stay on your own computer
+*/originals/*/
+# Preview screenshots
+*/screenshots/
+__pycache__/
+*.pyc
+.DS_Store
+.wrangler/

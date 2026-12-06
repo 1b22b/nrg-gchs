@@ -1,0 +1,101 @@
+/* Dark-mode rules extracted from the live newrivergenealogy.org css.css
+   (there is no standalone darkmode.css on the live site; these rules live in css.css).
+   Fetched 6 Dec 2026. */
+
+	html.dark a.dropbtn,
+	html.dark a.dropbtn:hover {
+		display: inline-block;
+		color: white;
+		text-decoration: none;
+		font-size: 16px;
+		font-family: sans-serif;
+		break-inside: avoid;
+	}
+
+	.column-image {
+
+	}
+
+	#footer {
+	clear: both;
+	text-align: center;
+	width: 100%;
+	}
+	
+	.search-result {
+
+	
+	}
+
+	.divider-container {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 40px 0;
+	}
+	
+	.divider-line {
+	width: 100%;
+	border: none;
+	border-top: 2px solid #ccc;
+	}
+
+	.footer-img {
+	position: absolute;
+	width: 150px
+	}
+
+/* ===== Dark mode for newrivergenealogy.org ===== */
+
+html.dark body {
+  color: #e8e2d6;
+  background-color: #111;
+}
+
+/* Dim the background photo instead of hiding it */
+html.dark body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: -1;
+  pointer-events: none;
+}
+
+html.dark table {
+  background: rgba(28, 28, 30, 0.97);
+  border-color: #555;
+  color: #e8e2d6;
+}
+
+html.dark a        { color: #ff7b6b; }
+html.dark a:hover  { color: #8fc4ff; }
+
+html.dark .dropbtn            { background-color: #1f4f8a; }
+html.dark .dropbtn a            { color: white; }
+html.dark .dropdown:hover .dropbtn { background-color: #2f6db5; }
+html.dark .dropdown-content   { background-color: #222; box-shadow: 0 8px 16px rgba(0,0,0,0.6); }
+html.dark .dropdown-content a { color: #ff7b6b; }
+html.dark .dropdown-content a:hover { background-color: #333; }
+
+/* Soften photos and scans slightly so they don't glare */
+html.dark img { filter: brightness(0.88); }
+
+/* Toggle button */
+#theme-toggle {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1000;
+  padding: 6px 12px;
+  font-size: 16px;
+  font-family: 'Garamond12R', 'Garamond', serif;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #f9f9f9;
+  color: #222;
+  cursor: pointer;
+}
+html.dark #theme-toggle { background: #333; color: #eee; border-color: #666; }
+

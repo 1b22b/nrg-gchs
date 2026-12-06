@@ -1,0 +1,2 @@
+Put full-size scans here, one folder per document ID (for example B1-S01-I01/01-front.jpg).
+These folders are not uploaded to GitHub; keep them on your own computer.

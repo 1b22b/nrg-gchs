@@ -1,0 +1,125 @@
+{
+  "_comment": "Inclusive year ranges. Edit this file to change era labels or bounds. Era is computed from date_sortable unless era_override is set on a catalog row.",
+  "eras": [
+    {
+      "id": "colonial",
+      "label": "Colonial",
+      "start": null,
+      "end": 1782,
+      "accent": "#6b5344",
+      "tint": "#f3ebe3",
+      "dark_tint": "#3a2f28",
+      "art": "eras/colonial.svg",
+      "icon": "eras/colonial.svg",
+      "dark_accent": "#c4a890"
+    },
+    {
+      "id": "early-republic",
+      "label": "Early Republic",
+      "start": 1783,
+      "end": 1800,
+      "accent": "#7a5a1f",
+      "tint": "#f7f0dc",
+      "dark_tint": "#3a3424",
+      "art": "eras/early-republic.svg",
+      "icon": "eras/early-republic.svg",
+      "dark_accent": "#d4b56a"
+    },
+    {
+      "id": "jeffersonian",
+      "label": "Jeffersonian",
+      "start": 1801,
+      "end": 1828,
+      "accent": "#3d5a3a",
+      "tint": "#eef3e8",
+      "dark_tint": "#2a3328",
+      "art": "eras/jeffersonian.svg",
+      "icon": "eras/jeffersonian.svg",
+      "dark_accent": "#9cbf96"
+    },
+    {
+      "id": "jacksonian",
+      "label": "Jacksonian",
+      "start": 1829,
+      "end": 1849,
+      "accent": "#8a4a1a",
+      "tint": "#f8eee4",
+      "dark_tint": "#3a2e24",
+      "art": "eras/jacksonian.svg",
+      "icon": "eras/jacksonian.svg",
+      "dark_accent": "#e0a060"
+    },
+    {
+      "id": "antebellum",
+      "label": "Antebellum (1850s)",
+      "start": 1850,
+      "end": 1860,
+      "accent": "#5a3d5a",
+      "tint": "#f3eaf3",
+      "dark_tint": "#322830",
+      "art": "eras/antebellum.svg",
+      "icon": "eras/antebellum.svg",
+      "dark_accent": "#c9a0c9"
+    },
+    {
+      "id": "civil-war",
+      "label": "Civil War",
+      "start": 1861,
+      "end": 1865,
+      "accent": "#6a1f1f",
+      "tint": "#f6e8e8",
+      "dark_tint": "#3a2424",
+      "art": "eras/civil-war.svg",
+      "icon": "eras/civil-war.svg",
+      "dark_accent": "#e09090"
+    },
+    {
+      "id": "reconstruction",
+      "label": "Reconstruction",
+      "start": 1866,
+      "end": 1877,
+      "accent": "#1f4f6a",
+      "tint": "#e8f0f4",
+      "dark_tint": "#243038",
+      "art": "eras/reconstruction.svg",
+      "icon": "eras/reconstruction.svg",
+      "dark_accent": "#7eb3d0"
+    },
+    {
+      "id": "gilded-age",
+      "label": "Gilded Age",
+      "start": 1878,
+      "end": 1913,
+      "accent": "#8a7a1f",
+      "tint": "#f7f4dc",
+      "dark_tint": "#3a3824",
+      "art": "eras/gilded-age.svg",
+      "icon": "eras/gilded-age.svg",
+      "dark_accent": "#d4c86a"
+    },
+    {
+      "id": "world-wars",
+      "label": "World Wars",
+      "start": 1914,
+      "end": 1945,
+      "accent": "#2f4a6a",
+      "tint": "#e8edf4",
+      "dark_tint": "#242a34",
+      "art": "eras/world-wars.svg",
+      "icon": "eras/world-wars.svg",
+      "dark_accent": "#8aadda"
+    },
+    {
+      "id": "postwar",
+      "label": "Postwar",
+      "start": 1946,
+      "end": null,
+      "accent": "#3a5a5a",
+      "tint": "#e8f2f0",
+      "dark_tint": "#243230",
+      "art": "eras/postwar.svg",
+      "icon": "eras/postwar.svg",
+      "dark_accent": "#8cbcbc"
+    }
+  ]
+}
