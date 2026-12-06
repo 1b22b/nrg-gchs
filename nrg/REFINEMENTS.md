@@ -11,3 +11,8 @@
 9. [pending] Automatic "What's New" page built from the catalog: newly added documents and new or updated transcriptions, shareable in newsletters or Facebook without writing.
 10. [pending] GCHS "Online Collections" landing page (Brian prefers the title "Online Collections" over "Historic Documents") for the GCHS version at gileshistory.org, including a featured section on the Hoge family linking to documents Madeline Hoge has shared on that line. The GCHS site's menu link from Suzy and Doak's existing site would point here.
     - Brian's brainstorm (Dec 6): three main areas/links drawing attention: (1) the old document viewer; (2) family history books and other document collections, showcasing the Johnston and Hoge families; (3) old photos of Giles County. Possibly a three-fold design. Before building, pitch three or more different design takes as mockups for Brian to choose from. A prominent link back to the Giles County Historical Society home page. More brainstorm notes may follow.
+
+**Brainstorm addendum (Dec 6, 2026):**
+- Review Madeline's (Belle-Hampton) site marketing and identify improvements she might appreciate; apply those ideas on the Online Collections landing page before sending her a note.
+- Cursive club could run in at least two places: Pearisburg (Giles County) and Dublin (Pulaski County). Plan packets/credit lines so more than one club chapter can contribute (e.g., "Transcribed by the Dublin Cursive Club").
+- Mockups and heavier work deferred to Dec 7 (after usage quota renews).
