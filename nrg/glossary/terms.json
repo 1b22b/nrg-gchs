@@ -7,15 +7,15 @@
     },
     "bailiwick": {
       "title": "Bailiwick",
-      "definition": "The area in which a sheriff has authority. Here, Giles County."
+      "definition": "The jurisdiction in which a sheriff has authority."
     },
     "plea": {
       "title": "Plea of debt",
-      "definition": "A suit to recover a fixed sum of money owed. The writ gives the sum, $26.21, and a separate damages figure."
+      "definition": "A suit to recover a fixed sum of money owed."
     },
     "damage": {
       "title": "Damage",
-      "definition": "The money claimed in addition to the debt itself, here $26."
+      "definition": "Money claimed to compensate some form of damage, in addition to a regular debt."
     },
     "seal": {
       "title": "Note under seal",
@@ -23,7 +23,7 @@
     },
     "bail": {
       "title": "Appearance bail",
-      "definition": "Security, usually given by other people, that the defendant will appear in court. The note directs that it be required."
+      "definition": "Security, usually given by other people, that the defendant will appear in court."
     },
     "notexec": {
       "title": "Not executed",
