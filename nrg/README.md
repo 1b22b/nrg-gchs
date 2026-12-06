@@ -72,7 +72,7 @@ The engine catalog lives at `catalog/catalog.csv`. Columns, with a rough Dublin 
 | `title` | Display title (dc:title). Added because pages need a heading; confirm if you want this official. |
 | `current_location` | Mutable path in the Drive collection. |
 | `counties` | Coverage (dc:coverage). Semicolon-separated. |
-| `people` | `Name (role)` entries, semicolon-separated (dc:contributor / names). |
+| `people` | `Name (role)` entries, semicolon-separated (dc:contributor / names). The index People filter lists them as “Surname, Given,” sorted by surname. For an odd name, add `{sort_name: Surname, Given}` after the name (or role), or put the original name → that form in `catalog/people-sort.json`. |
 | `enslaved_people` | Separate tag: names of enslaved people, semicolon-separated. Leave blank rather than guess. |
 | `places` | Place labels; matched to the glossary (dc:coverage). |
 | `document_type` | Controlled list in `settings/document-types.json` (dc:type). Extend the list there. |
@@ -83,7 +83,7 @@ The engine catalog lives at `catalog/catalog.csv`. Columns, with a rough Dublin 
 | `source` | dc:source. |
 | `rights` | dc:rights. |
 | `credit_line` | Credit shown on the page. |
-| `status` | `draft` or `verified`. |
+| `status` | `draft` (Not Transcribed), `unverified` (Transcribed, unverified), or `verified` (Transcribed). Use `unverified` for a draft transcription that has not been checked yet. |
 | `anomalies`, `notes` | Research notes. |
 | `images` | JSON list of `{role, original, alt, label}` for front/back/multi-page. Filled from `originals/<id>/` on build. |
 | `transcription_file` | Optional path under `catalog/`, e.g. a diplomatic HTML transcription. |
@@ -112,6 +112,19 @@ static/            CSS, JS, fonts, placeholder era art
 scripts/build.py   the one build command
 dist/              generated site (rebuildable)
 ```
+
+
+## Sorting scans into originals/
+
+`scripts/sort_scans.py` copies (it never moves or overwrites) JPEGs and other image files from a sleeve-folder archive into `originals/<document-id>/`, named `01-front.jpg`, `02-back.jpg`, or `NN-page.jpg`. It uses `current_location` in `catalog/catalog.csv`, together with the document id. A dry run is the default; pass `--apply` to copy. The script writes a CSV report of copies, unmatched catalog rows, leftover scans, and ambiguous cases (for example a sleeve of unnumbered images shared by more than one row).
+
+```bash
+python3 scripts/sort_scans.py
+python3 scripts/sort_scans.py --source /path/to/archive --dest /path/to/nrg/originals
+python3 scripts/sort_scans.py --apply --report sort_scans-report.csv
+```
+
+Defaults: source `/home/brian/Desktop/Giles Historical Documents`; destination `/home/brian/Downloads/nrg-gchs/nrg/originals`, or `originals/` next to this folder if that path does not exist. Both can be overridden. The script uses the Python standard library only.
 
 ## Placeholders in this pass
 
