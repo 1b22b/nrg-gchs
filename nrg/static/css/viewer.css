@@ -494,8 +494,10 @@ table.docket-index tr.more td { font-size: 15px; padding: 2px 12px; }
   vertical-align: middle;
 }
 .status-label.draft { background: #f7e7c4; color: #5a3d1c; }
+.status-label.unverified { background: #d9e3f2; color: #1c3a5a; }
 .status-label.verified { background: #dcead4; color: #1f4a1c; }
 html.dark .status-label.draft { background: #4a3c20; color: #f0d9a0; }
+html.dark .status-label.unverified { background: #243044; color: #b8cce6; }
 html.dark .status-label.verified { background: #243824; color: #c5e6c0; }
 
 .front-only-note, .placeholder-scan {
@@ -624,3 +626,12 @@ html.dark .u .tip { background: #1a1a1a; color: #f0ebe0; }
 html.dark .people .role { color: var(--muted); }
 
 .glossary-sources li{overflow-wrap:anywhere;word-break:break-word}
+
+/* Hide the pointer while the magnifier is over the scan; zoom-in cursor otherwise. */
+.face img { cursor: zoom-in; }
+.stage.loupe-on,
+.stage.loupe-on .scan,
+.stage.loupe-on .face,
+.stage.loupe-on .face img {
+  cursor: none;
+}

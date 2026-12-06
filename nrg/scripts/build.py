@@ -15,8 +15,12 @@ Never hand-edit files under dist/.
 """
 from __future__ import annotations
 
-# Display labels for the status field (internal values stay draft/verified).
-STATUS_LABELS = {"draft": "Not Transcribed", "verified": "Transcribed"}
+# Display labels for the status field (internal values stay draft/unverified/verified).
+STATUS_LABELS = {
+    "draft": "Not Transcribed",
+    "unverified": "Transcribed, unverified",
+    "verified": "Transcribed",
+}
 import argparse
 import csv
 import json
@@ -25,6 +29,8 @@ import shutil
 import sys
 from html import escape
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from person_sort import extract_sort_override, unique_people_options
 
 try:
     from PIL import Image, ImageOps
@@ -656,10 +662,34 @@ def match_mention(name: str, mentions: dict):
     return None, None
 
 
+
+def load_people_sort_overrides() -> dict:
+    path = CATALOG_DIR / "people-sort.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(data, dict) and "names" in data:
+        data = data["names"]
+    return {str(k): str(v) for k, v in (data or {}).items()}
+
+
+def people_names(people: str, overrides_accum: dict | None = None) -> list[str]:
+    """Names only, with {sort_name:...} tags stripped (and collected)."""
+    names = []
+    for item in split_list(people or ""):
+        rest, ov = extract_sort_override(item)
+        name, role = person_parts(rest)
+        if ov and overrides_accum is not None:
+            overrides_accum[name] = ov
+        if name:
+            names.append(name)
+    return names
+
 def people_html(people: str) -> str:
     parts = []
     for item in split_list(people):
-        name, role = person_parts(item)
+        rest, _ov = extract_sort_override(item)
+        name, role = person_parts(rest)
         if role:
             parts.append(f"{escape(name)} <span class='muted'>({escape(role)})</span>")
         else:
@@ -832,6 +862,7 @@ def render_document(row, web_images, site, entries, prev_id, next_id):
     mentions = person_mentions(tx_html)
     people_items = []
     for p in split_list(row.get("people") or ""):
+        p, _ov = extract_sort_override(p)
         name, role = person_parts(p)
         slug, ment = match_mention(name, mentions)
         if not slug:
@@ -976,11 +1007,15 @@ def render_index(rows, web_map, site, eras):
 
 
 def search_index(rows, web_map, eras):
+    file_overrides = load_people_sort_overrides()
+    tag_overrides = {}
     docs = []
+    all_people = []
     for r in rows:
         images = web_map.get(r["id"]) or []
         thumb = ("docs/" != "x")  # silence
-        people = [person_parts(p)[0] for p in split_list(r.get("people") or "")]
+        people = people_names(r.get("people") or "", tag_overrides)
+        all_people.extend(people)
         era_id = r.get("era") or ""
         meta = era_meta(era_id, eras)
         docs.append({
@@ -1001,7 +1036,11 @@ def search_index(rows, web_map, eras):
             "thumb": (f"{images[0]['thumb']}" if images else ""),
             "notes": (r.get("notes") or "")[:400],
         })
-    return {"documents": docs}
+    overrides = {**file_overrides, **tag_overrides}
+    return {
+        "documents": docs,
+        "people": unique_people_options(all_people, overrides),
+    }
 
 
 def pages_to_build(rows, site, all_rows: bool):

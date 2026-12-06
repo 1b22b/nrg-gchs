@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var data = [];
+  var peopleOpts = [];
   var $ = function (s) { return document.querySelector(s); };
   var list = $('#doc-list');
   var countEl = $('#results-count');
@@ -112,8 +113,22 @@
     data = j.documents || j;
     fillSelect(county, unique('counties'), 'counties');
     fillSelect(typ, data.map(function (d) { return d.type; }).filter(Boolean).sort().filter(function (v, i, a) { return a.indexOf(v) === i; }), 'types');
-    fillSelect(person, unique('people'), 'people');
     fillSelect(place, unique('places'), 'places');
+    peopleOpts = j.people || [];
+    if (peopleOpts.length) {
+      fillSelect(person, peopleOpts.map(function (p) { return p.value; }), 'people');
+      // Replace visible labels with "Surname, Given" while keeping the original name as the value.
+      if (person) {
+        Array.prototype.slice.call(person.options).forEach(function (opt) {
+          if (!opt.value) return;
+          for (var i = 0; i < peopleOpts.length; i++) {
+            if (peopleOpts[i].value === opt.value) { opt.textContent = peopleOpts[i].label || opt.value; break; }
+          }
+        });
+      }
+    } else {
+      fillSelect(person, unique('people'), 'people');
+    }
     bind();
     render();
   }).catch(function () {

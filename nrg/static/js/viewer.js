@@ -157,6 +157,7 @@
     /* Never use the hidden attribute: [hidden] { display: none !important } would
        beat .loupe.on { display: block }, which is what broke the magnifier. */
     loupe.removeAttribute('hidden');
+    if (stage) stage.classList.remove('loupe-on');
   }
 
   function moveLoupe(cx, cy, touch) {
@@ -182,6 +183,7 @@
     loupe.removeAttribute('hidden');
     loupe.setAttribute('aria-hidden', 'false');
     loupe.classList.add('on');
+    if (stage) stage.classList.add('loupe-on');
   }
 
   function setLoupe(on) {
