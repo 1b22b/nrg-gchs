@@ -8,11 +8,11 @@ Three static mockups share `mockup-base.css` and the images in `assets/`. Open a
 | `variant-b-dark.html` | Darker translucent panels with light text; the viewer screenshot and photos sit on light plates. |
 | `variant-c-hero.html` | The painting as a full-bleed hero band with the banner on it; three light columns below. |
 
-Common to all: banner "Giles County Historical Society Online Collections" with the link back to gileshistory.org directly beneath it; three columns (documents, local family history with Johnston and Hoge, old photos) that stack below 900px wide; Beyer credit in the footer; photo credits under each picture.
+Common to all: banner "Giles County Historical Society Online Collections" with the link back to gilescountyvirginiahistory.com directly beneath it; three columns (documents, local family history with Johnston and Hoge, old photos) that stack below 900px wide; Beyer credit in the footer; photo credits under each picture.
 
 ## To confirm
 
-- The brief names gileshistory.org as the main GCHS site. The only GCHS site found in a web search was gilescountyvirginiahistory.com (the blog post by Madeline S. Hoge, "Threads of History," is there). Check which address the back-link should use.
+- Back-link: gilescountyvirginiahistory.com for now (Brian, Dec 7). Later idea for the Society to discuss: link one of the three columns (e.g. the Hoge section) directly to Madeline Hoge's Belle-Hampton site.
 - The Hoge text comes from belle-hampton.com and that blog post. Madeline Hoge should write or approve the Hoge / Belle-Hampton section. Belle-Hampton is near Dublin (Pulaski County); the Hoge house Wheatland was in Giles County.
 - Johnston family text is a placeholder. The Andrew Johnston House line is from its National Register listing; no public-domain photo of the house was found (see `/workspace/gchs-landing/attribution-required-fallbacks.md`).
 - The "867 catalog entries" and "one transcription checked" lines match the catalog on Dec 7, 2026 and will change.
