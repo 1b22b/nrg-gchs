@@ -1,0 +1,71 @@
+/* GCHS Online Collections landing page: shared layout for the mockup variants.
+   Variant files add only the look (panels, colors, background treatment).
+   Banner, logo, and links marked "placeholder" are not final. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 18px/1.5 "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--page-bg, #d8cfb8);
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: 3px solid var(--focus, #8a1f12); outline-offset: 2px; }
+.skip { position: absolute; left: -9999px; top: 0; background: #fff; color: #000; padding: 8px 12px; z-index: 50; }
+.skip:focus { left: 8px; top: 8px; }
+
+/* Painting behind the page (variants A and B) */
+.bg { position: fixed; inset: 0; z-index: -1; background: url("assets/beyer-salt-pond-1858.jpg") center 60% / cover no-repeat; }
+
+/* ---- banner ---- */
+.banner { max-width: 1240px; margin: 20px auto 0; padding: 16px 22px; display: flex; align-items: center; gap: 20px; }
+.logo-ph {
+  flex: 0 0 auto; width: 92px; height: 92px; display: flex; align-items: center; justify-content: center; text-align: center;
+  font: 700 13px/1.2 Arial, Helvetica, sans-serif; letter-spacing: 0.06em; text-transform: uppercase;
+  border: 2px dashed currentColor; border-radius: 50%; opacity: 0.8;
+}
+.banner h1 { margin: 0; font-size: clamp(26px, 3.6vw, 44px); line-height: 1.12; font-weight: normal; }
+.banner .back { margin: 6px 0 0; font-size: 18px; }
+.banner .back a { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; }
+
+/* ---- three columns ---- */
+.cols { max-width: 1240px; margin: 20px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.col { padding: 18px 20px 22px; min-width: 0; }
+.col h2 { margin: 0 0 4px; font-size: 28px; line-height: 1.15; font-weight: normal; }
+.col h3 { margin: 18px 0 4px; font-size: 21px; font-weight: normal; }
+.col p, .col li { font-size: 18px; margin: 0 0 8px; }
+.col ul { margin: 8px 0 12px; padding-left: 20px; }
+.lede { font-size: 17px; opacity: 0.9; }
+.plate { background: #f7f2e6; color: #1f1b16; padding: 8px; border: 1px solid rgba(0,0,0,0.25); }
+.plate img { border: 1px solid rgba(0,0,0,0.3); }
+figure { margin: 0 0 14px; }
+figcaption { font-size: 15px; line-height: 1.35; margin-top: 6px; }
+.plate figcaption { color: #3b342b; }
+.plate figcaption a { color: #8a1f12; }
+.btn {
+  display: inline-block; margin: 6px 0 4px; padding: 10px 16px; border-radius: 4px; text-decoration: none;
+  font: 700 15px/1.2 Arial, Helvetica, sans-serif; color: #fff; background: var(--btn, #1f4f8a);
+}
+.btn:hover { color: #fff; background: var(--btn-hover, #2f6db5); text-decoration: underline; }
+.ph { border: 2px dashed currentColor; padding: 10px 12px; margin: 10px 0; font-size: 17px; opacity: 0.92; }
+.ph strong { font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
+.photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.photo-grid .wide { grid-column: 1 / -1; }
+.photo-grid figure { margin: 0; }
+
+.foot { max-width: 1240px; margin: 20px auto 0; padding: 14px 22px 30px; font-size: 15px; line-height: 1.45; }
+.foot p { margin: 0 0 6px; }
+
+@media (max-width: 900px) {
+  .cols { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .banner { flex-direction: column; text-align: center; gap: 10px; margin-top: 10px; padding: 14px; }
+  .logo-ph { width: 72px; height: 72px; font-size: 11px; }
+  .cols { padding: 0 10px; gap: 14px; }
+  .col { padding: 14px 14px 18px; }
+  .photo-grid { grid-template-columns: 1fr; }
+}

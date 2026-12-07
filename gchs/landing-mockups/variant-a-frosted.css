@@ -1,0 +1,16 @@
+/* Variant A: frosted-glass light panels over the painting. */
+.v-a { --ink: #1f1b16; --link: #8a1f12; --link-hover: #0a3fd0; --btn: #1f4f8a; --btn-hover: #2f6db5; }
+.v-a .bg::after { content: ""; position: absolute; inset: 0; background: rgba(255, 252, 244, 0.18); }
+.v-a .banner, .v-a .col, .v-a .foot {
+  background: rgba(255, 252, 244, 0.78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+  box-shadow: 0 6px 22px rgba(40, 30, 10, 0.22);
+}
+.v-a .banner { margin-left: 20px; margin-right: 20px; }
+@media (min-width: 1280px) { .v-a .banner, .v-a .foot { margin-left: auto; margin-right: auto; } }
+.v-a .foot { max-width: 1200px; padding: 12px 18px; margin-bottom: 24px; }
+@media (max-width: 1239px) { .v-a .foot { margin-left: 20px; margin-right: 20px; } }
+@media (max-width: 560px) { .v-a .banner, .v-a .foot { margin-left: 10px; margin-right: 10px; } .v-a .foot { margin-left: 10px; margin-right: 10px; } }
+.v-a .plate { background: rgba(255, 255, 255, 0.92); }

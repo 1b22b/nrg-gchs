@@ -1,0 +1,19 @@
+/* Variant B: darker translucent panels. Scans and photos sit on light plates for legibility. */
+.v-b { --ink: #f4efe4; --link: #f2cf8a; --link-hover: #ffffff; --focus: #f2cf8a; --btn: #2f6db5; --btn-hover: #4a86d0; }
+.v-b .bg::after { content: ""; position: absolute; inset: 0; background: rgba(10, 8, 4, 0.38); }
+.v-b .banner, .v-b .col, .v-b .foot {
+  background: rgba(24, 21, 16, 0.7);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(242, 207, 138, 0.35);
+  border-radius: 4px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+}
+.v-b .banner { margin-left: 20px; margin-right: 20px; }
+@media (min-width: 1280px) { .v-b .banner, .v-b .foot { margin-left: auto; margin-right: auto; } }
+.v-b .foot { max-width: 1200px; padding: 12px 18px; margin-bottom: 24px; margin-left: 20px; margin-right: 20px; }
+@media (min-width: 1280px) { .v-b .foot { margin-left: auto; margin-right: auto; } }
+@media (max-width: 560px) { .v-b .banner, .v-b .foot { margin-left: 10px; margin-right: 10px; } }
+.v-b .banner h1 { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
+.v-b .plate { background: #f7f2e6; }
+.v-b .plate a { color: #8a1f12; }
+.v-b .ph { border-color: rgba(242, 207, 138, 0.7); }

@@ -1,0 +1,16 @@
+/* Variant C: the painting as a full-bleed hero band; the three columns sit below on light panels. */
+.v-c { --ink: #1f1b16; --link: #8a1f12; --link-hover: #0a3fd0; --page-bg: #e9e1cd; }
+.v-c .hero {
+  position: relative;
+  min-height: clamp(300px, 56vh, 560px);
+  display: flex; align-items: flex-end;
+  background: url("assets/beyer-salt-pond-1858.jpg") center 66% / cover no-repeat;
+  color: #fff;
+}
+.v-c .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(10, 8, 4, 0.72) 100%); }
+.v-c .hero .banner { position: relative; width: 100%; margin: 0 auto; padding-bottom: 54px; --link: #f2cf8a; --link-hover: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); }
+.v-c .hero .banner a { color: #f2cf8a; }
+.v-c .cols { margin-top: -34px; position: relative; }
+.v-c .col { background: rgba(255, 253, 247, 0.96); border: 1px solid rgba(60, 45, 20, 0.35); border-top: 4px solid #8a1f12; box-shadow: 0 6px 18px rgba(40, 30, 10, 0.25); }
+.v-c .foot { color: #3b342b; }
+@media (max-width: 560px) { .v-c .hero .banner { padding-bottom: 46px; } }
