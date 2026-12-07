@@ -55,7 +55,10 @@
   color: inherit;
 }
 .doc-card:hover { background: var(--paper); }
+/* Thumbnails are lazy-loaded, so each <img> carries width/height attributes (the real thumb size).
+   With height:auto the browser reserves the right box before the file arrives. */
 .index-thumb {
+  display: block;
   width: 96px;
   height: auto;
   max-height: 120px;
@@ -63,7 +66,17 @@
   border: 1px solid #777;
   background: #d9d3b8;
 }
-.doc-card h2 { font-size: 24px; color: var(--link); }
+.index-thumb.placeholder-scan {
+  width: 96px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+}
+.doc-card h2 { font-size: 24px; color: var(--link); text-align: left; }
 .doc-card:hover h2 { color: var(--link-hover); text-decoration: underline; }
 .doc-card .meta { font-size: 17px; color: var(--ink); }
 .doc-card .muted { color: var(--muted); font-size: 16px; }

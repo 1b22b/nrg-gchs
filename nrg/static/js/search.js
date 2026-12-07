@@ -11,6 +11,10 @@
   var place = $('#filter-place'), status = $('#filter-status'), enslaved = $('#filter-enslaved');
   var eraBtns = [];
 
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
   function unique(key) {
     var s = {};
     data.forEach(function (d) {
@@ -65,33 +69,38 @@
     return copy;
   }
 
+  /* Every matching document is listed (no cap). Thumbnails use loading="lazy" and decoding="async",
+     with width/height attributes so unloaded images reserve their space. */
   function render() {
     if (!list) return;
     var rows = sorted(data.filter(matches));
     if (countEl) countEl.textContent = rows.length + ' of ' + data.length + ' documents';
-    list.innerHTML = '';
     if (!rows.length) {
       list.innerHTML = '<li class="no-results">No documents match these filters.</li>';
       return;
     }
+    var html = [];
     rows.forEach(function (d) {
-      var li = document.createElement('li');
-      var thumb = d.thumb
-        ? '<img class="index-thumb no-invert" src="' + d.thumb + '" alt="">'
-        : '<div class="index-thumb placeholder-scan" style="min-height:72px;font-size:13px;padding:6px">No scan</div>';
+      var thumb;
+      if (d.thumb) {
+        var dims = (d.thumb_w && d.thumb_h) ? ' width="' + d.thumb_w + '" height="' + d.thumb_h + '"' : ' width="96" height="120"';
+        thumb = '<img class="index-thumb no-invert" src="' + esc(d.thumb) + '" alt=""' + dims + ' loading="lazy" decoding="async">';
+      } else {
+        thumb = '<div class="index-thumb placeholder-scan">No scan</div>';
+      }
       var enslavedTag = d.has_enslaved ? ' <span class="enslaved-tag">Enslaved people named</span>' : '';
-      li.innerHTML = '<a class="doc-card" href="' + d.href + '">' +
+      html.push('<li><a class="doc-card" href="' + esc(d.href) + '">' +
         thumb +
-        '<div><h2>' + d.title + '</h2>' +
-        '<div class="meta">' + (d.date || 'Date not recorded') +
-        (d.era ? ' · ' + d.era : '') +
-        (d.type ? ' · ' + d.type : '') +
-        ' · <span class="status-label ' + (d.status || 'draft') + '">' + (d.status_label || d.status || 'draft') + '</span>' +
+        '<div><h2>' + esc(d.title) + '</h2>' +
+        '<div class="meta">' + esc(d.date || 'Date not recorded') +
+        (d.era ? ' · ' + esc(d.era) : '') +
+        (d.type ? ' · ' + esc(d.type) : '') +
+        ' · <span class="status-label ' + esc(d.status || 'draft') + '">' + esc(d.status_label || d.status || 'draft') + '</span>' +
         enslavedTag + '</div>' +
-        '<div class="muted">' + (d.counties || []).join(', ') + (d.people && d.people.length ? ' · ' + d.people.slice(0, 3).join('; ') : '') + '</div>' +
-        '</div></a>';
-      list.appendChild(li);
+        '<div class="muted">' + esc((d.counties || []).join(', ')) + (d.people && d.people.length ? ' · ' + esc(d.people.slice(0, 3).join('; ')) : '') + '</div>' +
+        '</div></a></li>');
     });
+    list.innerHTML = html.join('');
   }
 
   function bind() {
