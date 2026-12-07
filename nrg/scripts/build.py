@@ -62,8 +62,122 @@ def load_json(path      ):
     return json.loads(path.read_text())
 
 
+SITE_JSON = SETTINGS / "site.json"
+
+
 def site_cfg():
-    return load_json(SETTINGS / "site.json")
+    return load_json(SITE_JSON)
+
+
+# ---------- per-edition shell (site stylesheet, header, footer, family links) ----------
+def is_standalone(site):
+    """True when the edition ships no site stylesheet (e.g. a stand-alone GCHS build)."""
+    return not (site.get("site_stylesheets") or [])
+
+
+def _site_href(path, root):
+    """Config paths are written relative to the viewer's top folder; prefix root for document pages."""
+    if not path:
+        return ""
+    if re.match(r"^([a-z][a-z0-9+.-]*:)?//", path, flags=re.I) or path.startswith("/"):
+        return escape(path)
+    return escape(root + path)
+
+
+def shell_mapping(site, root, right_text=""):
+    """Template values for the head links, header, footer, and breadcrumb home link."""
+    standalone = is_standalone(site)
+    if standalone:
+        links = [root + "css/standalone.css"]
+        scripts = [root + "js/darkmode.js"]
+    else:
+        links = [_site_href(h, root) for h in site.get("site_stylesheets") or []]
+        scripts = [_site_href(h, root) for h in site.get("site_scripts") or []]
+    head_links = "\n".join(f'<link rel="stylesheet" href="{h}">' for h in links)
+    head_scripts = "\n".join(f'<script src="{h}"></script>' for h in scripts)
+
+    credit = escape(site.get("collection_credit") or "")
+    tagline = escape(site.get("site_tagline") or "")
+    banner_src = site.get("site_banner_image") or ""
+    home = _site_href(site.get("site_home_href") or "", root)
+    if banner_src:
+        img = (
+            f'<img src="{_site_href(banner_src, root)}" width="75%" '
+            f'alt="{escape(site.get("site_banner_alt") or site["site_name"])}">'
+        )
+        if home:
+            img = f'<a href="{home}">{img}</a>'
+        banner = f'<div class="site-banner">{img}</div>\n<hr>\n'
+    else:
+        banner = ""
+    if banner_src:
+        org, sub = credit, ""
+    else:
+        org, sub = escape(site["site_name"]), tagline
+
+    foot_img = site.get("site_footer_image") or ""
+    if foot_img and home:
+        footer = (
+            f'<a href="{home}"><div class="divider-container">'
+            f'<hr class="divider-line">'
+            f'<img src="{_site_href(foot_img, root)}" alt="{escape(site.get("site_home_label") or "Home")}" class="footer-img">'
+            f'</div></a>\n'
+        )
+    else:
+        footer = ""
+    footer += f'<footer class="page-foot">{escape(site["site_name"])} · {credit}</footer>'
+
+    crumb_home = ""
+    if home:
+        label = escape(site.get("site_home_label") or "Home")
+        crumb_home = f'<li><a href="{home}">{label}</a></li>'
+    return {
+        "site_head_links": head_links,
+        "site_head_scripts": head_scripts,
+        "site_favicon": _site_href(site.get("site_favicon") or "images/favicon.ico", root),
+        "site_banner": banner,
+        "site_footer": footer,
+        "masthead_org": org,
+        "masthead_sub": sub,
+        "masthead_right": right_text,
+        "sheet_class": " has-banner" if banner_src else "",
+        "crumb_home": crumb_home,
+        "viewer_index_label": escape(site.get("viewer_index_label") or "Historic Documents"),
+    }
+
+
+def apply_person_links(html, site, root):
+    """Apply the edition's family-page setting to person links in a transcription.
+
+    link_family_pages true:  links to family_pages_base become relative links from docs/ pages
+                             (root + '../' + path), so the viewer stays portable inside the site.
+    link_family_pages false: names render as plain text (no href, no placeholder toast; data-p is kept
+                             for the Front/Back highlights). Use this for the GCHS edition.
+    """
+    if not html:
+        return html
+    base = site.get("family_pages_base") or ""
+    link_family = site.get("link_family_pages", True)
+
+    def repl(m):
+        attrs, inner = m.group(1), m.group(2)
+        href_m = re.search(r'\bhref="([^"]*)"', attrs)
+        href = href_m.group(1) if href_m else ""
+        if not link_family:
+            # Plain text: no href, no "page not built yet" toast, but keep data-p for Front/Back highlights.
+            attrs = re.sub(r'\s*\bhref="[^"]*"', "", attrs)
+            attrs = re.sub(r'\s*\bdata-placeholder="[^"]*"', "", attrs)
+            return "<a" + attrs + ' data-plain="1">' + inner + "</a>"
+        if base and href.startswith(base):
+            new_href = root + "../" + href[len(base):]
+            return "<a" + attrs.replace('href="' + href + '"', 'href="' + new_href + '"') + ">" + inner + "</a>"
+        return m.group(0)
+
+    html = re.sub(r'<a\b([^>]*\bdata-p="[^"]+"[^>]*)>(.*?)</a>', repl, html, flags=re.I | re.S)
+    if not link_family:
+        # The legend's "linked name" sample has no meaning when names are not links.
+        html = re.sub(r'\s*<li><a class="person" href="#"[^>]*>[^<]*</a></li>', "", html)
+    return html
 
 
 def eras_cfg():
@@ -492,10 +606,17 @@ def resize_all(rows            , site      )        :
                     save_resized(im, dest_th, thumb_side, 80, "JPEG")
             rel_web = f"images/web/{stem}{ext}"
             rel_th = f"images/thumbs/{stem}{ext}"
+            try:
+                with Image.open(dest_th) as th:
+                    th_w, th_h = th.size
+            except Exception:
+                th_w, th_h = 0, 0
             web_list.append({
                 "role": info.get("role") or "page",
                 "src": rel_web,
                 "thumb": rel_th,
+                "thumb_w": th_w,
+                "thumb_h": th_h,
                 "alt": info.get("alt") or "",
                 "label": info.get("label") or f"Page {i}",
             })
@@ -504,7 +625,7 @@ def resize_all(rows            , site      )        :
     return built
 
 
-def copy_static():
+def copy_static(site):
     css_dest = DIST / "css"
     js_dest = DIST / "js"
     font_dest = DIST / "fonts"
@@ -513,14 +634,23 @@ def copy_static():
         d.mkdir(parents=True, exist_ok=True)
     shutil.copy2(STATIC / "css" / "viewer.css", css_dest / "viewer.css")
     shutil.copy2(STATIC / "css" / "index.css", css_dest / "index.css")
-    shutil.copy2(STATIC / "vendor" / "darkmode.css", css_dest / "darkmode.css")
-    shutil.copy2(STATIC / "js" / "darkmode.js", js_dest / "darkmode.js")
     shutil.copy2(STATIC / "js" / "viewer.js", js_dest / "viewer.js")
     shutil.copy2(STATIC / "js" / "search.js", js_dest / "search.js")
     for f in (STATIC / "fonts").iterdir():
+        if f.name == "Garamond1R.woff" and not is_standalone(site):
+            continue  # the site's own stylesheet supplies the body font
         shutil.copy2(f, font_dest / f.name)
-    shutil.copy2(STATIC / "images" / "autumn.jpg", img_dest / "autumn.jpg")
     shutil.copy2(STATIC / "images" / "favicon.ico", img_dest / "favicon.ico")
+    if not is_standalone(site):
+        # Drop files an earlier stand-alone build may have left in dist/.
+        for stale in (css_dest / "darkmode.css", css_dest / "standalone.css", js_dest / "darkmode.js", img_dest / "autumn.jpg", font_dest / "Garamond1R.woff"):
+            if stale.exists():
+                stale.unlink()
+    if is_standalone(site):
+        # No site stylesheet to link: ship the stand-alone base styles, background, and dark-mode toggle.
+        shutil.copy2(STATIC / "css" / "standalone.css", css_dest / "standalone.css")
+        shutil.copy2(STATIC / "js" / "darkmode.js", js_dest / "darkmode.js")
+        shutil.copy2(STATIC / "images" / "autumn.jpg", img_dest / "autumn.jpg")
     era_dest = img_dest / "eras"
     era_dest.mkdir(exist_ok=True)
     for f in (STATIC / "images" / "eras").iterdir():
@@ -647,7 +777,8 @@ def person_mentions(html     )        :
         # skip the legend example
         href_m = re.search(r'\bhref="([^"]*)"', attrs)
         href = href_m.group(1) if href_m else ""
-        if href in ("#", ""):
+        plain = 'data-plain="1"' in attrs
+        if href in ("#", "") and not plain:
             continue
         ph_m = re.search(r'\bdata-placeholder="([^"]*)"', attrs)
         label = re.sub(r"<[^>]+>", "", inner)
@@ -740,7 +871,7 @@ def render_glossary_panel(row, entries)       :
             fn = Path(e["thumbnail"]).name
             thumb = (
                 f'<img class="glossary-thumb no-invert" src="../images/glossary/{escape(fn)}" '
-                f'alt="" width="140">'
+                f'alt="" width="140" loading="lazy" decoding="async">'
             )
         credit = f"<div class='g-credit'>{escape(e.get('credit') or '')}</div>" if e.get("credit") else ""
         link = f' <a href="{escape(e["link"])}">Source link</a>' if e.get("link") else ""
@@ -889,7 +1020,7 @@ def render_document(row, web_images, site, entries, prev_id, next_id):
     anomalies = row.get("anomalies") or ""
     anomalies_html = f"<p><b>Anomalies.</b> {escape(anomalies)}</p>" if anomalies else ""
 
-    tx_html = transcription_html(row)
+    tx_html = apply_person_links(transcription_html(row), site, root)
     mentions = person_mentions(tx_html)
     people_items = []
     for p in split_list(row.get("people") or ""):
@@ -983,6 +1114,7 @@ def render_document(row, web_images, site, entries, prev_id, next_id):
     }
     # Insert viewer markup into a placeholder region: replace the empty section
     mapping["viewer_block"] = viewer_markup(row, web_images, root)
+    mapping.update(shell_mapping(site, root, escape(row["id"])))
     html = subst((TEMPLATES / "document.html").read_text(encoding="utf-8"), mapping)
     # dark tint for era banner
     if meta:
@@ -1023,6 +1155,7 @@ def render_index(rows, web_map, site, eras):
         "collection_credit": escape(site.get("collection_credit") or ""),
         "era_chips": era_chips_html(site, eras, ""),
     }
+    mapping.update(shell_mapping(site, "", ""))
     html = subst((TEMPLATES / "index.html").read_text(encoding="utf-8"), mapping)
     html = html.replace('id="doc-list" id="results"', 'id="doc-list"')
     rules = []
@@ -1044,7 +1177,6 @@ def search_index(rows, web_map, eras):
     all_people = []
     for r in rows:
         images = web_map.get(r["id"]) or []
-        thumb = ("docs/" != "x")  # silence
         people = people_names(r.get("people") or "", tag_overrides)
         all_people.extend(people)
         era_id = r.get("era") or ""
@@ -1064,7 +1196,9 @@ def search_index(rows, web_map, eras):
             "people": people,
             "places": split_list(r.get("places") or ""),
             "has_enslaved": bool(split_list(r.get("enslaved_people") or "")),
-            "thumb": (f"{images[0]['thumb']}" if images else ""),
+            "thumb": (images[0]["thumb"] if images else ""),
+            "thumb_w": (images[0].get("thumb_w") or 0) if images else 0,
+            "thumb_h": (images[0].get("thumb_h") or 0) if images else 0,
             "notes": (r.get("notes") or "")[:400],
         })
     overrides = {**file_overrides, **tag_overrides}
@@ -1089,7 +1223,14 @@ def main():
     ap = argparse.ArgumentParser(description="Build the NRG historic-documents site")
     ap.add_argument("--all", action="store_true", help="Generate a page for every catalog row")
     ap.add_argument("--remigrate", action="store_true", help="Rebuild the engine catalog from the GCHS catalog, then re-apply sample enrichment")
+    ap.add_argument("--site-config", help="Edition settings file (default: settings/site.json). For example a GCHS edition.")
+    ap.add_argument("--dist", help="Output folder (default: dist). Use a different one for each edition.")
     args = ap.parse_args()
+    global SITE_JSON, DIST
+    if args.site_config:
+        SITE_JSON = Path(args.site_config).resolve()
+    if args.dist:
+        DIST = Path(args.dist).resolve()
 
     site = site_cfg()
     eras = eras_cfg()
@@ -1101,7 +1242,7 @@ def main():
     print(f"Building {len(chosen)} document page(s)")
 
     web_map = resize_all(chosen, site)
-    copy_static()
+    copy_static(site)
 
     docs_dir = DIST / "docs"
     if docs_dir.exists():

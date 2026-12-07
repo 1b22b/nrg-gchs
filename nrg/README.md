@@ -46,13 +46,13 @@ That command:
 - Writes only the resized copies, HTML, CSS, JS, and fonts into `dist/` (originals stay out)
 - Builds the sample set listed in `settings/site.json` (`sample_ids`). To build a page for every catalog row, use `python3 scripts/build.py --all`.
 
-5. Preview locally:
+5. Preview locally. The NRG edition links the real site stylesheet with relative paths (`../css.css`), so it only looks right sitting one folder below the site root, at `/doc-viewer/`. This script serves `dist/` there, with the shared site files (css.css, site-width.css, darkmode.js, banner and background images) downloaded once from newrivergenealogy.org into `preview-site/` (git-ignored):
 
 ```bash
-python3 -m http.server 8000 --directory dist
+python3 scripts/preview.py
 ```
 
-Then open http://127.0.0.1:8000/ (index) or a document such as http://127.0.0.1:8000/docs/B1-S01-I01.html.
+Then open http://127.0.0.1:8000/doc-viewer/ (index) or a document such as http://127.0.0.1:8000/doc-viewer/docs/B1-S01-I01.html. Use `--port 8765` to change the port, or `--site-dir PATH` to use a local copy of the site root instead of downloading. (The old `python3 -m http.server --directory dist` needs Python 3.7 or newer and would not find `../css.css`.)
 
 6. Deploy with Wrangler to Cloudflare Pages (when you are ready; this pass does not deploy):
 
@@ -92,13 +92,34 @@ Era ranges are in `settings/eras.json` and can be edited there:
 
 Colonial (before 1783), Early Republic (1783–1800), Jeffersonian (1801–1828), Jacksonian (1829–1849), Antebellum (1850s) (1850–1860), Civil War (1861–1865), Reconstruction (1866–1877), Gilded Age (1878–1913), World Wars (1914–1945), Postwar (1946–).
 
+## Editions and site settings (`settings/site.json`)
+
+One engine builds more than one edition. Per-edition options live in the site settings file; build another edition with `python3 scripts/build.py --site-config settings/site-gchs.json --dist dist-gchs`.
+
+| Key | NRG edition | Meaning |
+| --- | --- | --- |
+| `link_family_pages` | `true` | `true`: names in transcriptions that link to NRG family pages stay links (rewritten to relative paths, e.g. `../../families/lybrook.html`). `false` (use for the GCHS edition): every person name is plain text, with no link and no “page not built yet” toast; the People list still highlights names. |
+| `family_pages_base` | `https://newrivergenealogy.org/` | Links starting with this are rewritten to relative paths when `link_family_pages` is `true`. |
+| `site_stylesheets` | `["../css.css", "../site-width.css"]` | Site stylesheets linked before `css/viewer.css`, relative to the viewer’s top folder (`/doc-viewer/`). Leave the list empty for an edition with no site stylesheet; the build then ships `css/standalone.css`, a local `darkmode.js`, and the background image. |
+| `site_scripts` | `["../darkmode.js"]` | Site scripts (the dark-mode toggle). |
+| `site_home_href`, `site_home_label` | `../index.html` | Home link in the breadcrumb and footer. |
+| `site_banner_image`, `site_banner_alt` | `../images/nrha.png` | Site banner shown above the viewer header. Empty means no banner. |
+| `site_footer_image`, `site_favicon` | `../images/footer.png`, `../images/favicon.ico` | Footer divider image and favicon. |
+| `viewer_index_label` | `Historic Documents` | Heading and breadcrumb label for the index. |
+
+All links in generated pages are relative, so the folder can be placed at `/doc-viewer/` (or elsewhere) without changes.
+
+## Site stylesheet
+
+At `newrivergenealogy.org/doc-viewer/` the viewer links the site’s own stylesheet instead of a copy: `../css.css` (Garamond, autumn background, red links with blue hover, dark-mode rules, toggle button) and `../site-width.css` (`.page-container`: 90% wide, 1080px maximum). `css/viewer.css` holds only what the viewer adds: the scan stage and magnifier, status badges, era banners, transcription, side boxes, glossary and the index. The panel behind the content mirrors the site’s content table (near-white fill, 2px border; dark gray in dark mode), and the header and footer use the site banner (`images/nrha.png`) and footer divider (`images/footer.png`).
+
 ## Dark mode
 
 The site reuses New River Genealogy’s toggle: `html.dark`, `localStorage` key `theme`, and the device preference when nothing is saved. That key is shared across folders, so a visitor who already chose a mode on newrivergenealogy.org keeps it here.
 
 Viewer colors are CSS variables with a dark set in `static/css/viewer.css`. Document scans, era art, and thumbnails are **never** darkened or inverted (the live site’s `html.dark img { filter: brightness(0.88) }` is overridden for those images).
 
-Live CSS was fetched from newrivergenealogy.org and stored in `static/vendor/`. Dark-mode JavaScript is the live `darkmode.js`. There is no standalone `darkmode.css` on the live site (a request for that URL returns 404); the dark rules live in `css.css` and were extracted to `static/vendor/darkmode.css`.
+The dark rules and the toggle come from the live site (`css.css` and `darkmode.js`, linked as `../css.css` and `../darkmode.js`). There is no separate `darkmode.css` on the site. An edition with no site stylesheet uses `css/standalone.css` and `js/darkmode.js`, which carry the same rules.
 
 ## Layout of this folder
 
@@ -110,6 +131,7 @@ originals/         full-size scans (not deployed)
 templates/         document and index HTML
 static/            CSS, JS, fonts, placeholder era art
 scripts/build.py   the one build command
+scripts/preview.py local preview at /doc-viewer/ with the shared site files
 dist/              generated site (rebuildable)
 ```
 
@@ -130,5 +152,6 @@ Defaults: source `/home/brian/Desktop/Giles Historical Documents`; destination `
 
 - Era banner art (simple SVG icons, labelled “Placeholder era art”).
 - Courthouse glossary thumbnail (a silhouette, not a historic photograph).
+- The index lists every document at once (no 50-document cap). Thumbnails are `loading="lazy"` and `decoding="async"` with width and height attributes, so the browser reserves their space and fetches them only as they scroll into view. A “Show more” button can be added later if the list ever feels slow.
 - Documents with no file in `originals/` still get a page with a “no scan” placeholder (see B3B-I005 in the sample).
 - Front-only documents show a “Back not scanned” note and no flip button.

@@ -7,6 +7,22 @@
   "rights_default": "Displayed with permission of the Giles County Historical Society. Public-domain status and reuse terms are not final (a board agreement is planned).",
   "source_default": "Giles County Historical Society historic document collection.",
   "default_county": "Giles",
+  "link_family_pages": true,
+  "family_pages_base": "https://newrivergenealogy.org/",
+  "site_stylesheets": [
+    "../css.css",
+    "../site-width.css"
+  ],
+  "site_scripts": [
+    "../darkmode.js"
+  ],
+  "site_home_href": "../index.html",
+  "site_home_label": "New River Genealogy home",
+  "site_banner_image": "../images/nrha.png",
+  "site_banner_alt": "New River Genealogy and Historical Archive",
+  "site_footer_image": "../images/footer.png",
+  "site_favicon": "../images/favicon.ico",
+  "viewer_index_label": "Historic Documents",
   "long_side_px": 2400,
   "jpeg_quality": 85,
   "webp_quality": 82,
@@ -30,5 +46,7 @@
     "B3C-I004",
     "B3B-I005"
   ],
-  "verified_ids": ["B1-S01-I01"]
+  "verified_ids": [
+    "B1-S01-I01"
+  ]
 }

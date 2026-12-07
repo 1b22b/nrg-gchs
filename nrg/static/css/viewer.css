@@ -1,20 +1,23 @@
-/* Giles County Historical Society - historic documents viewer (prototype)
-   Styled after newrivergenealogy.org: Garamond, white broadsheet panel, red links, blue buttons. */
+/* Historic documents viewer: viewer-specific rules only (scan stage, magnifier, badges, era banners,
+   transcription, side boxes, glossary).
+   Page-level styles (Garamond body font, autumn background, link colors, dark-mode toggle,
+   90% / 1080px page width) come from the site stylesheets linked before this file: css.css and
+   site-width.css on newrivergenealogy.org (see site.json "site_stylesheets").
+   An edition without a site stylesheet loads css/standalone.css instead. */
 
-@font-face { font-family: Garamond12R; src: url('../fonts/Garamond1R.woff') format('woff'); font-style: normal; font-weight: normal; }
 @font-face { font-family: Garamond12R; src: url('../fonts/EBGaramond-Italic.woff2') format('woff2'); font-style: italic; font-weight: normal; }
 @font-face { font-family: MarginHand; src: url('../fonts/Caveat.woff2') format('woff2'); font-weight: 400 700; }
 
 :root {
-  --ink: #222;
+  --ink: #000;
   --printed: #1d1d1d;
   --hand: #6a3d14;
   --paper: #fbf7ec;
   --rule: #2b2b2b;
-  --link: #c00000;
-  --link-hover: #0a3fd0;
-  --btn: #1f4f8a;
-  --btn-hover: #2f6db5;
+  --link: #ff0000;       /* css.css a */
+  --link-hover: blue;    /* css.css a:hover */
+  --btn: blue;           /* nav-donate.css menu buttons */
+  --btn-hover: #298bd9;
   --focus: #8a1f12;
   --note-bg: #fdf4c7;
   --sheet-bg: rgba(255, 255, 255, 0.98);
@@ -52,39 +55,43 @@ html.dark {
 
 html { -webkit-text-size-adjust: 100%; }
 
-body {
-  margin: 0;
-  padding: 18px 0 40px;
-  font-family: 'Garamond12R', 'Garamond', 'EB Garamond', 'Times New Roman', serif;
-  font-size: 22px;
-  line-height: 1.4;
-  color: var(--ink);
-  background: #6b5b45 url('../images/autumn.jpg') center / cover fixed;
-}
-
-a { color: var(--link); text-decoration: none; }
-a:hover { color: var(--link-hover); text-decoration: underline; }
+/* Link colors come from the site stylesheet (a: red, hover blue; html.dark a: light red / light blue).
+   Those element rules would also recolor the viewer's buttons and cards in dark mode, so pin them. */
+a.btn, a.btn:hover, html.dark a.btn, html.dark a.btn:hover { color: #fff; text-decoration: none; }
+a.btn.ghost, a.btn.ghost:hover { color: #222; }
+html.dark a.btn.ghost, html.dark a.btn.ghost:hover { color: var(--ink); }
+a.doc-card, a.doc-card:hover, html.dark a.doc-card, html.dark a.doc-card:hover { color: inherit; text-decoration: none; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-hr { border: 0; border-top: 2px solid var(--rule); margin: 14px 0; }
-hr.thin { border-top: 1px solid #999; margin: 10px 0; }
+/* The site leaves <hr> at the browser default; the viewer uses a plain rule so panels stay compact. */
+.sheet hr { border: 0; border-top: 2px solid var(--rule); margin: 10px 0; }
+.sheet hr.thin { border-top: 1px solid #999; margin: 10px 0; }
+.sheet .divider-container hr.divider-line { border-top: 2px solid #ccc; margin: 0; }
 
-h1, h2, h3, h4 { font-weight: normal; margin: 0; }
-h1 { text-align: center; font-size: 36px; line-height: 1.15; }
-h2 { font-size: 28px; }
-h3 { font-size: 24px; }
+.sheet h1, .sheet h2, .sheet h3, .sheet h4 { font-weight: normal; margin: 0; }
+.sheet h1 { text-align: center; font-size: 36px; line-height: 1.15; }
+.sheet h2 { font-size: 28px; text-align: left; }
+.sheet h3 { font-size: 24px; }
 
 .skip { position: absolute; left: -9999px; top: 0; background: #fff; padding: 8px 12px; z-index: 100; }
 .skip:focus { left: 8px; top: 8px; }
 
+/* The panel mirrors the site's content table (css.css "table": near-white fill, 2px border).
+   Width comes from the site's .page-container rule (site-width.css): 90%, max 1080px. */
 .sheet {
-  width: 90%;
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 6px 22px 22px;
+  padding: 6px 15px 22px;
   background: var(--sheet-bg);
-  border: 2px solid #000;
+  border: 2px solid;
+  line-height: 1.4;
+  color: var(--ink);
 }
+.site-banner { text-align: center; }
+/* With the site banner above, the masthead is a slim line, not a second title. */
+.has-banner .masthead .title .org { font-size: 24px; }
+.masthead .title .sub:empty { display: none; }
+.site-banner img { max-width: 75%; height: auto; }
+.page-foot { text-align: center; font-size: 16px; color: var(--muted); padding-top: 6px; }
+.sheet .divider-container { margin: 18px 0 8px; }
 
 /* ---------- masthead ---------- */
 .masthead { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 10px; }
@@ -300,6 +307,9 @@ table.docket-index img { display: block; width: 64px; height: auto; border: 1px 
 /* linked names */
 .tx a.person, .people a.person { color: var(--link); border-bottom: 1px solid currentColor; }
 .tx a.person:hover, .people a.person:hover { color: var(--link-hover); text-decoration: none; }
+/* Editions with link_family_pages false: names are plain text (no href), still highlighted from the People list. */
+.tx a.person[data-plain], .people a.person[data-plain],
+.tx a.person[data-plain]:hover, .people a.person[data-plain]:hover { color: inherit; border-bottom: 0; text-decoration: none; cursor: text; }
 .hl { background: #ffe58a; box-shadow: 0 0 0 3px #ffe58a; border-radius: 2px; }
 
 /* margin-note triggers */
@@ -388,8 +398,8 @@ dialog#lb::backdrop { background: rgba(0, 0, 0, 0.8); }
   .docket-strip .cell:nth-child(-n+2) { border-top: 0; }
 }
 @media (max-width: 560px) {
-  body { font-size: 18px; padding-top: 6px; }
-  .sheet { width: 97%; padding: 4px 12px 16px; }
+  .sheet { padding: 4px 12px 16px; font-size: 18px; }
+  .sheet p { font-size: 18px; }
   h1 { font-size: 28px; }
   .masthead .title .org { font-size: 28px; }
   .masthead .title .sub { font-size: 15px; }
@@ -414,8 +424,9 @@ dialog#lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 }
 
 @media print {
-  body { background: #fff; padding: 0; font-size: 12pt; }
-  .sheet { width: 100%; border: 0; padding: 0; }
+  body { background: #fff; padding: 0; }
+  .sheet { width: 100%; max-width: none; border: 0; padding: 0; font-size: 12pt; }
+  .site-banner, .divider-container, #theme-toggle { display: none !important; }
   .stage, .vbar, .vhint, .ttabs, .topts, .docnav, .endnav, .crumbs, .docket-wrap, #toast, button.btn, .where { display: none !important; }
   .tpanel[hidden] { display: block !important; }
   .cols { display: block; }
@@ -428,7 +439,6 @@ dialog#lb::backdrop { background: rgba(0, 0, 0, 0.8); }
 
 /* compact header block so the scans start higher on the page */
 .masthead .title .org { font-size: 34px; }
-hr { margin: 10px 0; }
 .docket-wrap { margin-top: 4px; }
 table.docket-index { font-size: 17px; }
 table.docket-index th, table.docket-index td { padding: 3px 12px; }
@@ -544,17 +554,8 @@ html.dark .enslaved-tag { color: #f0a0a0; border-color: #f0a0a0; }
 
 .credit-line, .rights, .source-line { font-size: 16px; color: var(--muted); margin: 4px 0; }
 
-/* Dark mode: reuse the site's html.dark mechanism.
-   Dim the page background photo, but NEVER darken or invert document scans,
-   era art, or glossary/index thumbnails. */
-html.dark body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.55);
-  z-index: -1;
-  pointer-events: none;
-}
+/* Dark mode: the site's html.dark rules (css.css) dim the page background and switch link colors.
+   Here: NEVER darken or invert document scans, era art, or glossary/index thumbnails. */
 html.dark .sheet { border-color: #555; }
 html.dark .masthead .title .sub,
 html.dark table.docket-index caption,
@@ -582,22 +583,6 @@ html.dark table.docket-index img,
 html.dark img.no-invert {
   filter: none !important;
 }
-
-#theme-toggle {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 1000;
-  padding: 6px 12px;
-  font-size: 16px;
-  font-family: 'Garamond12R', 'Garamond', serif;
-  border: 1px solid #888;
-  border-radius: 4px;
-  background: #f9f9f9;
-  color: #222;
-  cursor: pointer;
-}
-html.dark #theme-toggle { background: #333; color: #eee; border-color: #666; }
 
 html.dark .ttabs button { background: #3a3424; color: #e8e2d6; border-color: #666; }
 
