@@ -31,3 +31,10 @@
 - **#13 [REVISED Dec 7, done] No list limit.** Superseded: the index shows all documents, with no 50-document cap and no Show more button. Every index thumbnail has `loading="lazy"` and `decoding="async"` plus width/height attributes (the real thumbnail size, written to `search-index.json` by the build), so unloaded images reserve space and only load as they scroll in. A Show more button can be added later only if the list ever feels slow. Original request, kept for the record: with no search text or filters active, the document list shows only the first 50 documents (plus a "Show more" / "Show all" button and a count like "Showing 50 of 867"). Any search or filter shows all matching results with no limit. Clearing filters returns to the 50-document default.
   - Also make sure list thumbnails use loading="lazy" so even filtered results with hundreds of matches only load images as they scroll into view.
 - **#14 [done Dec 7] Per-edition flag for family-page links:** `link_family_pages` in `settings/site.json` (`true` for NRG, `false` for GCHS). When `false`, every person name renders as plain text (no link, no “page not built yet” toast); the People list still highlights the names. When `true`, links to `family_pages_base` (https://newrivergenealogy.org/) become relative (`../../families/lybrook.html`). Build another edition with `--site-config` and `--dist`.
+
+## GCHS go-live (Dec 7, 2026)
+
+- gileshistory.org serves the landing page from the repo root (GitHub Pages, Cloudflare DNS).
+- Landing: headings now "Johnston Archive Online" and "Historic Photo Collection"; sections stacked full width; photo gallery wraps (flex) so new photos fill rows.
+- GCHS viewer edition built into doc-viewer/ from gchs/settings/site.json: standalone styles, no family-page links, back link to Online Collections. All 867 catalog pages; scans to be added by Brian.
+- Public wording: the no-scan placeholder now reads "The scan of this document is not online yet."; index intro text comes from the index_intro setting.
