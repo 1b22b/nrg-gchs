@@ -64,9 +64,37 @@
 <main>
   <h2 class="col-head" style="margin-top:0">The document</h2>
 
-<div class="placeholder-scan" id="viewer">The scan of this document is not online yet. The catalog details below are available now.</div>
 
-  
+  <section id="viewer">
+  <div class="stage" id="stage" tabindex="0">
+    <div class="card" id="card" data-side="front">
+      <figure class="face face-front" id="faceFront">
+        <img id="imgFront" class="scan no-invert" src="../images/web/B3B-I061-01-front.jpg" alt="B3B-I061 Front">
+      </figure>
+      <figure class="face face-back" id="faceBack" hidden><img id="imgBack" class="scan no-invert" alt=""></figure>
+    </div>
+    <div class="loupe" id="loupe" aria-hidden="true"></div>
+  </div>
+  <div class="vbar">
+    <div class="pager">
+      <button type="button" class="btn arrow" id="prevSide" aria-label="Previous page">‹</button>
+      <button type="button" class="dot" data-i="0" aria-current="true"><i></i>Front</button>
+      <button type="button" class="btn arrow" id="nextSide" aria-label="Next page">›</button>
+    </div>
+    <div class="tools">
+      
+      <button type="button" class="btn" id="loupeBtn" aria-pressed="true">Magnifier</button>
+      <button type="button" class="btn" id="fullBtn">Full size</button>
+    </div>
+  </div>
+  <p class="vhint"><span id="pageLabel"></span>
+    <span class="kbd-hint"> Arrow keys turn the page. Hover for the magnifier.</span>
+  </p>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  </section>
+
+
+  <p class="front-only-note">Back not scanned.</p>
 
   <section class="transcription" id="transcript" aria-label="Transcription or notes">
     <h2 class='col-head' style='margin-top:0'>Notes from the inventory</h2><p>AN APPEAL FROM A JUDGEMENT THAT WILLIAM DINGESS AND JOHN MCCLAUGHERTY OWE A DEBT TO HILLERY BLANKENSHIP 27 MARCH 1817.</p><p class='muted'>A full diplomatic transcription has not been added yet.</p>
@@ -113,7 +141,7 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script>window.DOC = {"id": "B3B-I061", "mode": "pages", "pages": []};</script>
+<script>window.DOC = {"id": "B3B-I061", "mode": "front-only", "pages": [{"src": "../images/web/B3B-I061-01-front.jpg", "thumb": "../images/thumbs/B3B-I061-01-front.jpg", "alt": "B3B-I061 Front", "label": "Front", "role": "front"}]};</script>
 <script>window.DOC_TERMS = {};</script>
 <script src="../js/viewer.js"></script>
 </body>
