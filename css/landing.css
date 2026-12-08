@@ -1,5 +1,5 @@
 /* Giles County Historical Society Online Collections landing page.
-   Beyer "Salt Pond [Mountain Lake]" hero band at the top; three light columns below that stack on phones. */
+   Beyer "Salt Pond [Mountain Lake]" hero band at the top; two light columns below that stack on phones. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -31,8 +31,8 @@ a:hover { color: #0a3fd0; }
 .banner .back a { font: 700 16px/1.3 Arial, Helvetica, sans-serif; color: #f2cf8a; }
 .banner .back a:hover { color: #fff; }
 
-/* ---- three columns ---- */
-.cols { max-width: 1240px; margin: -34px auto 0; padding: 0 20px; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+/* ---- two columns ---- */
+.cols { max-width: 1240px; margin: -34px auto 0; padding: 0 20px; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .col {
   padding: 18px 20px 22px; min-width: 0;
   background: rgba(255, 253, 247, 0.96);
