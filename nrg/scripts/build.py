@@ -894,9 +894,8 @@ def viewer_markup(row, web_images, root)       :
     if not web_images:
         return (
             '<div class="placeholder-scan" id="viewer">'
-            "No scan is on file for this document yet. "
-            "The page is a placeholder until an original is added to <code>originals/</code> "
-            "and the site is rebuilt."
+            "The scan of this document is not online yet. "
+            "The catalog details below are available now."
             "</div>"
         )
     # Build faces: first image on front, second on back; further pages swap in via JS
@@ -1154,6 +1153,7 @@ def render_index(rows, web_map, site, eras):
         "site_tagline": escape(site["site_tagline"]),
         "collection_credit": escape(site.get("collection_credit") or ""),
         "era_chips": era_chips_html(site, eras, ""),
+        "index_intro": escape(site.get("index_intro") or "A sample from the Giles County Historical Society collection. Use the filters to browse by era, county, type, people, places, or status."),
     }
     mapping.update(shell_mapping(site, "", ""))
     html = subst((TEMPLATES / "index.html").read_text(encoding="utf-8"), mapping)
