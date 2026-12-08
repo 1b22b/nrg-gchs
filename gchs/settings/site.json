@@ -44,5 +44,7 @@
   "verified_ids": [
     "B1-S01-I01"
   ],
-  "index_intro": "Court records and letters from the Giles County Historical Society collection. Use the filters to browse by era, county, type, people, places, or status. Scans are being added in batches; documents without a scan show their catalog details."
+  "index_intro": "Court records and letters from the Giles County Historical Society collection. Use the filters to browse by era, county, type, people, places, or status. Scans are being added in batches; documents without a scan show their catalog details.",
+  "standalone_background": "#e9e1cd",
+  "era_art_note": false
 }

@@ -38,3 +38,4 @@
 - Landing: headings now "Johnston Archive Online" and "Historic Photo Collection"; sections stacked full width; photo gallery wraps (flex) so new photos fill rows.
 - GCHS viewer edition built into doc-viewer/ from gchs/settings/site.json: standalone styles, no family-page links, back link to Online Collections. All 867 catalog pages; scans to be added by Brian.
 - Public wording: the no-scan placeholder now reads "The scan of this document is not online yet."; index intro text comes from the index_intro setting.
+- Dec 7 tidy: GCHS viewer uses a parchment background (standalone_background setting) instead of the autumn photo; era_art_note setting hides "Placeholder era art" (GCHS off, NRG on); landing preview image is now a screenshot of the GCHS viewer index.

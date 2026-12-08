@@ -94,6 +94,11 @@ def shell_mapping(site, root, right_text=""):
         links = [_site_href(h, root) for h in site.get("site_stylesheets") or []]
         scripts = [_site_href(h, root) for h in site.get("site_scripts") or []]
     head_links = "\n".join(f'<link rel="stylesheet" href="{h}">' for h in links)
+    bg = site.get("standalone_background") or ""
+    if standalone and bg:
+        # Edition colour instead of the stand-alone photo background (e.g. GCHS parchment).
+        head_links += (f'\n<style>body {{ background: {escape(bg)}; }} '
+                       f'html.dark body {{ background: #111; }}</style>')
     head_scripts = "\n".join(f'<script src="{h}"></script>' for h in scripts)
 
     credit = escape(site.get("collection_credit") or "")
@@ -650,7 +655,10 @@ def copy_static(site):
         # No site stylesheet to link: ship the stand-alone base styles, background, and dark-mode toggle.
         shutil.copy2(STATIC / "css" / "standalone.css", css_dest / "standalone.css")
         shutil.copy2(STATIC / "js" / "darkmode.js", js_dest / "darkmode.js")
-        shutil.copy2(STATIC / "images" / "autumn.jpg", img_dest / "autumn.jpg")
+        if not site.get("standalone_background"):
+            shutil.copy2(STATIC / "images" / "autumn.jpg", img_dest / "autumn.jpg")
+        elif (img_dest / "autumn.jpg").exists():
+            (img_dest / "autumn.jpg").unlink()
     era_dest = img_dest / "eras"
     era_dest.mkdir(exist_ok=True)
     for f in (STATIC / "images" / "eras").iterdir():
@@ -984,8 +992,8 @@ def render_document(row, web_images, site, entries, prev_id, next_id):
             f"<div class='era-banner' data-era='{escape(meta['id'])}'>"
             f"<img class='era-art no-invert' src='{root}images/eras/{escape(Path(meta['art']).name)}' alt=''>"
             f"<span class='era-name'>{escape(meta['label'])}</span>"
-            f"<span class='era-art-note'>Placeholder era art</span>"
-            f"</div>"
+            + ("<span class='era-art-note'>Placeholder era art</span>" if site.get("era_art_note", True) else "")
+            + "</div>"
         )
         # dark tint via a style tag on html.dark could be in CSS per era; inline is enough with variables
     date = row.get("date") or "Date not recorded"
