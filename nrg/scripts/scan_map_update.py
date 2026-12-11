@@ -22,12 +22,24 @@
    the page are kept as they are. The matching entries in doc-viewer/search-index.json
    get their thumbnail updated.
 
+3) Check or prefill the order of a document's scans:
+   --suggest-order B1-S26-I02
+   Prints the page_order / side / web_name that sort_scans.py gives each source_file
+   (it reads the file names: "front" first, then "back", then the other pages) and marks
+   rows whose values differ. Never list or number scans alphabetically: "back" sorts
+   before "front" and would give the back scan page_order 1 (the cause of the Dec 2026
+   mis-pairing of images with source files). prefill_rows() is the function to use when
+   creating rows for a new document.
+   With --from-originals the full-size scan for a row is looked up by the name sort_scans.py
+   gave that source_file in nrg/originals/<ID>/, not by the row's web_name.
+
 Usage (from the repository's top folder):
     python3 nrg/scripts/scan_map_update.py                  # check only; changes nothing
     python3 nrg/scripts/scan_map_update.py --fix            # tidy scan-map.csv in place
     python3 nrg/scripts/scan_map_update.py --rebuild-pages B1-S04-I04 B1-S04-I05
     python3 nrg/scripts/scan_map_update.py --fix --rebuild-pages B1-S04-I04
     python3 nrg/scripts/scan_map_update.py --rebuild-pages B1-S13-I01 --from-originals
+    python3 nrg/scripts/scan_map_update.py --suggest-order B1-S26-I02    # read-only
 
 Uses only the Python standard library for the tidy-up. Rebuilding pages needs Pillow
 (same as scripts/build.py). Works with Python 3.6.
@@ -49,6 +61,59 @@ DEFAULT_SCAN_MAP = NRG_DIR / "catalog" / "scan-map.csv"
 DEFAULT_CATALOG = NRG_DIR / "catalog" / "catalog.csv"
 DEFAULT_VIEWER = REPO_DIR / "doc-viewer"
 DEFAULT_SITE_CONFIG = REPO_DIR / "gchs" / "settings" / "site.json"
+
+
+# ------------------------------------------- order and names as sort_scans.py gives them
+
+def _sort_scans():
+    sys.path.insert(0, str(SCRIPT_DIR))
+    import sort_scans  # nrg/scripts/sort_scans.py
+    return sort_scans
+
+
+def prefill_rows(source_files):
+    """page_order / side / web_name for one document's source file names.
+
+    Uses sort_scans.dest_filenames (classify_role): front first, then back(s), then other
+    pages, never alphabetical. Returns a list of dicts in page order.
+    """
+    ss = _sort_scans()
+    out = []
+    for i, (p, fname, role) in enumerate(ss.dest_filenames([Path(n) for n in source_files]), 1):
+        out.append({"source_file": p.name, "page_order": str(i), "side": role, "web_name": fname})
+    return out
+
+
+def originals_names(scan_rows):
+    """{source_file: file name sort_scans.py gave it in nrg/originals/<ID>/}."""
+    names = [(r.get("source_file") or "").strip() for r in scan_rows]
+    names = [n for n in names if n]
+    if not names:
+        return {}
+    return {r["source_file"]: r["web_name"] for r in prefill_rows(names)}
+
+
+def suggest_order(ids, scan_by_id):
+    for doc_id in ids:
+        rows = scan_by_id.get(doc_id, [])
+        names = [(r.get("source_file") or "").strip() for r in rows if (r.get("source_file") or "").strip()]
+        print("  {0}:".format(doc_id))
+        if not names:
+            print("    no source files in the scan map")
+            continue
+        have = {}
+        for r in rows:
+            if (r.get("include") or "").strip().lower() != "no":
+                have[(r.get("source_file") or "").strip()] = (
+                    (r.get("page_order") or "").strip(), (r.get("side") or "").strip(), (r.get("web_name") or "").strip())
+        for r in prefill_rows(names):
+            cur = have.get(r["source_file"])
+            flag = ""
+            if cur is None:
+                flag = "  (row not included)"
+            elif cur[:2] != (r["page_order"], r["side"]):
+                flag = "  <- map has {0}/{1}".format(cur[0], cur[1] or "-")
+            print("    {0}  {1}/{2}  {3}{4}".format(r["source_file"], r["page_order"], r["side"], r["web_name"], flag))
 
 
 # ---------------------------------------------------------------- tidy scan-map
@@ -182,6 +247,7 @@ def images_for(doc_id, scan_rows, build, viewer, from_originals=False):
     thumb_side = int(site.get("thumb_long_px") or 320)
     jq = int(site.get("jpeg_quality") or 85)
 
+    orig_names = originals_names(scan_rows) if from_originals else {}
     rows = []
     for pos, rec in enumerate(scan_rows):
         if (rec.get("include") or "").strip().lower() == "no":
@@ -212,7 +278,8 @@ def images_for(doc_id, scan_rows, build, viewer, from_originals=False):
         fname = "{0}-{1}.jpg".format(doc_id, stem)
         dest_web = viewer / "images" / "web" / fname
         dest_th = viewer / "images" / "thumbs" / fname
-        original = NRG_DIR / "originals" / doc_id / web_name
+        # sort_scans.py named the copy from the file name, so look it up by source_file
+        original = NRG_DIR / "originals" / doc_id / orig_names.get((rec.get("source_file") or "").strip(), web_name)
         if not dest_web.exists():
             if from_originals and original.exists():
                 with build.Image.open(original) as im:
@@ -318,6 +385,8 @@ def main():
     ap.add_argument("--fix", action="store_true", help="Save the tidied scan-map.csv (default: only report)")
     ap.add_argument("--rebuild-pages", nargs="+", metavar="ID", default=[],
                     help="Catalog IDs whose viewer pages should be rebuilt, e.g. B1-S04-I04")
+    ap.add_argument("--suggest-order", nargs="+", metavar="ID", default=[],
+                    help="Read-only: show the page_order/side sort_scans.py gives each source file of these IDs")
     ap.add_argument("--from-originals", action="store_true",
                     help="Allow making web copies from nrg/originals/<ID>/ for pages that have no scans online yet")
     ap.add_argument("--scan-map", default=str(DEFAULT_SCAN_MAP))
@@ -327,6 +396,9 @@ def main():
     args = ap.parse_args()
 
     tidy_scan_map(Path(args.scan_map), args.fix)
+    if args.suggest_order:
+        print("Suggested order (sort_scans.py rules):")
+        suggest_order(args.suggest_order, load_scan_map(Path(args.scan_map)))
     if args.rebuild_pages:
         print("Rebuilding {0} page(s) in {1}:".format(len(args.rebuild_pages), args.viewer))
         rebuild_pages(args.rebuild_pages, Path(args.scan_map), Path(args.catalog),
