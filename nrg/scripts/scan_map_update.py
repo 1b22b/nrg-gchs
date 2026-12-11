@@ -12,8 +12,13 @@
    --rebuild-pages B1-S04-I04 B1-S04-I05
    Each page is rebuilt from nrg/catalog/catalog.csv. Its scans come from the scan-map
    rows for that ID (rows with include "no", such as duplicate scans, are left out),
-   using the web copies already in doc-viewer/images, or making them from
-   nrg/originals/<ID>/ when the full-size scan is there. The Previous/Next links on
+   using the web copies already in doc-viewer/images. Pages are ordered by
+   page_order and labeled from the side column (Front, Back, Inside, Page N).
+   If page_order/side changed but web_name still has the old name (for example
+   01-front.jpg on a row that is now the back), the page is not rebuilt and a
+   message says so, so the wrong image is never shown under a new label.
+   Full-size scans in nrg/originals/<ID>/ are used only with --from-originals,
+   and only for an ID whose page has no scans online yet. The Previous/Next links on
    the page are kept as they are. The matching entries in doc-viewer/search-index.json
    get their thumbnail updated.
 
@@ -22,6 +27,7 @@ Usage (from the repository's top folder):
     python3 nrg/scripts/scan_map_update.py --fix            # tidy scan-map.csv in place
     python3 nrg/scripts/scan_map_update.py --rebuild-pages B1-S04-I04 B1-S04-I05
     python3 nrg/scripts/scan_map_update.py --fix --rebuild-pages B1-S04-I04
+    python3 nrg/scripts/scan_map_update.py --rebuild-pages B1-S13-I01 --from-originals
 
 Uses only the Python standard library for the tidy-up. Rebuilding pages needs Pillow
 (same as scripts/build.py). Works with Python 3.6.
@@ -143,53 +149,92 @@ def page_nav(page_path):
     return (prev.group(1) if prev else "", nxt.group(1) if nxt else "")
 
 
-def label_for(role, i):
+def label_for(role, i, inside_count=1, inside_no=1):
     if role == "front":
         return "Front"
     if role == "back":
         return "Back"
+    if role == "inside":
+        if inside_count > 1:
+            return "Inside {0}".format(inside_no)
+        return "Inside"
+    if role == "envelope":
+        return "Envelope"
     return "Page {0}".format(i)
 
 
-def images_for(doc_id, scan_rows, build, viewer):
-    """Web image list for one document, from its scan-map rows."""
+def role_of_web_name(web_name):
+    """'02-back.jpg' -> 'back'; '01.jpg' -> '' (no role in the name)."""
+    stem = Path(web_name).stem
+    m = re.match(r"^\d+-(.+)$", stem)
+    return m.group(1).lower() if m else ""
+
+
+def images_for(doc_id, scan_rows, build, viewer, from_originals=False):
+    """Web image list for one document, from its scan-map rows, ordered by page_order.
+
+    Returns (web_list, problems). If problems is not empty the page must not be rebuilt.
+    """
     web_list = []
+    problems = []
     site = build.site_cfg()
     long_side = int(site.get("long_side_px") or 2400)
     thumb_side = int(site.get("thumb_long_px") or 320)
     jq = int(site.get("jpeg_quality") or 85)
-    i = 0
-    for rec in scan_rows:
+
+    rows = []
+    for pos, rec in enumerate(scan_rows):
         if (rec.get("include") or "").strip().lower() == "no":
             continue
         web_name = (rec.get("web_name") or "").strip()
         if not web_name:
             continue
-        i += 1
+        po = (rec.get("page_order") or "").strip()
+        rows.append((int(po) if po.isdigit() else None, pos, rec, web_name))
+
+    if rows and all(r[0] is not None for r in rows):
+        orders = sorted(r[0] for r in rows)
+        if orders != list(range(1, len(rows) + 1)):
+            problems.append("page_order values are {0}, not 1..{1}".format(orders, len(rows)))
+        rows.sort(key=lambda r: (r[0], r[1]))
+    elif any(r[0] is not None for r in rows):
+        problems.append("some rows have a page_order and some do not")
+
+    inside_count = sum(1 for r in rows if (r[2].get("side") or "").strip() == "inside")
+    inside_no = 0
+    for i, (po, pos, rec, web_name) in enumerate(rows, 1):
         role = (rec.get("side") or "").strip() or "page"
+        named = role_of_web_name(web_name)
+        if named and named != role:
+            problems.append("{0} ({1}) is side '{2}' but web_name is {3}".format(
+                rec.get("source_file") or "?", "page_order " + str(po) if po else "no page_order", role, web_name))
         stem = Path(web_name).stem
         fname = "{0}-{1}.jpg".format(doc_id, stem)
         dest_web = viewer / "images" / "web" / fname
         dest_th = viewer / "images" / "thumbs" / fname
         original = NRG_DIR / "originals" / doc_id / web_name
-        if original.exists() and build.needs_rebuild(original, dest_web):
-            with build.Image.open(original) as im:
-                build.save_resized(im, dest_web, long_side, jq, "JPEG")
-            with build.Image.open(original) as im:
-                build.save_resized(im, dest_th, thumb_side, 80, "JPEG")
-            print("    made web copy from originals: {0}".format(fname))
-        elif not dest_web.exists():
-            print("    MISSING image: {0} (no web copy and no original at {1})".format(fname, original))
-            continue
-        if original.exists() and build.needs_rebuild(original, dest_th):
-            with build.Image.open(original) as im:
+        if not dest_web.exists():
+            if from_originals and original.exists():
+                with build.Image.open(original) as im:
+                    build.save_resized(im, dest_web, long_side, jq, "JPEG")
+                with build.Image.open(original) as im:
+                    build.save_resized(im, dest_th, thumb_side, 80, "JPEG")
+                print("    made web copy from originals: {0}".format(fname))
+            else:
+                problems.append("no web copy {0}{1}".format(
+                    fname, " (full-size scan exists; use --from-originals to publish it)" if original.exists() else ""))
+                continue
+        if not dest_th.exists():
+            with build.Image.open(dest_web) as im:
                 build.save_resized(im, dest_th, thumb_side, 80, "JPEG")
         try:
             with build.Image.open(dest_th) as th:
                 tw, th_h = th.size
         except Exception:
             tw, th_h = 0, 0
-        label = label_for(role, i)
+        if role == "inside":
+            inside_no += 1
+        label = label_for(role, i, inside_count, inside_no)
         web_list.append({
             "role": role,
             "src": "images/web/" + fname,
@@ -199,10 +244,10 @@ def images_for(doc_id, scan_rows, build, viewer):
             "alt": "{0} {1}".format(doc_id, label),
             "label": label,
         })
-    return web_list
+    return web_list, problems
 
 
-def rebuild_pages(ids, scan_map, catalog, viewer, site_config):
+def rebuild_pages(ids, scan_map, catalog, viewer, site_config, from_originals=False):
     sys.path.insert(0, str(SCRIPT_DIR))
     import build  # nrg/scripts/build.py
     build.SITE_JSON = site_config.resolve()
@@ -223,7 +268,19 @@ def rebuild_pages(ids, scan_map, catalog, viewer, site_config):
         row = by_id[doc_id]
         page = viewer / "docs" / (doc_id + ".html")
         print("  {0}:".format(doc_id))
-        web_images = images_for(doc_id, scan_by_id.get(doc_id, []), build, viewer)
+        had_scans = page.exists() and 'placeholder-scan" id="viewer"' not in page.read_text(encoding="utf-8")
+        web_images, problems = images_for(doc_id, scan_by_id.get(doc_id, []), build, viewer,
+                                          from_originals and not had_scans)
+        if from_originals and had_scans:
+            print("    (--from-originals ignored: this page already has scans online)")
+        if problems:
+            print("    NOT rebuilt:")
+            for pr in problems:
+                print("      - " + pr)
+            continue
+        if had_scans and not web_images:
+            print("    NOT rebuilt: the scan map lists no images, but the page has scans online")
+            continue
         nav = page_nav(page)
         if nav is None:
             k = order.index(doc_id)
@@ -261,6 +318,8 @@ def main():
     ap.add_argument("--fix", action="store_true", help="Save the tidied scan-map.csv (default: only report)")
     ap.add_argument("--rebuild-pages", nargs="+", metavar="ID", default=[],
                     help="Catalog IDs whose viewer pages should be rebuilt, e.g. B1-S04-I04")
+    ap.add_argument("--from-originals", action="store_true",
+                    help="Allow making web copies from nrg/originals/<ID>/ for pages that have no scans online yet")
     ap.add_argument("--scan-map", default=str(DEFAULT_SCAN_MAP))
     ap.add_argument("--catalog", default=str(DEFAULT_CATALOG))
     ap.add_argument("--viewer", default=str(DEFAULT_VIEWER))
@@ -271,7 +330,7 @@ def main():
     if args.rebuild_pages:
         print("Rebuilding {0} page(s) in {1}:".format(len(args.rebuild_pages), args.viewer))
         rebuild_pages(args.rebuild_pages, Path(args.scan_map), Path(args.catalog),
-                      Path(args.viewer), Path(args.site_config))
+                      Path(args.viewer), Path(args.site_config), args.from_originals)
 
 
 if __name__ == "__main__":
