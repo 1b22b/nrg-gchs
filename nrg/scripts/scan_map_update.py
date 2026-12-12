@@ -33,6 +33,14 @@
    With --from-originals the full-size scan for a row is looked up by the name sort_scans.py
    gave that source_file in nrg/originals/<ID>/, not by the row's web_name.
 
+4) Replace the scans of a few documents with the files their scan-map rows name:
+   --replace-from-source "<folder with the source scans>" B2-I035 B2-I036
+   Copies each included row's source_file into nrg/originals/<ID>/<web_name>, overwriting
+   the old copy; removes files in nrg/originals/<ID>/ and in the web and thumbnail folders
+   that no row uses; regenerates the web and thumbnail images; rebuilds just those pages
+   and their search-index entries. If any source file is missing, nothing is changed.
+   Other IDs are never touched and the whole site is never rebuilt.
+
 Usage (from the repository's top folder):
     python3 nrg/scripts/scan_map_update.py                  # check only; changes nothing
     python3 nrg/scripts/scan_map_update.py --fix            # tidy scan-map.csv in place
@@ -40,6 +48,7 @@ Usage (from the repository's top folder):
     python3 nrg/scripts/scan_map_update.py --fix --rebuild-pages B1-S04-I04
     python3 nrg/scripts/scan_map_update.py --rebuild-pages B1-S13-I01 --from-originals
     python3 nrg/scripts/scan_map_update.py --suggest-order B1-S26-I02    # read-only
+    python3 nrg/scripts/scan_map_update.py --replace-from-source "<folder>" B2-I035 B2-I036
 
 Uses only the Python standard library for the tidy-up. Rebuilding pages needs Pillow
 (same as scripts/build.py). Works with Python 3.6.
@@ -380,6 +389,125 @@ def rebuild_pages(ids, scan_map, catalog, viewer, site_config, from_originals=Fa
         print("  search-index.json: {0} thumbnail entr{1} updated".format(changed, "y" if changed == 1 else "ies"))
 
 
+# ------------------------------------------ replace scans of a few IDs from a source folder
+
+def replace_from_source(folder, ids, scan_map, catalog, viewer, site_config):
+    """Replace the scans of the listed IDs with the files named in their scan-map rows.
+
+    For each ID: copy each included row's source_file from folder to
+    nrg/originals/<ID>/<web_name> (overwriting), remove files in originals/<ID>/ and in
+    the web and thumbnail folders that belong to no row, regenerate the web and thumbnail
+    images, and rebuild the viewer page and its search-index entry. Nothing is changed
+    until every listed ID has passed its checks. Returns 0 on success, 1 on refusal.
+    """
+    import shutil
+    folder = Path(folder).expanduser()
+    if not folder.is_dir():
+        print("REFUSED: source folder not found: {0}".format(folder))
+        return 1
+    by_id = load_scan_map(Path(scan_map))
+    listing = dict((p.name.lower(), p) for p in folder.iterdir() if p.is_file())
+    plans = []
+    errors = []
+    seen = []
+    for doc_id in ids:
+        if doc_id in seen:
+            continue
+        seen.append(doc_id)
+        rows = by_id.get(doc_id)
+        if not rows:
+            errors.append("{0}: no rows in the scan map".format(doc_id))
+            continue
+        want = []
+        for rec in rows:
+            if (rec.get("include") or "").strip().lower() == "no":
+                continue
+            src_name = (rec.get("source_file") or "").strip()
+            web_name = (rec.get("web_name") or "").strip()
+            po = (rec.get("page_order") or "").strip()
+            side = (rec.get("side") or "").strip()
+            if not src_name:
+                errors.append("{0}: a row has no source_file".format(doc_id))
+                continue
+            if not web_name:
+                errors.append("{0}: row '{1}' has no web_name; fill in web_name, include and status first".format(doc_id, src_name))
+                continue
+            if po.isdigit() and web_name != "{0:02d}-{1}.jpg".format(int(po), side or "page"):
+                errors.append("{0}: row '{1}' is page_order {2}, side '{3}', but web_name is {4}".format(
+                    doc_id, src_name, po, side, web_name))
+                continue
+            src = folder / src_name
+            if not src.is_file():
+                src = listing.get(src_name.lower())
+                if src is not None:
+                    print("  note: {0}: '{1}' found as '{2}' (letter case differs)".format(doc_id, src_name, src.name))
+            if src is None or not src.is_file():
+                errors.append("{0}: source file not found in {1}: {2}".format(doc_id, folder, src_name))
+                continue
+            want.append((src, web_name, src_name))
+        if not want:
+            errors.append("{0}: no included rows with source files".format(doc_id))
+            continue
+        names = [w[1] for w in want]
+        if len(set(names)) != len(names):
+            errors.append("{0}: two rows have the same web_name".format(doc_id))
+            continue
+        plans.append((doc_id, want))
+    if "B2-I035" in seen and "item 2 back.jpg" in listing:
+        print("WARNING: '{0}' exists in {1}, but B2-I035 has only one row in the scan map. "
+              "It was not used; add a back row for B2-I035 if it belongs to this document.".format(
+                  listing["item 2 back.jpg"].name, folder))
+    if errors:
+        print("REFUSED: nothing was changed.")
+        for e in errors:
+            print("  - " + e)
+        return 1
+
+    sys.path.insert(0, str(SCRIPT_DIR))
+    import build  # nrg/scripts/build.py
+    site = build.site_cfg()
+    long_side = int(site.get("long_side_px") or 2400)
+    thumb_side = int(site.get("thumb_long_px") or 320)
+    jq = int(site.get("jpeg_quality") or 85)
+
+    for doc_id, want in plans:
+        print("{0}:".format(doc_id))
+        keep = set(w[1] for w in want)
+        orig_dir = NRG_DIR / "originals" / doc_id
+        orig_dir.mkdir(parents=True, exist_ok=True)
+        for src, web_name, src_name in want:
+            dest = orig_dir / web_name
+            existed = dest.exists()
+            shutil.copyfile(str(src), str(dest))
+            print("  copied {0} -> nrg/originals/{1}/{2}{3}".format(
+                src_name, doc_id, web_name, " (overwrote the old copy)" if existed else ""))
+        for p in sorted(orig_dir.iterdir()):
+            if p.is_file() and p.name not in keep:
+                p.unlink()
+                print("  removed nrg/originals/{0}/{1} (no row uses it)".format(doc_id, p.name))
+        for sub in ("web", "thumbs"):
+            d = Path(viewer) / "images" / sub
+            for p in sorted(d.glob(doc_id + "-*")):
+                if p.is_file() and p.name[len(doc_id) + 1:] not in keep:
+                    p.unlink()
+                    print("  removed doc-viewer/images/{0}/{1} (no row uses it)".format(sub, p.name))
+        for src, web_name, src_name in sorted(want, key=lambda w: w[1]):
+            original = orig_dir / web_name
+            fname = "{0}-{1}".format(doc_id, web_name)
+            dest_web = Path(viewer) / "images" / "web" / fname
+            dest_th = Path(viewer) / "images" / "thumbs" / fname
+            with build.Image.open(str(original)) as im:
+                build.save_resized(im, dest_web, long_side, jq, "JPEG")
+            with build.Image.open(str(original)) as im:
+                build.save_resized(im, dest_th, thumb_side, 80, "JPEG")
+            print("  made doc-viewer/images/web/{0} and images/thumbs/{0}".format(fname))
+
+    print("Rebuilding {0} page(s):".format(len(plans)))
+    rebuild_pages([p[0] for p in plans], Path(scan_map), Path(catalog), Path(viewer), Path(site_config), False)
+    print("Done. Review with: git status")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Tidy scan-map.csv after OpenOffice, and rebuild single viewer pages.")
     ap.add_argument("--fix", action="store_true", help="Save the tidied scan-map.csv (default: only report)")
@@ -389,6 +517,8 @@ def main():
                     help="Read-only: show the page_order/side sort_scans.py gives each source file of these IDs")
     ap.add_argument("--from-originals", action="store_true",
                     help="Allow making web copies from nrg/originals/<ID>/ for pages that have no scans online yet")
+    ap.add_argument("--replace-from-source", nargs="+", metavar="ARG", default=[],
+                    help="FOLDER ID [ID ...]: replace the scans of these IDs with the source files named in their scan-map rows")
     ap.add_argument("--scan-map", default=str(DEFAULT_SCAN_MAP))
     ap.add_argument("--catalog", default=str(DEFAULT_CATALOG))
     ap.add_argument("--viewer", default=str(DEFAULT_VIEWER))
@@ -399,6 +529,13 @@ def main():
     if args.suggest_order:
         print("Suggested order (sort_scans.py rules):")
         suggest_order(args.suggest_order, load_scan_map(Path(args.scan_map)))
+    if args.replace_from_source:
+        if len(args.replace_from_source) < 2:
+            sys.exit("--replace-from-source needs a folder and at least one catalog ID")
+        code = replace_from_source(args.replace_from_source[0], args.replace_from_source[1:],
+                                   Path(args.scan_map), Path(args.catalog),
+                                   Path(args.viewer), Path(args.site_config))
+        sys.exit(code)
     if args.rebuild_pages:
         print("Rebuilding {0} page(s) in {1}:".format(len(args.rebuild_pages), args.viewer))
         rebuild_pages(args.rebuild_pages, Path(args.scan_map), Path(args.catalog),
