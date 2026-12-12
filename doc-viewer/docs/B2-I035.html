@@ -71,18 +71,18 @@
       <figure class="face face-front" id="faceFront">
         <img id="imgFront" class="scan no-invert" src="../images/web/B2-I035-01-front.jpg" alt="B2-I035 Front">
       </figure>
-      <figure class="face face-back" id="faceBack"><img id="imgBack" class="scan no-invert" src="../images/web/B2-I035-02-back.jpg" alt="B2-I035 Back"></figure>
+      <figure class="face face-back" id="faceBack" hidden><img id="imgBack" class="scan no-invert" alt=""></figure>
     </div>
     <div class="loupe" id="loupe" aria-hidden="true"></div>
   </div>
   <div class="vbar">
     <div class="pager">
       <button type="button" class="btn arrow" id="prevSide" aria-label="Previous page">‹</button>
-      <button type="button" class="dot" data-i="0" aria-current="true"><i></i>Front</button><button type="button" class="dot" data-i="1" aria-current="false"><i></i>Back</button>
+      <button type="button" class="dot" data-i="0" aria-current="true"><i></i>Front</button>
       <button type="button" class="btn arrow" id="nextSide" aria-label="Next page">›</button>
     </div>
     <div class="tools">
-      <button type="button" class="btn" id="flipBtn">Turn over</button>
+      
       <button type="button" class="btn" id="loupeBtn" aria-pressed="true">Magnifier</button>
       <button type="button" class="btn" id="fullBtn">Full size</button>
     </div>
@@ -94,7 +94,7 @@
   </section>
 
 
-  
+  <p class="front-only-note">Back not scanned.</p>
 
   <section class="transcription" id="transcript" aria-label="Transcription or notes">
     <h2 class='col-head' style='margin-top:0'>Notes from the inventory</h2><p>COURT APPEARANCE FOR JOSHUA WAIDE TO ANSWER FOR A DEBT TO JAMES M. BYNSIDE 30 MAY 1853.</p><p class='muted'>A full diplomatic transcription has not been added yet.</p>
@@ -141,7 +141,7 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script>window.DOC = {"id": "B2-I035", "mode": "flip", "pages": [{"src": "../images/web/B2-I035-01-front.jpg", "thumb": "../images/thumbs/B2-I035-01-front.jpg", "alt": "B2-I035 Front", "label": "Front", "role": "front"}, {"src": "../images/web/B2-I035-02-back.jpg", "thumb": "../images/thumbs/B2-I035-02-back.jpg", "alt": "B2-I035 Back", "label": "Back", "role": "back"}]};</script>
+<script>window.DOC = {"id": "B2-I035", "mode": "front-only", "pages": [{"src": "../images/web/B2-I035-01-front.jpg", "thumb": "../images/thumbs/B2-I035-01-front.jpg", "alt": "B2-I035 Front", "label": "Front", "role": "front"}]};</script>
 <script>window.DOC_TERMS = {};</script>
 <script src="../js/viewer.js"></script>
 </body>
