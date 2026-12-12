@@ -166,9 +166,10 @@ B1-S27-I01,1,27,1,"Obligation note: Jacob Dugless, 4 Jan 1812",4 Jan 1812,01 Gil
 B1-S27-I01,1,27,1,"Obligation note: Jacob Dugless, 4 Jan 1812",4 Jan 1812,01 Giles County Court Records Box 1/Sleeve 27,image00002.jpg,2,back,02-back.jpg,yes,,,matched,
 B1-S27-I02,1,27,2,"Promissary note: Jacob Duglass, 1 Mar 1811",1 Mar 1811,01 Giles County Court Records Box 1/Sleeve 27,image00003.jpg,1,front,01-front.jpg,yes,,,matched,"Scan files use generic image000NN.jpg names; front/back pairing assumed from filename sequence, not labels."
 B1-S27-I02,1,27,2,"Promissary note: Jacob Duglass, 1 Mar 1811",1 Mar 1811,01 Giles County Court Records Box 1/Sleeve 27,image00004.jpg,2,back,02-back.jpg,yes,,,matched,
-B1-S28-I01,1,28,1,"Obligation note: Andrew Orr, 7 May 1810",7 May 1810,01 Giles County Court Records Box 1/Sleeve 28,Item 1 back a.jpg,2,back,02-back.jpg,yes,,,matched,"Item 1 had three scans (front, back a, back b). The extra scan, back b, was a duplicate and was removed."
-B1-S28-I01,1,28,1,"Obligation note: Andrew Orr, 7 May 1810",7 May 1810,01 Giles County Court Records Box 1/Sleeve 28,Item 1 front.jpg,1,front,01-front.jpg,yes,,,matched,
+B1-S28-I01,1,28,1,"Andrew Orr, 7 May 1810",7 May 1810,01 Giles County Court Records Box 1/Sleeve 28,Item 1 back a.jpg,2,back,02-back.jpg,yes,,,matched,"Item 1 had three scans (front, back a, back b). The extra scan, back b, was a duplicate and was removed."
+B1-S28-I01,1,28,1,"Andrew Orr, 7 May 1810",7 May 1810,01 Giles County Court Records Box 1/Sleeve 28,Item 1 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B1-S28-I02,1,28,2,Complaint: Zachariah Munsey,,01 Giles County Court Records Box 1/Sleeve 28,,,,,,,,no scan found,No scan named Item 2; inventory 28b has no matching file.; No matching scan group identified for this inventory entry.
+B1-S28-I02,1,28,2,Complaint: Zachariah Munsey,,01 Giles County Court Records Box 1/Sleeve 28,,,,,,,,,
 B1-S28-I03,1,28,3,Andrew Orr v. Zachariah Munsey,,01 Giles County Court Records Box 1/Sleeve 28,Item 3 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B1-S28-I03,1,28,3,Andrew Orr v. Zachariah Munsey,,01 Giles County Court Records Box 1/Sleeve 28,Item 3 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B1-S29-I01,1,29,1,"Obligation note: James Dillion, 7 Dec 1811",7 Dec 1811,01 Giles County Court Records Box 1/Sleeve 29,item 1 back.jpg,2,back,02-back.jpg,yes,,,matched,
@@ -238,14 +239,14 @@ B1-S41-I01,1,41,1,Obligation note: James Mays,,01 Giles County Court Records Box
 B1-S41-I01,1,41,1,Obligation note: James Mays,,01 Giles County Court Records Box 1/Sleeve 41,1 f.jpg,1,front,01-front.jpg,yes,,,matched,
 B1-S41-I02,1,41,2,Obligation note: George Lugar,,01 Giles County Court Records Box 1/Sleeve 41,2 b.jpg,2,back,02-back.jpg,yes,,,matched,
 B1-S41-I02,1,41,2,Obligation note: George Lugar,,01 Giles County Court Records Box 1/Sleeve 41,2 f.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I001,2,01,1,"Joshua Waide v. James M. Byrnside, 30 MAY 1853",30 MAY 1853,,,1,front,01-front.jpg,yes,,,matched (source name not recorded),
-B2-I001,2,01,1,"Joshua Waide v. James M. Byrnside, 30 MAY 1853",30 MAY 1853,,,2,back,02-back.jpg,yes,,,matched (source name not recorded),
-B2-I002,2,01,2,"Randolph Hall v. Robert Davis, 13 JULY 1856",13 JULY 1856,,,1,front,01-front.jpg,yes,,,matched (source name not recorded),
-B2-I002,2,01,2,"Randolph Hall v. Robert Davis, 13 JULY 1856",13 JULY 1856,,,2,back,02-back.jpg,yes,,,matched (source name not recorded),
-B2-I003,2,01,3,"Hickman Powers v. Jacob Pauley, 20 JUNE 1850",20 JUNE 1850,,,1,front,01-front.jpg,yes,,,matched (source name not recorded),
-B2-I003,2,01,3,"Hickman Powers v. Jacob Pauley, 20 JUNE 1850",20 JUNE 1850,,,2,back,02-back.jpg,yes,,,matched (source name not recorded),
-B2-I004,2,01,4,"Levi H. Hobock v. John Mustard, 16 DECEMBER 1853",16 DECEMBER 1853,,,1,front,01-front.jpg,yes,,,matched (source name not recorded),
-B2-I004,2,01,4,"Levi H. Hobock v. John Mustard, 16 DECEMBER 1853",16 DECEMBER 1853,,,2,back,02-back.jpg,yes,,,matched (source name not recorded),
+B2-I001,2,01,1,"Joshua Waide v. James M. Byrnside, 30 MAY 1853",30 MAY 1853,02 Giles County Court Records Box 2/Sleeve 01,Item 1 f.jpg,1,front,01-front.jpg,yes,,,matched (source name not recorded),
+B2-I001,2,01,1,"Joshua Waide v. James M. Byrnside, 30 MAY 1853",30 MAY 1853,02 Giles County Court Records Box 2/Sleeve 01,Item 1 b.jpg,2,back,02-back.jpg,yes,,,matched (source name not recorded),
+B2-I002,2,01,2,"Randolph Hall v. Robert Davis, 13 JULY 1854",13 JULY 1854,02 Giles County Court Records Box 2/Sleeve 01,Item 2 f.jpg,1,front,01-front.jpg,yes,,,matched (source name not recorded),
+B2-I002,2,01,2,"Randolph Hall v. Robert Davis, 13 JULY 1854",13 JULY 1854,02 Giles County Court Records Box 2/Sleeve 01,Item 2 b.jpg,2,back,02-back.jpg,yes,,,matched (source name not recorded),
+B2-I003,2,01,3,"Hickman Powers v. Jacob Pauley, 20 JUNE 1854",20 JUNE 1853,02 Giles County Court Records Box 2/Sleeve 01,Item 3 f.jpg,1,front,01-front.jpg,yes,,,matched (source name not recorded),
+B2-I003,2,01,3,"Hickman Powers v. Jacob Pauley, 20 JUNE 1853",20 JUNE 1853,02 Giles County Court Records Box 2/Sleeve 01,Item 3 b.jpg,2,back,02-back.jpg,yes,,,matched (source name not recorded),
+B2-I004,2,01,4,"Levi H. Hobock v. John Mustard, 16 DECEMBER 1853",16 DECEMBER 1853,02 Giles County Court Records Box 2/Sleeve 01,Item 4 f.jpg,1,front,01-front.jpg,yes,,,matched (source name not recorded),
+B2-I004,2,01,4,"Levi H. Hobock v. John Mustard, 16 DECEMBER 1853",16 DECEMBER 1853,02 Giles County Court Records Box 2/Sleeve 01,Item 4 b.jpg,2,back,02-back.jpg,yes,,,matched (source name not recorded),
 B2-I005,2,02,5,"William Bane v. William Meadows, 10 MAY 1853",10 MAY 1853,02 Giles County Court Records Box 2/Sleeve 02,item 5 front.jpg,1,front,01-front.jpg,yes,,,matched (source name not recorded),
 B2-I005,2,02,5,"William Bane v. William Meadows, 10 MAY 1853",10 MAY 1853,02 Giles County Court Records Box 2/Sleeve 02,item 5 back.jpg,2,back,02-back.jpg,yes,,,matched (source name not recorded),
 B2-I006,2,02,6,"Levi Hoback v. Isaac Ervin, 3 NOVEMBER 1853",3 NOVEMBER 1853,02 Giles County Court Records Box 2/Sleeve 02,Item 6 front.jpg,1,front,01-front.jpg,yes,,,matched (source name not recorded),
@@ -342,14 +343,22 @@ B2-I053,2,13,53,"John Fillinger v. Jacob Fillinger, MARCH 1836",MARCH 1836,02 Gi
 B2-I053,2,13,53,"John Fillinger v. Jacob Fillinger, MARCH 1836",MARCH 1836,02 Giles County Court Records Box 2/Sleeve 13,item 53 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I054,2,13,54,"James Albert v. Lewis and Erwin J., 1 APRIL 1846",1 APRIL 1846,02 Giles County Court Records Box 2/Sleeve 13,item 54 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I054,2,13,54,"James Albert v. Lewis and Erwin J., 1 APRIL 1846",1 APRIL 1846,02 Giles County Court Records Box 2/Sleeve 13,item 54 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I055,2,,55,"David B. Price v. John Wysong, 5 FEBRUARY 1850",5 FEBRUARY 1850,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I056,2,,56,"James Dowdy v. James Williams, 18 SEPTEMBER 1850",18 SEPTEMBER 1850,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I057,2,,57,"John McClaugherty v. Henry Walker, 23 MARCH 1843",23 MARCH 1843,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I058,2,,58,"Charles Hale v. William Hale, 22 MAY 1850",22 MAY 1850,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I059,2,,59,"Samuel Beck v. Reagon Vermillian, 18 AUGUST 1846",18 AUGUST 1846,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I060,2,,60,"Richard Oney v. Peck, 23 JULY 1820",23 JULY 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I061,2,,61,"John Perkins v. Nancy Conley, 23 MAY 1818",23 MAY 1818,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I062,2,,62,"Court appearance: Robert Williams, 4 JUNE 1892",4 JUNE 1892,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I055,2,14,55,"David B. Price v. John Wysong, 5 FEBRUARY 1850",5 FEBRUARY 1850,02 Giles County Court Records Box 2/Sleeve 14,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I055,2,14,55,"David B. Price v. John Wysong, 5 FEBRUARY 1850",5 FEBRUARY 1850,02 Giles County Court Records Box 2/Sleeve 14,image00002.jpg,2,back,,,,,,
+B2-I056,2,14,56,"James Dowdy v. James Williams, 18 SEPTEMBER 1850",18 SEPTEMBER 1850,02 Giles County Court Records Box 2/Sleeve 14,image00003.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I056,2,14,56,"James Dowdy v. James Williams, 18 SEPTEMBER 1850",18 SEPTEMBER 1850,02 Giles County Court Records Box 2/Sleeve 14,image00004.jpg,2,back,,,,,,
+B2-I057,2,14,57,"John McClaugherty v. Henry Walker, 23 MARCH 1843",23 MARCH 1843,02 Giles County Court Records Box 2/Sleeve 14,image00005.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I057,2,14,57,"John McClaugherty v. Henry Walker, 23 MARCH 1843",23 MARCH 1843,02 Giles County Court Records Box 2/Sleeve 14,image00006.jpg,2,back,,,,,,
+B2-I058,2,14,58,"Charles Hale v. William Hale, 22 MAY 1850",22 MAY 1850,02 Giles County Court Records Box 2/Sleeve 14,image00007.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I058,2,14,58,"Charles Hale v. William Hale, 22 MAY 1850",22 MAY 1850,02 Giles County Court Records Box 2/Sleeve 14,image00008.jpg,2,back,,,,,,
+B2-I059,2,15,59,"Samuel Beck v. Reagon Vermillian, 18 AUGUST 1846",18 AUGUST 1846,02 Giles County Court Records Box 2/Sleeve 15,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I059,2,15,59,"Samuel Beck v. Reagon Vermillian, 18 AUGUST 1846",18 AUGUST 1846,02 Giles County Court Records Box 2/Sleeve 15,image00002.jpg,2,back,,,,,,
+B2-I060,2,15,60,"Richard Oney v. Peck, 23 JULY 1820",23 JULY 1820,02 Giles County Court Records Box 2/Sleeve 15,image00003.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I060,2,15,60,"Richard Oney v. Peck, 23 JULY 1820",23 JULY 1820,02 Giles County Court Records Box 2/Sleeve 15,image00004.jpg,2,back,,,,,,
+B2-I061,2,15,61,"John Perkins v. Nancy Conley, 23 MAY 1818",23 MAY 1818,02 Giles County Court Records Box 2/Sleeve 15,image00005.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I061,2,15,61,"John Perkins v. Nancy Conley, 23 MAY 1818",23 MAY 1818,02 Giles County Court Records Box 2/Sleeve 15,image00006.jpg,2,back,,,,,,
+B2-I062,2,15,62,"Court appearance: Robert Williams, 4 JUNE 1892",4 JUNE 1892,02 Giles County Court Records Box 2/Sleeve 15,image00007.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I062,2,15,62,"Court appearance: Robert Williams, 4 JUNE 1892",4 JUNE 1892,02 Giles County Court Records Box 2/Sleeve 15,image00008.jpg,2,back,,,,,,
 B2-I063,2,16,63,"Court appearance: Charles Hickerson, 5 OCTOBER 1889",5 OCTOBER 1889,02 Giles County Court Records Box 2/Sleeve 16,item 63 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I063,2,16,63,"Court appearance: Charles Hickerson, 5 OCTOBER 1889",5 OCTOBER 1889,02 Giles County Court Records Box 2/Sleeve 16,item 63 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I064,2,16,64,"Court appearance: John Peck, 2 NOVEMBER 1851",2 NOVEMBER 1851,02 Giles County Court Records Box 2/Sleeve 16,item 64 back.jpg,2,back,02-back.jpg,yes,,,matched,
@@ -366,10 +375,14 @@ B2-I069,2,17,69,"Tobias Williams v. William B. Mason, 15 SEPTEMBER 1858",15 SEPT
 B2-I069,2,17,69,"Tobias Williams v. William B. Mason, 15 SEPTEMBER 1858",15 SEPTEMBER 1858,02 Giles County Court Records Box 2/Sleeve 17,item 69 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I070,2,17,70,"Court appearance: John Fillinger, 1 AUGUST 1846",1 AUGUST 1846,02 Giles County Court Records Box 2/Sleeve 17,item 70 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I070,2,17,70,"Court appearance: John Fillinger, 1 AUGUST 1846",1 AUGUST 1846,02 Giles County Court Records Box 2/Sleeve 17,item 70 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I071,2,18,71,"Heuley C. French v. David A French, 25 JULY 1870",25 JULY 1870,02 Giles County Court Records Box 2/Sleeve 18,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I072,2,18,72,"Andrew Orr v. Zachariah Munsey, JULY 1810",JULY 1810,02 Giles County Court Records Box 2/Sleeve 18,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I073,2,18,73,"Henry E. Smith v. John Kirk, 3 OCTOBER 1820",3 OCTOBER 1820,02 Giles County Court Records Box 2/Sleeve 18,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I074,2,18,74,"James Mullins v. Hugh Jurdon, 17 FEBRUARY 1815",17 FEBRUARY 1815,02 Giles County Court Records Box 2/Sleeve 18,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I071,2,18,71,"Heuley C. French v. David A French, 25 JULY 1870",25 JULY 1870,02 Giles County Court Records Box 2/Sleeve 18,image00001.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I071,2,18,71,"Heuley C. French v. David A French, 25 JULY 1870",25 JULY 1870,02 Giles County Court Records Box 2/Sleeve 18,image00002.jpg,2,back,,,,,,
+B2-I072,2,18,72,"Andrew Orr v. Zachariah Munsey, JULY 1810",JULY 1810,02 Giles County Court Records Box 2/Sleeve 18,image00003.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I072,2,18,72,"Andrew Orr v. Zachariah Munsey, JULY 1810",JULY 1810,02 Giles County Court Records Box 2/Sleeve 18,image00004.jpg,2,back,,,,,,
+B2-I073,2,18,73,"Henry E. Smith v. John Kirk, 3 OCTOBER 1820",3 OCTOBER 1820,02 Giles County Court Records Box 2/Sleeve 18,image00005.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I073,2,18,73,"Henry E. Smith v. John Kirk, 3 OCTOBER 1820",3 OCTOBER 1820,02 Giles County Court Records Box 2/Sleeve 18,image00006.jpg,2,back,,,,,,
+B2-I074,2,18,74,"James Mullins v. Hugh Jurdon, 17 FEBRUARY 1815",17 FEBRUARY 1815,02 Giles County Court Records Box 2/Sleeve 18,image00007.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I074,2,18,74,"James Mullins v. Hugh Jurdon, 17 FEBRUARY 1815",17 FEBRUARY 1815,02 Giles County Court Records Box 2/Sleeve 18,image00008.jpg,2,back,,,,,,
 B2-I075,2,19,75,"Soloman Briler v. Michael Stuart, 8 SEPTEMBER 1819",8 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 19,item 75 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I075,2,19,75,"Soloman Briler v. Michael Stuart, 8 SEPTEMBER 1819",8 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 19,item 75 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I076,2,19,76,"Philip Peters v. John M. Smith, 31 OCTOBER 1820",31 OCTOBER 1820,02 Giles County Court Records Box 2/Sleeve 19,item 76 back.jpg,2,back,02-back.jpg,yes,,,matched,
@@ -402,10 +415,14 @@ B2-I089,2,22,89,"David Byrn v. Costello Hill, 29 JUNE 1820",29 JUNE 1820,02 Gile
 B2-I089,2,22,89,"David Byrn v. Costello Hill, 29 JUNE 1820",29 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 22,item 89 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I090,2,22,90,"Soloman Briles v. Michael Stuart, 8 SEPTEMBER 1819",8 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 22,item 90 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I090,2,22,90,"Soloman Briles v. Michael Stuart, 8 SEPTEMBER 1819",8 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 22,item 90 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I091,2,,91,"Jacob Chambers v. Isaac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I092,2,,92,"Robert Hunter v. Joseph Taylor, 8 MAY 1820",8 MAY 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I093,2,,93,"Robert Simpkin v. William Thomas, 29 AUGUST 1818",29 AUGUST 1818,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I094,2,,94,"Soloman Briler v. Michael Stuart, 7 SEPTEMBER 1819",7 SEPTEMBER 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I091,2,23,91,"Jacob Chambers v. Isaac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 23,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I091,2,23,91,"Jacob Chambers v. Isaac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 23,image00002.jpg,,,,,,,,
+B2-I092,2,23,92,"Robert Hunter v. Joseph Taylor, 8 MAY 1820",8 MAY 1820,02 Giles County Court Records Box 2/Sleeve 23,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I092,2,23,92,"Robert Hunter v. Joseph Taylor, 8 MAY 1820",8 MAY 1820,02 Giles County Court Records Box 2/Sleeve 23,image00004.jpg,,,,,,,,
+B2-I093,2,23,93,"Robert Simpkin v. William Thomas, 29 AUGUST 1818",29 AUGUST 1818,02 Giles County Court Records Box 2/Sleeve 23,image00005.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I093,2,23,93,"Robert Simpkin v. William Thomas, 29 AUGUST 1818",29 AUGUST 1818,02 Giles County Court Records Box 2/Sleeve 23,image00006.jpg,,,,,,,,
+B2-I094,2,23,94,"Soloman Briler v. Michael Stuart, 7 SEPTEMBER 1819",7 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 23,image00007.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I094,2,23,94,"Soloman Briler v. Michael Stuart, 7 SEPTEMBER 1819",7 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 23,image00008.jpg,,,,,,,,
 B2-I095,2,24,95,"Philip Peters v. Edward Hale, 5 OCTOBER 1818",5 OCTOBER 1818,02 Giles County Court Records Box 2/Sleeve 24,Item 95 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I095,2,24,95,"Philip Peters v. Edward Hale, 5 OCTOBER 1818",5 OCTOBER 1818,02 Giles County Court Records Box 2/Sleeve 24,Item 95 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I096,2,24,96,"David Byrnes v. Castelo Hill, 1 MARCH 1820",1 MARCH 1820,02 Giles County Court Records Box 2/Sleeve 24,Item 96 back.jpg,2,back,02-back.jpg,yes,,,matched,
@@ -462,43 +479,79 @@ B2-I121,2,30,121,"Robert Clendenon v. John McClaugherty, 25 SEPTEMBER 1810",25 S
 B2-I121,2,30,121,"Robert Clendenon v. John McClaugherty, 25 SEPTEMBER 1810",25 SEPTEMBER 1810,02 Giles County Court Records Box 2/Sleeve 30,item 121 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I122,2,30,122,"William Bowling v. Elijah Peters, 11 NOVEMBER 1816",11 NOVEMBER 1816,02 Giles County Court Records Box 2/Sleeve 30,item 122 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I122,2,30,122,"William Bowling v. Elijah Peters, 11 NOVEMBER 1816",11 NOVEMBER 1816,02 Giles County Court Records Box 2/Sleeve 30,item 122 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I123,2,,123,"Lewis Reynolds v. James R., 1 MAY 1820",1 MAY 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I124,2,,124,"William Oney v. David Oney, 1 MAY 1819",1 MAY 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I125,2,,125,"Jacob Chambers v. Issac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I126,2,,126,"Robert Hunter v. Robert Taylor, 20 JANUARY 1820",20 JANUARY 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I127,2,,127,"John Brown v. Mitchel Clay, 4 SEPTEMBER 1820",4 SEPTEMBER 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I128,2,,128,"Philip H. v. Robert Hunter, 25 JUNE 1820",25 JUNE 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I129,2,,129,"Soloman Briler v. Michael Stuart, 8 SEPTEMBER 1819",8 SEPTEMBER 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I130,2,,130,"James Mullens v. Hugh Jordon, 17 FEBRUARY 1815",17 FEBRUARY 1815,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I131,2,,131,"Jacob Chambers v. Isaac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I132,2,,132,"Hugh Jordon v. George Pearis, 3 APRIL 1820",3 APRIL 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I133,2,,133,"Moses Beavers v. Johnston Chapman, 30 NOVEMBER 1819",30 NOVEMBER 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I134,2,,134,"Wilson Hugh v. J. Fellinger, 22 MAY 1847",22 MAY 1847,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I135,2,,135,"William Kerns v. Sarah Munsey, 24 MARCH 1845",24 MARCH 1845,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I136,2,,136,"Andrew French v. Lewis Day, 19 JULY 1838",19 JULY 1838,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I137,2,,137,"Jeremiah Moss v. Enoch Atkins, 26 MARCH 1855",26 MARCH 1855,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I138,2,,138,"John B. Clark v. George N. Pearis, 1 AUGUST 1816",1 AUGUST 1816,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I139,2,,139,"Robert Hunter v. Joseph Taylor, 28 JULY 1820",28 JULY 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I140,2,,140,"Jacob Piles v. John Piles, 20 NOVEMBER 1818",20 NOVEMBER 1818,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I141,2,,141,"Joseph Taylor v. Robert Hunter, 3 APRIL 1820",3 APRIL 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I142,2,,142,"Philip Harless v. Robert Hunter, 25 JUNE 1811",25 JUNE 1811,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I143,2,,143,"Mary Taylor v. James Taylor, 3 APRIL 1820",3 APRIL 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I144,2,,144,"Andrew Fillenger v. T Evans, 31 JANUARY 1846",31 JANUARY 1846,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I145,2,,145,"Robert Hunter v. Joseph Taylor, 8 MARCH 1820",8 MARCH 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I146,2,,146,"Robert Hunter v. Joseph Taylor, 4 SEPTEMBER 1820",4 SEPTEMBER 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I147,2,,147,"Richard Oney v. Peck, 29 JUNE 1820",29 JUNE 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I148,2,,148,"James Mullens v. Hugh Jordon, 17 FEBRUARY 1815",17 FEBRUARY 1815,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I149,2,,149,"Robert Hunter v. Joseph Taylor, 7 JULY 1820",7 JULY 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I150,2,,150,"Robert Hunter v. Joseph Taylor, 10 JUNE 1820",10 JUNE 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I151,2,,151,"Robert Hunter v. Joseph Taylor, 5 NOVEMBER 1820",5 NOVEMBER 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I152,2,,152,"Richard Oney v. Peck, 1 MAY 1820",1 MAY 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I153,2,,153,"David Bryner v. Costello Hill, 3 NOVEMBER 1820",3 NOVEMBER 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I154,2,,154,"John Brown v. Mitchel Clay, 28 JUNE 1819",28 JUNE 1819,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I155,2,,155,"Jacob Piles v. John Piles, 20 NOVEMBER 1818",20 NOVEMBER 1818,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I156,2,,156,"Randolph Hill v. Andrew J. Nye, 17 DECEMBER 1853",17 DECEMBER 1853,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I157,2,,157,"William Burk v. Thomas Burk, 28 JUNE 1820",28 JUNE 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I158,2,,158,"Robert Hunter v. Joseph Taylor, 14 OCTOBER 1820",14 OCTOBER 1820,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I159,2,,159,"James Okeffe v. William A. French, 9 SEPTEMBER 1880",9 SEPTEMBER 1880,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I123,2,31,123,"Lewis Reynolds v. James R., 1 MAY 1820",1 MAY 1820,02 Giles County Court Records Box 2/Sleeve 31,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I123,2,31,123,"Lewis Reynolds v. James R., 1 MAY 1820",1 MAY 1820,02 Giles County Court Records Box 2/Sleeve 31,image00002.jpg,2,back,,,,,,
+B2-I124,2,31,124,"William Oney v. David Oney, 1 MAY 1819",1 MAY 1819,02 Giles County Court Records Box 2/Sleeve 31,image00003.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I125,2,31,125,"Jacob Chambers v. Issac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 31,image00005.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I125,2,31,125,"Jacob Chambers v. Issac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 31,image00006.jpg,2,back,,,,,,
+B2-I126,2,31,126,"Robert Hunter v. Robert Taylor, 20 JANUARY 1820",20 JANUARY 1820,02 Giles County Court Records Box 2/Sleeve 31,image00007.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I126,2,31,126,"Robert Hunter v. Robert Taylor, 20 JANUARY 1820",20 JANUARY 1820,02 Giles County Court Records Box 2/Sleeve 31,image00008.jpg,2,back,,,,,,
+B2-I127,2,32,127,"John Brown v. Mitchel Clay, 4 SEPTEMBER 1820",4 SEPTEMBER 1820,02 Giles County Court Records Box 2/Sleeve 32,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I127,2,32,127,"John Brown v. Mitchel Clay, 4 SEPTEMBER 1820",4 SEPTEMBER 1820,02 Giles County Court Records Box 2/Sleeve 32,image00002.jpg,2,back,,,,,,
+B2-I128,2,32,128,"Philip H. v. Robert Hunter, 25 JUNE 1820",25 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 32,image00003.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I128,2,32,128,"Philip H. v. Robert Hunter, 25 JUNE 1820",25 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 32,image00004.jpg,2,back,,,,,,
+B2-I129,2,32,129,"Soloman Briler v. Michael Stuart, 8 SEPTEMBER 1819",8 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 32,image00005.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I129,2,32,129,"Soloman Briler v. Michael Stuart, 8 SEPTEMBER 1819",8 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 32,image00006.jpg,2,back,,,,,,
+B2-I130,2,32,130,"James Mullens v. Hugh Jordon, 17 FEBRUARY 1815",17 FEBRUARY 1815,02 Giles County Court Records Box 2/Sleeve 32,image00007.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I130,2,32,130,"James Mullens v. Hugh Jordon, 17 FEBRUARY 1815",17 FEBRUARY 1815,02 Giles County Court Records Box 2/Sleeve 32,image00008.jpg,2,back,,,,,,
+B2-I131,2,33,131,"Jacob Chambers v. Isaac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 33,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I131,2,33,131,"Jacob Chambers v. Isaac Chapman, 21 SEPTEMBER 1819",21 SEPTEMBER 1819,02 Giles County Court Records Box 2/Sleeve 33,image00002.jpg,2,back,,,,,,
+B2-I132,2,33,132,"Hugh Jordon v. George Pearis, 3 APRIL 1820",3 APRIL 1820,02 Giles County Court Records Box 2/Sleeve 33,image00003.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I132,2,33,132,"Hugh Jordon v. George Pearis, 3 APRIL 1820",3 APRIL 1820,02 Giles County Court Records Box 2/Sleeve 33,image00004.jpg,2,back,,,,,,
+B2-I133,2,33,133,"Moses Beavers v. Johnston Chapman, 30 NOVEMBER 1819",30 NOVEMBER 1819,02 Giles County Court Records Box 2/Sleeve 33,image00005.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I133,2,33,133,"Moses Beavers v. Johnston Chapman, 30 NOVEMBER 1819",30 NOVEMBER 1819,02 Giles County Court Records Box 2/Sleeve 33,image00006.jpg,2,back,,,,,,
+B2-I134,2,33,134,"Wilson Hugh v. J. Fellinger, 22 MAY 1847",22 MAY 1847,02 Giles County Court Records Box 2/Sleeve 33,image00007.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I134,2,33,134,"Wilson Hugh v. J. Fellinger, 22 MAY 1847",22 MAY 1847,02 Giles County Court Records Box 2/Sleeve 33,image00008.jpg,2,back,,,,,,
+B2-I135,2,33,135,"William Kerns v. Sarah Munsey, 24 MARCH 1845",24 MARCH 1845,02 Giles County Court Records Box 2/Sleeve 33,image00009.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I135,2,33,135,"William Kerns v. Sarah Munsey, 24 MARCH 1845",24 MARCH 1845,02 Giles County Court Records Box 2/Sleeve 33,image00010.jpg,2,back,,,,,,
+B2-I136,2,34,136,"Andrew French v. Lewis Day, 19 JULY 1838",19 JULY 1838,02 Giles County Court Records Box 2/Sleeve 34,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I136,2,34,136,"Andrew French v. Lewis Day, 19 JULY 1838",19 JULY 1838,02 Giles County Court Records Box 2/Sleeve 34,image00002.jpg,,,,,,,,
+B2-I137,2,34,137,"Jeremiah Moss v. Enoch Atkins, 26 MARCH 1855",26 MARCH 1855,02 Giles County Court Records Box 2/Sleeve 34,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I137,2,34,137,"Jeremiah Moss v. Enoch Atkins, 26 MARCH 1855",26 MARCH 1855,02 Giles County Court Records Box 2/Sleeve 34,image00004.jpg,,,,,,,,
+B2-I138,2,34,138,"John B. Clark v. George N. Pearis, 1 AUGUST 1816",1 AUGUST 1816,02 Giles County Court Records Box 2/Sleeve 34,image00005.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I138,2,34,138,"John B. Clark v. George N. Pearis, 1 AUGUST 1816",1 AUGUST 1816,02 Giles County Court Records Box 2/Sleeve 34,image00006.jpg,,,,,,,,
+B2-I139,2,34,139,"Robert Hunter v. Joseph Taylor, 28 JULY 1820",28 JULY 1820,02 Giles County Court Records Box 2/Sleeve 34,image00007.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I139,2,34,139,"Robert Hunter v. Joseph Taylor, 28 JULY 1820",28 JULY 1820,02 Giles County Court Records Box 2/Sleeve 34,image00008.jpg,,,,,,,,
+B2-I140,2,35,140,"Jacob Piles v. John Piles, 20 NOVEMBER 1818",20 NOVEMBER 1818,02 Giles County Court Records Box 2/Sleeve 35,image00005.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I140,2,35,140,"Jacob Piles v. John Piles, 20 NOVEMBER 1818",20 NOVEMBER 1818,02 Giles County Court Records Box 2/Sleeve 35,image00006.jpg,,,,,,,,
+B2-I141,2,35,141,"Joseph Taylor v. Robert Hunter, 3 APRIL 1820",3 APRIL 1820,02 Giles County Court Records Box 2/Sleeve 35,image00007.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I141,2,35,141,"Joseph Taylor v. Robert Hunter, 3 APRIL 1820",3 APRIL 1820,02 Giles County Court Records Box 2/Sleeve 35,image00008.jpg,,,,,,,,
+B2-I142,2,35,142,"Philip Harless v. Robert Hunter, 25 JUNE 1811",25 JUNE 1811,02 Giles County Court Records Box 2/Sleeve 35,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I142,2,35,142,"Philip Harless v. Robert Hunter, 25 JUNE 1811",25 JUNE 1811,02 Giles County Court Records Box 2/Sleeve 35,image00002.jpg,,,,,,,,
+B2-I143,2,35,143,"Mary Taylor v. James Taylor, 3 APRIL 1820",3 APRIL 1820,02 Giles County Court Records Box 2/Sleeve 35,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I143,2,35,143,"Mary Taylor v. James Taylor, 3 APRIL 1820",3 APRIL 1820,02 Giles County Court Records Box 2/Sleeve 35,image00004.jpg,,,,,,,,
+B2-I144,2,36,144,"Andrew Fillenger v. T Evans, 31 JANUARY 1846",31 JANUARY 1846,02 Giles County Court Records Box 2/Sleeve 36,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I144,2,36,144,"Andrew Fillenger v. T Evans, 31 JANUARY 1846",31 JANUARY 1846,02 Giles County Court Records Box 2/Sleeve 36,image00002.jpg,,,,,,,,
+B2-I145,2,36,145,"Robert Hunter v. Joseph Taylor, 8 MARCH 1820",8 MARCH 1820,02 Giles County Court Records Box 2/Sleeve 36,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I145,2,36,145,"Robert Hunter v. Joseph Taylor, 8 MARCH 1820",8 MARCH 1820,02 Giles County Court Records Box 2/Sleeve 36,image00004.jpg,,,,,,,,
+B2-I146,2,36,146,"Robert Hunter v. Joseph Taylor, 4 SEPTEMBER 1820",4 SEPTEMBER 1820,02 Giles County Court Records Box 2/Sleeve 36,image00005.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I146,2,36,146,"Robert Hunter v. Joseph Taylor, 4 SEPTEMBER 1820",4 SEPTEMBER 1820,02 Giles County Court Records Box 2/Sleeve 36,image00006.jpg,,,,,,,,
+B2-I147,2,36,147,"Richard Oney v. Peck, 29 JUNE 1820",29 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 36,image00007.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I147,2,36,147,"Richard Oney v. Peck, 29 JUNE 1820",29 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 36,image00008.jpg,,,,,,,,
+B2-I148,2,37,148,"James Mullens v. Hugh Jordon, 17 FEBRUARY 1815",17 FEBRUARY 1815,02 Giles County Court Records Box 2/Sleeve 37,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I148,2,37,148,"James Mullens v. Hugh Jordon, 17 FEBRUARY 1815",17 FEBRUARY 1815,02 Giles County Court Records Box 2/Sleeve 37,image00002.jpg,,,,,,,,
+B2-I149,2,37,149,"Robert Hunter v. Joseph Taylor, 7 JULY 1820",7 JULY 1820,02 Giles County Court Records Box 2/Sleeve 37,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I149,2,37,149,"Robert Hunter v. Joseph Taylor, 7 JULY 1820",7 JULY 1820,02 Giles County Court Records Box 2/Sleeve 37,image00004.jpg,,,,,,,,
+B2-I150,2,37,150,"Robert Hunter v. Joseph Taylor, 10 JUNE 1820",10 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 37,image00005.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I150,2,37,150,"Robert Hunter v. Joseph Taylor, 10 JUNE 1820",10 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 37,image00006.jpg,,,,,,,,
+B2-I151,2,37,151,"Robert Hunter v. Joseph Taylor, 5 NOVEMBER 1820",5 NOVEMBER 1820,02 Giles County Court Records Box 2/Sleeve 37,image00007.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I151,2,37,151,"Robert Hunter v. Joseph Taylor, 5 NOVEMBER 1820",5 NOVEMBER 1820,02 Giles County Court Records Box 2/Sleeve 37,image00008.jpg,,,,,,,,
+B2-I152,2,38,152,"Richard Oney v. Peck, 1 MAY 1820",1 MAY 1820,02 Giles County Court Records Box 2/Sleeve 38,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I152,2,38,152,"Richard Oney v. Peck, 1 MAY 1820",1 MAY 1820,02 Giles County Court Records Box 2/Sleeve 38,image00002.jpg,,,,,,,,
+B2-I153,2,38,153,"David Bryner v. Costello Hill, 3 NOVEMBER 1820",3 NOVEMBER 1820,02 Giles County Court Records Box 2/Sleeve 38,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I153,2,38,153,"David Bryner v. Costello Hill, 3 NOVEMBER 1820",3 NOVEMBER 1820,02 Giles County Court Records Box 2/Sleeve 38,image00004.jpg,,,,,,,,
+B2-I154,2,38,154,"John Brown v. Mitchel Clay, 28 JUNE 1819",28 JUNE 1819,02 Giles County Court Records Box 2/Sleeve 38,image00005.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I154,2,38,154,"John Brown v. Mitchel Clay, 28 JUNE 1819",28 JUNE 1819,02 Giles County Court Records Box 2/Sleeve 38,image00006.jpg,,,,,,,,
+B2-I155,2,38,155,"Jacob Piles v. John Piles, 20 NOVEMBER 1818",20 NOVEMBER 1818,02 Giles County Court Records Box 2/Sleeve 38,image00007.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I155,2,38,155,"Jacob Piles v. John Piles, 20 NOVEMBER 1818",20 NOVEMBER 1818,02 Giles County Court Records Box 2/Sleeve 38,image00008.jpg,,,,,,,,
+B2-I156,2,39,156,"Randolph Hill v. Andrew J. Nye, 17 DECEMBER 1853",17 DECEMBER 1853,02 Giles County Court Records Box 2/Sleeve 39,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I156,2,39,156,"Randolph Hill v. Andrew J. Nye, 17 DECEMBER 1853",17 DECEMBER 1853,02 Giles County Court Records Box 2/Sleeve 39,image00002.jpg,,,,,,,,
+B2-I157,2,39,157,"William Burk v. Thomas Burk, 28 JUNE 1820",28 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 39,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I157,2,39,157,"William Burk v. Thomas Burk, 28 JUNE 1820",28 JUNE 1820,02 Giles County Court Records Box 2/Sleeve 39,image00004.jpg,,,,,,,,
+B2-I158,2,39,158,"Robert Hunter v. Joseph Taylor, 14 OCTOBER 1820",14 OCTOBER 1820,02 Giles County Court Records Box 2/Sleeve 39,image00005.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I158,2,39,158,"Robert Hunter v. Joseph Taylor, 14 OCTOBER 1820",14 OCTOBER 1820,02 Giles County Court Records Box 2/Sleeve 39,image00006.jpg,,,,,,,,
+B2-I159,2,39,159,"James Okeffe v. William A. French, 9 SEPTEMBER 1880",9 SEPTEMBER 1880,02 Giles County Court Records Box 2/Sleeve 39,image00007.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I159,2,39,159,"James Okeffe v. William A. French, 9 SEPTEMBER 1880",9 SEPTEMBER 1880,02 Giles County Court Records Box 2/Sleeve 39,image00008.jpg,,,,,,,,
 B2-I160,2,40,160,"Miles K. Lucas v. James Dorsey, 12 MARCH 1853",12 MARCH 1853,02 Giles County Court Records Box 2/Sleeve 40,item 160 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I160,2,40,160,"Miles K. Lucas v. James Dorsey, 12 MARCH 1853",12 MARCH 1853,02 Giles County Court Records Box 2/Sleeve 40,item 160 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I161,2,40,161,"Leland Vass v. James M. Stafford, 7 NOVEMBER 1842",7 NOVEMBER 1842,02 Giles County Court Records Box 2/Sleeve 40,item 161 back.jpg,2,back,02-back.jpg,yes,,,matched,
@@ -509,14 +562,18 @@ B2-I163,2,41,163,"Court appearance: John S. Peck, 25 DECEMBER 1850",25 DECEMBER 
 B2-I163,2,41,163,"Court appearance: John S. Peck, 25 DECEMBER 1850",25 DECEMBER 1850,02 Giles County Court Records Box 2/Sleeve 41,item 163 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I164,2,41,164,"John S. Peck v. Creed Frasher, 25 DECEMBER 1850",25 DECEMBER 1850,02 Giles County Court Records Box 2/Sleeve 41,item 164 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I164,2,41,164,"John S. Peck v. Creed Frasher, 25 DECEMBER 1850",25 DECEMBER 1850,02 Giles County Court Records Box 2/Sleeve 41,item 164 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I165,2,,165,Lewis Amiss v. Edwin Amiss,,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I166,2,,166,"James M. Stafford v. Leland Vass, 1841",1841,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I165,2,42,165,Lewis Amiss v. Edwin Amiss,About 1841,02 Giles County Court Records Box 2/Sleeve 42,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I165,2,42,165,Lewis Amiss v. Edwin Amiss,About 1841,02 Giles County Court Records Box 2/Sleeve 42,image00002.jpg,2,back,,,,,,
+B2-I166,2,42,166,"James M. Stafford v. Leland Vass, 1841",1841,02 Giles County Court Records Box 2/Sleeve 42,image00003.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I166,2,42,166,"James M. Stafford v. Leland Vass, 1841",1841,02 Giles County Court Records Box 2/Sleeve 42,image00004.jpg,2,back,,,,,,
 B2-I167,2,43,167,"William Thomas v. Thomas and Huge, 25 JULY 1847",25 JULY 1847,02 Giles County Court Records Box 2/Sleeve 43,item 167 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I167,2,43,167,"William Thomas v. Thomas and Huge, 25 JULY 1847",25 JULY 1847,02 Giles County Court Records Box 2/Sleeve 43,item 167 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I168,2,43,168,"Josiah Bochroch v. Madison Allen, 27 APRIL 1852",27 APRIL 1852,02 Giles County Court Records Box 2/Sleeve 43,item 168 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I168,2,43,168,"Josiah Bochroch v. Madison Allen, 27 APRIL 1852",27 APRIL 1852,02 Giles County Court Records Box 2/Sleeve 43,item 168 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I169,2,,169,"Joseph Straley v. Madison Straley, 8 APRIL 1854",8 APRIL 1854,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I170,2,,170,"James Peck v. William Barton, 20 OCTOBER 1852",20 OCTOBER 1852,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I169,2,44,169,"Joseph Straley v. Madison Straley, 8 APRIL 1854",8 APRIL 1854,02 Giles County Court Records Box 2/Sleeve 44,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I169,2,44,169,"Joseph Straley v. Madison Straley, 8 APRIL 1854",8 APRIL 1854,02 Giles County Court Records Box 2/Sleeve 44,image00002.jpg,2,back,,,,,,
+B2-I170,2,44,170,"James Peck v. William Barton, 20 OCTOBER 1852",20 OCTOBER 1852,02 Giles County Court Records Box 2/Sleeve 44,image00003.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I170,2,44,170,"James Peck v. William Barton, 20 OCTOBER 1852",20 OCTOBER 1852,02 Giles County Court Records Box 2/Sleeve 44,image00004.jpg,2,back,,,,,,
 B2-I171,2,45,171,"James J. Stafford v. James W. Munsey, 10 AUGUST 1852",10 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 45,item 171 1.jpg,1,page,01-page.jpg,yes,,,matched,Scan folder(s) Sleeve 45 differ from the inventory sleeve (Sleeve 44).
 B2-I171,2,45,171,"James J. Stafford v. James W. Munsey, 10 AUGUST 1852",10 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 45,item 171 2.jpg,2,page,02-page.jpg,yes,,,matched,
 B2-I171,2,45,171,"James J. Stafford v. James W. Munsey, 10 AUGUST 1852",10 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 45,item 171 3.jpg,3,page,03-page.jpg,yes,,,matched,
@@ -526,8 +583,12 @@ B2-I173,2,46,173,"Edward Eaton v. Cave English, 28 OCTOBER 1840",28 OCTOBER 1840
 B2-I173,2,46,173,"Edward Eaton v. Cave English, 28 OCTOBER 1840",28 OCTOBER 1840,02 Giles County Court Records Box 2/Sleeve 46,item 173 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I174,2,46,174,"Dr. Thomas Cooke v. William Batton, 28 OCTOBER 1852",28 OCTOBER 1852,02 Giles County Court Records Box 2/Sleeve 46,item 174 back.jpg,2,back,02-back.jpg,yes,,,matched,Scan folder(s) Sleeve 46 differ from the inventory sleeve (Sleeve 45).
 B2-I174,2,46,174,"Dr. Thomas Cooke v. William Batton, 28 OCTOBER 1852",28 OCTOBER 1852,02 Giles County Court Records Box 2/Sleeve 46,item 174 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I175,2,,175,"George L. Snidow v. W. H. H. Snidow, 24 NOVEMBER 1888",24 NOVEMBER 1888,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I176,2,,176,"Henry Peck v. James Peck and Brother, 18 OCTOBER 1852",18 OCTOBER 1852,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I175,2,47,175,"George L. Snidow v. W. H. H. Snidow, 24 NOVEMBER 1888",24 NOVEMBER 1888,02 Giles County Court Records Box 2/Sleeve 47,image00001.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I175,2,47,175,"George L. Snidow v. W. H. H. Snidow, 24 NOVEMBER 1888",24 NOVEMBER 1888,02 Giles County Court Records Box 2/Sleeve 47,image00002.jpg,2,back,,,,,,
+B2-I176,2,47,176,"Henry Peck v. James Peck and Brother, 18 OCTOBER 1852",18 OCTOBER 1852,02 Giles County Court Records Box 2/Sleeve 47,image00007.jpg,1,front,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I176,2,47,176,"Henry Peck v. James Peck and Brother, 18 OCTOBER 1852",18 OCTOBER 1852,02 Giles County Court Records Box 2/Sleeve 47,image00008.jpg,2,back,,,,,,
+,2,47,,Atkins and Atkins promise to pay Snidow,1889-1890,02 Giles County Court Records Box 2/Sleeve 47,image00006.jpg,1,front,,,,,,
+,2,47,,Atkins and Atkins promise to pay Snidow,1889-1890,02 Giles County Court Records Box 2/Sleeve 47,image00005.jpg,2,back,,,,,,
 B2-I177,2,48,177,"Athony Kirk v. Mary Taylor, 1 JANUARY 1820",1 JANUARY 1820,02 Giles County Court Records Box 2/Sleeve 48,item 177 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I177,2,48,177,"Athony Kirk v. Mary Taylor, 1 JANUARY 1820",1 JANUARY 1820,02 Giles County Court Records Box 2/Sleeve 48,item 177 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I178,2,48,178,"Oscar W. Charlton v. James W. English, 19 DECEMBER 1873",19 DECEMBER 1873,02 Giles County Court Records Box 2/Sleeve 48,item 178 back.jpg,2,back,02-back.jpg,yes,,,matched,
@@ -549,8 +610,10 @@ B2-I186,2,52,186,"Oscar W. Charlton v. James W. English, 24 APRIL 1873",24 APRIL
 B2-I186,2,52,186,"Oscar W. Charlton v. James W. English, 24 APRIL 1873",24 APRIL 1873,02 Giles County Court Records Box 2/Sleeve 52,item 186 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I187,2,52,187,"Joseph H. Hoge v. C.S. Lucas, MAY 5TH 1887",MAY 5TH 1887,02 Giles County Court Records Box 2/Sleeve 52,item 187 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I187,2,52,187,"Joseph H. Hoge v. C.S. Lucas, MAY 5TH 1887",MAY 5TH 1887,02 Giles County Court Records Box 2/Sleeve 52,item 187 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I188,2,,188,"Lindamood v. Norfolk and Western Rail Road, NO DATE GIVEN",NO DATE GIVEN,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
-B2-I189,2,,189,"John A. Riley v. William Gott et al, OCTER 19TH 1894",OCTER 19TH 1894,,,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I188,2,53,188,"Lindamood v. Norfolk and Western Rail Road, NO DATE GIVEN",[about 1894],02 Giles County Court Records Box 2/Sleeve 53,image00001.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I188,2,53,188,"Lindamood v. Norfolk and Western Rail Road, NO DATE GIVEN",[about 1894],02 Giles County Court Records Box 2/Sleeve 53,image00002.jpg,,,,,,,,
+B2-I189,2,53,189,"John A. Riley v. William Gott et al, OCTER 19TH 1894",OCTER 19TH 1894,02 Giles County Court Records Box 2/Sleeve 53,image00003.jpg,,,,,,,no scan found,No sleeve bracket on the finding aid and no scan filename matching this entry number.
+B2-I189,2,53,189,"John A. Riley v. William Gott et al, OCTER 19TH 1894",OCTER 19TH 1894,02 Giles County Court Records Box 2/Sleeve 53,image00004.jpg,,,,,,,,
 B2-I190,2,54,190,"Bill for payment: Charly Rock, 19-21 AUGUST 1897",19-21 AUGUST 1897,02 Giles County Court Records Box 2/Sleeve 54,Item 1 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I190,2,54,190,"Bill for payment: Charly Rock, 19-21 AUGUST 1897",19-21 AUGUST 1897,02 Giles County Court Records Box 2/Sleeve 54,Item 1 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I191,2,54,191,"Judgement collection: Bluefield Supply Company, SEPTEMBER 14TH 1928",SEPTEMBER 14TH 1928,02 Giles County Court Records Box 2/Sleeve 54,Item 2.jpg,1,front,01-front.jpg,yes,,,matched,
@@ -572,11 +635,16 @@ B2-I200,2,58,200,"Daniel P. Hale v. French Davis, 20 AUGUST 1850",20 AUGUST 1850
 B2-I200,2,58,200,"Daniel P. Hale v. French Davis, 20 AUGUST 1850",20 AUGUST 1850,02 Giles County Court Records Box 2/Sleeve 58,Item 2 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I201,2,58,201,"William Clybourn v. Elias Blankenship, 15 MARCH 1850",15 MARCH 1850,02 Giles County Court Records Box 2/Sleeve 58,Item 3 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I201,2,58,201,"William Clybourn v. Elias Blankenship, 15 MARCH 1850",15 MARCH 1850,02 Giles County Court Records Box 2/Sleeve 58,Item 3 front.jpg,1,front,01-front.jpg,yes,,,matched,
-B2-I202,2,59,202,"Hickman Powers v. Bennett King, 13 MARCH 1852",13 MARCH 1852,02 Giles County Court Records Box 2/Sleeve 59,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I203,2,59,203,"Hickman Powers v. Bennett King, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I204,2,59,204,"Lorenzo D. Dunbar v. Abraham Davis, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I205,2,59,205,"John Bogle Jr. v. George Fanning, 26 AUGUST 1852",26 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I206,2,59,206,"Alexander Lucas v. Samuel Lucas, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,?? one of: image00001.jpg – image00008.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I202,2,58,202,"Hickman Powers v. Bennett King, 13 MARCH 1852",13 MARCH 1852,02 Giles County Court Records Box 2/Sleeve 58,Item 4 front.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I202,2,58,202,"Hickman Powers v. Bennett King, 13 MARCH 1852",13 MARCH 1852,02 Giles County Court Records Box 2/Sleeve 58,Item 4 back.jpg,2,back,,,,,,
+B2-I203,2,59,203,"Hickman Powers v. Bennett King, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00001.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I203,2,59,203,"Hickman Powers v. Bennett King, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00002.jpg,2,back,,,,,,
+B2-I204,2,59,204,"Lorenzo D. Dunbar v. Abraham Davis, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00003.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I204,2,59,204,"Lorenzo D. Dunbar v. Abraham Davis, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00004.jpg,2,back,,,,,,
+B2-I205,2,59,205,"John Bogle Jr. v. George Fanning, 26 AUGUST 1852",26 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00005.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I205,2,59,205,"John Bogle Jr. v. George Fanning, 26 AUGUST 1852",26 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00006.jpg,2,back,,,,,,
+B2-I206,2,59,206,"Alexander Lucas v. Samuel Lucas, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00007.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I206,2,59,206,"Alexander Lucas v. Samuel Lucas, 28 AUGUST 1852",28 AUGUST 1852,02 Giles County Court Records Box 2/Sleeve 59,image00008.jpg,2,back,,,,,,
 B2-I207,2,60,207,"Alexander Lucas v. Samuel Lucas, 13 MARCH 1852",13 MARCH 1852,02 Giles County Court Records Box 2/Sleeve 60,Item 1 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I207,2,60,207,"Alexander Lucas v. Samuel Lucas, 13 MARCH 1852",13 MARCH 1852,02 Giles County Court Records Box 2/Sleeve 60,Item 1 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I208,2,60,208,"John Willimas v. French Williams, 8 JANUAY 1852",8 JANUAY 1852,02 Giles County Court Records Box 2/Sleeve 60,Item 2 back.jpg,2,back,02-back.jpg,yes,,,matched,
@@ -808,12 +876,18 @@ B2-I353,2,100,353,"Jeremiah Jones v. Isaac French, 11 SEPTEMBER 1813",11 SEPTEMB
 B2-I354,2,100,354,"Motion: Isaac Smith, AUGUST TERM 1813",AUGUST TERM 1813,02 Giles County Court Records Box 2/Sleeve 100,Item 5 back.jpg,2,back,02-back.jpg,yes,,,matched,Inventory sleeve 100 (entries 350–355) is written on the page between sleeves 96 and 97; Sleeve 100 scan filenames restart at Item 1 and do not carry numbers 350–355.
 B2-I354,2,100,354,"Motion: Isaac Smith, AUGUST TERM 1813",AUGUST TERM 1813,02 Giles County Court Records Box 2/Sleeve 100,Item 5 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I355,2,100,355,"Justices' certification: Benjamin Smith, 2 SEPTEMBER 1813",2 SEPTEMBER 1813,02 Giles County Court Records Box 2/Sleeve 100,Item 6.jpg,1,front,01-front.jpg,yes,,,matched,Inventory sleeve 100 (entries 350–355) is written on the page between sleeves 96 and 97; Sleeve 100 scan filenames restart at Item 1 and do not carry numbers 350–355.
-B2-I356,2,97,356,"William Smith v. Benjamin Smith, 12 JANUARY 1810",12 JANUARY 1810,02 Giles County Court Records Box 2/Sleeve 97,?? one of: image00001.jpg – image00012.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I357,2,97,357,"Travis Stowers v. Sally Smith, 3 AUGUST 1812",3 AUGUST 1812,02 Giles County Court Records Box 2/Sleeve 97,?? one of: image00001.jpg – image00012.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I358,2,97,358,"Travis Stowers v. Sally Smith, 7 AUGUST 1813",7 AUGUST 1813,02 Giles County Court Records Box 2/Sleeve 97,?? one of: image00001.jpg – image00012.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I359,2,97,359,"Travis Stowers v. Sally Smith, 29 OCTOBER 1812",29 OCTOBER 1812,02 Giles County Court Records Box 2/Sleeve 97,?? one of: image00001.jpg – image00012.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I360,2,97,360,"Court summons: Issac French, 30 APRIL 1812",30 APRIL 1812,02 Giles County Court Records Box 2/Sleeve 97,?? one of: image00001.jpg – image00012.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
-B2-I361,2,97,361,"Court summons: Isaac French, 3 MARCH 1813",3 MARCH 1813,02 Giles County Court Records Box 2/Sleeve 97,?? one of: image00001.jpg – image00012.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I356,2,97,356,"William Smith v. Benjamin Smith, 12 JANUARY 1810",12 JANUARY 1810,02 Giles County Court Records Box 2/Sleeve 97,image00007.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I356,2,97,356,"William Smith v. Benjamin Smith, 12 JANUARY 1810",12 JANUARY 1810,02 Giles County Court Records Box 2/Sleeve 97,image00008.jpg,2,back,,,,,,
+B2-I357,2,97,357,"Travis Stowers v. Sally Smith, 3 AUGUST 1812",3 AUGUST 1812,02 Giles County Court Records Box 2/Sleeve 97,image00009.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I357,2,97,357,"Travis Stowers v. Sally Smith, 3 AUGUST 1812",3 AUGUST 1812,02 Giles County Court Records Box 2/Sleeve 97,image00010.jpg,,,,,,,,
+B2-I358,2,97,358,"Travis Stowers v. Sally Smith, 7 AUGUST 1813",7 AUGUST 1813,02 Giles County Court Records Box 2/Sleeve 97,image00011.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I358,2,97,358,"Travis Stowers v. Sally Smith, 7 AUGUST 1813",7 AUGUST 1813,02 Giles County Court Records Box 2/Sleeve 97,image00012.jpg,,,,,,,,
+B2-I359,2,97,359,"Travis Stowers v. Sally Smith, 29 OCTOBER 1812",29 OCTOBER 1812,02 Giles County Court Records Box 2/Sleeve 97,image00001.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I359,2,97,359,"Travis Stowers v. Sally Smith, 29 OCTOBER 1812",29 OCTOBER 1812,02 Giles County Court Records Box 2/Sleeve 97,image00002.jpg,2,back,,,,,,
+B2-I360,2,97,360,"Court summons: Issac French, 30 APRIL 1812",30 APRIL 1812,02 Giles County Court Records Box 2/Sleeve 97,image00003.jpg,1,front,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I360,2,97,360,"Court summons: Issac French, 30 APRIL 1812",30 APRIL 1812,02 Giles County Court Records Box 2/Sleeve 97,image00004.jpg,2,back,,,,,,
+B2-I361,2,97,361,"Court summons: Isaac French, 3 MARCH 1813",3 MARCH 1813,02 Giles County Court Records Box 2/Sleeve 97,image00005.jpg,,,,,,,needs matching (generic sleeve files),Sleeve scan files use generic image000NN.jpg names; this entry was not individually assigned to a file.
+B2-I361,2,97,361,"Court summons: Isaac French, 3 MARCH 1813",3 MARCH 1813,02 Giles County Court Records Box 2/Sleeve 97,image00006.jpg,,,,,,,,
 B2-I362,2,98,362,"Note / certification: Sally Lybrook, 28 AUGUST 1827",28 AUGUST 1827,02 Giles County Court Records Box 2/Sleeve 98,Item 1 back.jpg,2,back,02-back.jpg,yes,,,matched,
 B2-I362,2,98,362,"Note / certification: Sally Lybrook, 28 AUGUST 1827",28 AUGUST 1827,02 Giles County Court Records Box 2/Sleeve 98,Item 1 front.jpg,1,front,01-front.jpg,yes,,,matched,
 B2-I363,2,98,363,Guardian bond: Benjamin Hall,,02 Giles County Court Records Box 2/Sleeve 98,Item 2.jpg,1,front,01-front.jpg,yes,,,matched,
