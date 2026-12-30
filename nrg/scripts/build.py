@@ -630,6 +630,20 @@ def resize_all(rows            , site      )        :
     return built
 
 
+def copy_favicon(site):
+    """Copy the edition's own favicon; the GCHS and NRG editions keep separate icons."""
+    img_dest = DIST / "images"
+    img_dest.mkdir(parents=True, exist_ok=True)
+    if site.get("theme") == "gchs":
+        favicon = ROOT.parent / "gchs" / "static" / "images" / "favicon.ico"
+    else:
+        favicon = STATIC / "images" / "favicon.ico"
+    dest = img_dest / "favicon.ico"
+    if dest.exists() and dest.read_bytes() == favicon.read_bytes():
+        return
+    shutil.copy2(favicon, dest)
+
+
 def copy_static(site):
     css_dest = DIST / "css"
     js_dest = DIST / "js"
@@ -645,7 +659,7 @@ def copy_static(site):
         if f.name == "Garamond1R.woff" and not is_standalone(site):
             continue  # the site's own stylesheet supplies the body font
         shutil.copy2(f, font_dest / f.name)
-    shutil.copy2(STATIC / "images" / "favicon.ico", img_dest / "favicon.ico")
+    copy_favicon(site)
     if not is_standalone(site):
         # Drop files an earlier stand-alone build may have left in dist/.
         for stale in (css_dest / "darkmode.css", css_dest / "standalone.css", js_dest / "darkmode.js", img_dest / "autumn.jpg", font_dest / "Garamond1R.woff"):

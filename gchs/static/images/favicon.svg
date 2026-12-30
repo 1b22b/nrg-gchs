@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Option A: Johnston House, from the GCHS logo -->
+  <rect x="1" y="1" width="62" height="62" rx="11" fill="#f3ead6" stroke="#5a3d1c" stroke-width="2"/>
+  <!-- chimneys -->
+  <rect x="13" y="9" width="6" height="12" fill="#3b2a1e"/>
+  <rect x="45" y="9" width="6" height="12" fill="#3b2a1e"/>
+  <!-- roof -->
+  <polygon points="7,25 13,15 51,15 57,25" fill="#3b2a1e"/>
+  <!-- brick walls -->
+  <rect x="10" y="25" width="44" height="31" fill="#a8705e"/>
+  <!-- shutters and windows -->
+  <g fill="#305028">
+    <rect x="13" y="28" width="3.5" height="9"/><rect x="22.5" y="28" width="3.5" height="9"/>
+    <rect x="38" y="28" width="3.5" height="9"/><rect x="47.5" y="28" width="3.5" height="9"/>
+    <rect x="13" y="41" width="3.5" height="10"/><rect x="22.5" y="41" width="3.5" height="10"/>
+    <rect x="38" y="41" width="3.5" height="10"/><rect x="47.5" y="41" width="3.5" height="10"/>
+  </g>
+  <g fill="#fbf7ec">
+    <rect x="16.5" y="28" width="6" height="9"/>
+    <rect x="41.5" y="28" width="6" height="9"/>
+    <rect x="16.5" y="41" width="6" height="10"/>
+    <rect x="41.5" y="41" width="6" height="10"/>
+  </g>
+  <!-- portico -->
+  <rect x="26" y="36.5" width="12" height="3.5" fill="#fbf7ec"/>
+  <rect x="27" y="40" width="2.5" height="13" fill="#fbf7ec"/>
+  <rect x="34.5" y="40" width="2.5" height="13" fill="#fbf7ec"/>
+  <rect x="30.5" y="42" width="3" height="11" fill="#3b2a1e"/>
+  <!-- shrubs -->
+  <ellipse cx="19" cy="54" rx="6" ry="2.8" fill="#305028"/>
+  <ellipse cx="45" cy="54" rx="6" ry="2.8" fill="#305028"/>
+</svg>

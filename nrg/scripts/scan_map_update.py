@@ -370,6 +370,9 @@ def rebuild_pages(ids, scan_map, catalog, viewer, site_config, from_originals=Fa
             print("    page written ({0} scan(s))".format(len(web_images)))
         index_updates[doc_id] = web_images
 
+    if index_updates and site.get("theme") == "gchs":
+        build.copy_favicon(site)
+
     index_path = viewer / "search-index.json"
     if index_updates and index_path.exists():
         data = json.loads(index_path.read_text(encoding="utf-8"))
