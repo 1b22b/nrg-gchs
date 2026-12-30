@@ -630,6 +630,20 @@ def resize_all(rows            , site      )        :
     return built
 
 
+def copy_favicon(site):
+    """Copy the edition's own favicon; the GCHS and NRG editions keep separate icons."""
+    img_dest = DIST / "images"
+    img_dest.mkdir(parents=True, exist_ok=True)
+    if site.get("theme") == "gchs":
+        favicon = ROOT.parent / "gchs" / "static" / "images" / "favicon.ico"
+    else:
+        favicon = STATIC / "images" / "favicon.ico"
+    dest = img_dest / "favicon.ico"
+    if dest.exists() and dest.read_bytes() == favicon.read_bytes():
+        return
+    shutil.copy2(favicon, dest)
+
+
 def copy_static(site):
     css_dest = DIST / "css"
     js_dest = DIST / "js"
@@ -645,7 +659,7 @@ def copy_static(site):
         if f.name == "Garamond1R.woff" and not is_standalone(site):
             continue  # the site's own stylesheet supplies the body font
         shutil.copy2(f, font_dest / f.name)
-    shutil.copy2(STATIC / "images" / "favicon.ico", img_dest / "favicon.ico")
+    copy_favicon(site)
     if not is_standalone(site):
         # Drop files an earlier stand-alone build may have left in dist/.
         for stale in (css_dest / "darkmode.css", css_dest / "standalone.css", js_dest / "darkmode.js", img_dest / "autumn.jpg", font_dest / "Garamond1R.woff"):
@@ -1146,11 +1160,13 @@ def render_document(row, web_images, site, entries, prev_id, next_id):
 def era_chips_html(site, eras, root=""):
     chips = []
     for e in eras:
-        art = f"{root}images/eras/{Path(e['art']).name}"
+        icon = ""
+        if site.get("theme") != "gchs":
+            art = f"{root}images/eras/{Path(e['art']).name}"
+            icon = f"<img class='no-invert' src='{art}' alt=''>"
         chips.append(
             f"<button type='button' class='era-chip' data-era='{escape(e['id'])}' aria-pressed='false'>"
-            f"<img class='no-invert' src='{art}' alt=''>"
-            f"{escape(e['label'])}</button>"
+            f"{icon}{escape(e['label'])}</button>"
         )
     return "\n".join(chips)
 
@@ -1164,6 +1180,11 @@ def render_index(rows, web_map, site, eras):
         "index_intro": escape(site.get("index_intro") or "A sample from the Giles County Historical Society collection. Use the filters to browse by era, county, type, people, places, or status."),
     }
     mapping.update(shell_mapping(site, "", ""))
+    mapping["masthead_left"] = "Giles County, Virginia<br>and the New River region"
+    if site.get("theme") == "gchs":
+        mapping["masthead_left"] = ""
+        if site.get("viewer_index_label") == site.get("site_tagline"):
+            mapping["masthead_sub"] = ""
     html = subst((TEMPLATES / "index.html").read_text(encoding="utf-8"), mapping)
     html = html.replace('id="doc-list" id="results"', 'id="doc-list"')
     rules = []
