@@ -1160,11 +1160,13 @@ def render_document(row, web_images, site, entries, prev_id, next_id):
 def era_chips_html(site, eras, root=""):
     chips = []
     for e in eras:
-        art = f"{root}images/eras/{Path(e['art']).name}"
+        icon = ""
+        if site.get("theme") != "gchs":
+            art = f"{root}images/eras/{Path(e['art']).name}"
+            icon = f"<img class='no-invert' src='{art}' alt=''>"
         chips.append(
             f"<button type='button' class='era-chip' data-era='{escape(e['id'])}' aria-pressed='false'>"
-            f"<img class='no-invert' src='{art}' alt=''>"
-            f"{escape(e['label'])}</button>"
+            f"{icon}{escape(e['label'])}</button>"
         )
     return "\n".join(chips)
 
@@ -1178,6 +1180,11 @@ def render_index(rows, web_map, site, eras):
         "index_intro": escape(site.get("index_intro") or "A sample from the Giles County Historical Society collection. Use the filters to browse by era, county, type, people, places, or status."),
     }
     mapping.update(shell_mapping(site, "", ""))
+    mapping["masthead_left"] = "Giles County, Virginia<br>and the New River region"
+    if site.get("theme") == "gchs":
+        mapping["masthead_left"] = ""
+        if site.get("viewer_index_label") == site.get("site_tagline"):
+            mapping["masthead_sub"] = ""
     html = subst((TEMPLATES / "index.html").read_text(encoding="utf-8"), mapping)
     html = html.replace('id="doc-list" id="results"', 'id="doc-list"')
     rules = []
